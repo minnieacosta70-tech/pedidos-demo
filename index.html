@@ -161,12 +161,14 @@ html{font-size:16px}#app{min-height:0;height:100dvh;height:100svh} .screen{width
 #startupSplash .startup-center{display:flex;flex-direction:column;align-items:center;gap:26px;color:#ff625f;font-size:clamp(18px,3.2vw,25px);font-weight:400}
 #startupSplash img{display:block;width:min(46vw,300px);height:auto;object-fit:contain}
 @keyframes startupLoad{from{transform:translateX(-35%)}to{transform:translateX(145%)}}
-\n</style>
+
+</style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
 </head>
-<body>\n<div id="startupSplash" aria-label="Verificando actualización">
+<body>
+<div id="startupSplash" aria-label="Verificando actualización">
   <div class="startup-progress"><span></span></div>
-  <div class="startup-center"><img src="./soyrappi-logo.png" alt="SoyRappi"><div>Verificando actualización</div></div>
+  <div class="startup-center"><div>Verificando actualización</div><img src="./soyrappi-logo.png" alt="SoyRappi"></div>
 </div>
 
 <div id="app">
