@@ -158,8 +158,9 @@ html{font-size:16px}#app{min-height:0;height:100dvh;height:100svh} .screen{width
 #startupSplash.done{opacity:0;pointer-events:none}
 #startupSplash .startup-progress{position:absolute;top:0;left:0;width:100%;height:4px;background:#ffd0cd;overflow:hidden}
 #startupSplash .startup-progress span{display:block;width:48%;height:100%;background:#ff625f;animation:startupLoad 1.25s ease-in-out infinite alternate}
-#startupSplash .startup-center{display:flex;flex-direction:column;align-items:center;gap:26px;color:#ff625f;font-size:clamp(18px,3.2vw,25px);font-weight:400}
-#startupSplash img{display:block;width:min(46vw,300px);height:auto;object-fit:contain}
+#startupSplash .startup-center{position:static;display:block;color:#ff625f;font-size:clamp(18px,3.2vw,25px);font-weight:400}
+#startupSplash .startup-center div{position:absolute;top:8.7%;left:0;width:100%;text-align:center}
+#startupSplash img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block;width:min(46vw,300px);height:auto;object-fit:contain}
 @keyframes startupLoad{from{transform:translateX(-35%)}to{transform:translateX(145%)}}
 
 </style>
