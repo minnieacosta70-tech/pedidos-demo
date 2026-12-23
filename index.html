@@ -65,10 +65,49 @@ body{overflow:hidden;overscroll-behavior:none}
 .modal-backdrop{position:absolute;inset:0;background:#0008;display:none;align-items:flex-end;z-index:5}.modal-backdrop.show{display:flex}
 .sheet{width:100%;background:#fff;border-radius:28px 28px 0 0;padding:28px 24px 20px;color:#111}
 .sheet h2{text-align:center;font-size:27px;margin:0 0 14px}.sheet p{text-align:center;font-size:17px;line-height:1.35;color:#555;margin:0 0 24px}
-.digits{display:flex;justify-content:center;gap:16px;margin:20px 0 28px}.digit{width:54px;height:60px;border-bottom:3px solid #aaa;display:grid;place-items:center;font-size:35px}
+.digits{display:flex;justify-content:center;gap:16px;margin:20px 0 28px}.digit{width:54px;height:60px;border-bottom:3px solid #aaa;display:grid;place-items:center;font-size:35px}.code-input{width:100%;max-width:440px;height:76px;border:0;outline:0;text-align:center;font-size:38px;letter-spacing:12px;color:#111;background:transparent}
 .keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.key{height:62px;border:0;border-radius:12px;background:#f0f1f3;font-size:27px;color:#171717}.key:active{background:#dce2e8}.key.submit{background:#176b65;color:#fff}
 .success{align-items:center;justify-content:center;padding:0 8%;text-align:center}.success-mark{width:220px;height:220px;border-radius:50%;background:#4b914e;display:grid;place-items:center;margin-bottom:72px}.success-mark span{width:112px;height:112px;border-radius:50%;background:#fff;color:#4b914e;display:grid;place-items:center;font-size:72px;font-weight:700}.success h1{font-size:clamp(42px,7vw,64px);line-height:1.15;font-weight:400;margin:0;color:#000}
-@media(max-width:430px){.top{height:66px;padding:0 5.5%}.circle,.support{width:48px;height:48px}.hamb{font-size:29px}.pill{height:54px;width:min(294px,58vw);font-size:20px;padding:0 8px;gap:5px}.pill-chevron{width:39px;height:39px;font-size:22px}.pill-store{width:42px;height:42px;font-size:19px}.pill-dash{font-size:25px}.content{padding-left:5.6%;padding-right:5.6%}.store-row{gap:12px}.logo{width:64px;height:64px}.store-actions{gap:8px;margin-top:8px}.outline-btn{height:40px;padding:0 14px;border-width:2px}.heading{margin:clamp(16px,3vh,28px) 0 clamp(14px,2.5vh,22px)}.order-card{border-width:2px;border-radius:25px;padding:12px 14px 13px}.ready{padding:6px 10px;gap:6px}.ready-check{width:20px;height:20px;font-size:15px}.order-code{margin-top:1px}.products{margin-top:23px;gap:10px}.pickup{height:67px;margin-top:19px}.bottom-area{padding-top:8px}.go-wrap{padding:8px 8px 10px}.go-home{height:74px}.go-home .arrow{left:18%;font-size:38px}.scan-head{padding:14px 5% 6px;gap:16px}.back{width:54px;height:54px;font-size:35px}.scan-instruction{padding:28px 6% 26px;gap:18px}.bags{font-size:45px}.camera-caption{top:22px}.scan-frame{border-width:7px;border-radius:34px}.flash{width:100px;height:100px;font-size:38px;top:calc(52% + 31vw - 24px)}.scan-bottom{padding:14px 6% 18px}.code-open{height:76px;border-width:2px}.success-mark{width:160px;height:160px;margin-bottom:48px}.success-mark span{width:82px;height:82px;font-size:54px}}
+
+/* Etapa final: pedido recogido */
+.collected-card{border-color:#68a66f;padding-bottom:18px}
+.collected-pill{background:#4b914e;color:#fff;border-radius:28px;padding:9px 17px;font-size:clamp(15px,3vw,25px);font-weight:600;white-space:nowrap}
+.collected-code{color:#29964a}
+.post-action{display:block;width:100%;height:clamp(62px,8vh,82px);margin-top:14px;border:2px solid #d9dde3;border-radius:60px;background:#fff;color:#080808;font-size:clamp(22px,4vw,32px);font-weight:500}
+.camera-icon{font-size:1.15em;font-weight:700}
+.go-home.go-enabled{background:#eceff3;color:#4d5664}
+.go-home.go-enabled .arrow{left:0;width:16%;height:100%;display:grid;place-items:center;background:#176b65;color:white;border-radius:70px;font-size:48px}
+@media(max-width:430px){.collected-card{padding:12px 14px 13px}.collected-pill{padding:6px 10px}.post-action{height:clamp(55px,7.3vh,68px);margin-top:10px}.go-home.go-enabled .arrow{font-size:38px}}
+@media(max-width:430px){.manual-sheet{padding-top:24px}.manual-head{font-size:clamp(22px,5.2vw,28px)}.manual-help{font-size:clamp(16px,4.1vw,19px);margin-bottom:24px}.digit-row{gap:clamp(14px,5vw,28px)}.top{height:66px;padding:0 5.5%}.circle,.support{width:48px;height:48px}.hamb{font-size:29px}.pill{height:54px;width:min(294px,58vw);font-size:20px;padding:0 8px;gap:5px}.pill-chevron{width:39px;height:39px;font-size:22px}.pill-store{width:42px;height:42px;font-size:19px}.pill-dash{font-size:25px}.content{padding-left:5.6%;padding-right:5.6%}.store-row{gap:12px}.logo{width:64px;height:64px}.store-actions{gap:8px;margin-top:8px}.outline-btn{height:40px;padding:0 14px;border-width:2px}.heading{margin:clamp(16px,3vh,28px) 0 clamp(14px,2.5vh,22px)}.order-card{border-width:2px;border-radius:25px;padding:12px 14px 13px}.ready{padding:6px 10px;gap:6px}.ready-check{width:20px;height:20px;font-size:15px}.order-code{margin-top:1px}.products{margin-top:23px;gap:10px}.pickup{height:67px;margin-top:19px}.bottom-area{padding-top:8px}.go-wrap{padding:8px 8px 10px}.go-home{height:74px}.go-home .arrow{left:18%;font-size:38px}.scan-head{padding:14px 5% 6px;gap:16px}.back{width:54px;height:54px;font-size:35px}.scan-instruction{padding:28px 6% 26px;gap:18px}.bags{font-size:45px}.camera-caption{top:22px}.scan-frame{border-width:7px;border-radius:34px}.flash{width:100px;height:100px;font-size:38px;top:calc(52% + 31vw - 24px)}.scan-bottom{padding:14px 6% 18px}.code-open{height:76px;border-width:2px}.success-mark{width:160px;height:160px;margin-bottom:48px}.success-mark span{width:82px;height:82px;font-size:54px}}
+
+/* Ajuste responsive: mantener escala natural en móviles, sin zoom artificial. */
+html{font-size:16px}#app{min-height:0;height:100dvh;height:100svh} .screen{width:100%;max-width:100vw}
+@media(max-width:480px){
+ .top{height:58px;padding:0 5%;}.circle,.support{width:42px;height:42px}.hamb{font-size:26px}.pill{height:46px;width:48vw;font-size:17px;gap:4px}.pill-chevron{width:32px;height:32px;font-size:19px}.pill-store{width:35px;height:35px;font-size:16px}.pill-dash{font-size:22px}
+ .content{padding:8px 5% 10px}.store-row{gap:9px;margin-top:4px}.logo{width:56px;height:56px}.store-name{font-size:clamp(16px,4.1vw,20px)}.store-actions{gap:6px;margin-top:6px}.outline-btn{height:34px;padding:0 10px;font-size:clamp(12px,3vw,15px);border-width:2px}.heading{font-size:clamp(22px,5.2vw,26px);margin:20px 0 16px}.order-card{border-radius:24px;padding:12px 13px 13px}.customer{font-size:clamp(19px,5vw,23px)}.ready,.collected-pill{font-size:clamp(11px,3vw,14px);padding:6px 8px}.ready-check{width:17px;height:17px;font-size:12px}.order-code{font-size:clamp(30px,8vw,38px)}.products{font-size:clamp(17px,4.5vw,21px);margin-top:20px}.pickup{height:58px;margin-top:18px;font-size:22px}.go-home{height:62px;font-size:21px}.go-home .arrow{left:15%;font-size:34px}.go-home.go-enabled .arrow{width:16%;font-size:34px}
+ .scan-head{padding:10px 5%;gap:12px}.back{width:46px;height:46px;font-size:30px}.scan-title{font-size:clamp(20px,5vw,25px)}.scan-instruction{padding:18px 5% 18px;gap:12px}.bags{font-size:36px}.scan-instruction p{font-size:clamp(17px,4.3vw,21px)}.scan-frame{width:58vw;height:58vw;max-height:42%;border-width:5px;border-radius:24px}.flash{width:76px;height:76px;font-size:30px}.scan-bottom{padding:12px 5% 16px}.code-open{height:62px;font-size:19px}
+ .success-mark{width:128px;height:128px;margin-bottom:34px}.success-mark span{width:68px;height:68px;font-size:44px}.success h1{font-size:clamp(34px,8vw,44px)}
+ .manual-head{padding:16px 5%;gap:12px;font-size:clamp(20px,5vw,25px)}.manual-help{font-size:clamp(15px,3.8vw,18px);padding:10px 6%}.manual-entry{padding:8px 0 16px}.manual-keypad{gap:8px;padding:10px 12% 16px}.manual-key{height:clamp(48px,8vh,60px);font-size:25px}
+ .collected-card{padding:12px 13px}.post-action{height:55px;font-size:19px;margin-top:9px}
+}
+.manual-screen{position:absolute;inset:0;z-index:20;display:none;flex:none;background:rgba(0,0,0,.58);color:#080808;align-items:flex-end;overflow:hidden}.manual-screen.active{display:flex}.manual-sheet{width:100%;background:#fff;border-radius:30px 30px 0 0;padding:28px 5.7% max(22px,env(safe-area-inset-bottom));box-shadow:0 -4px 18px #0002}.manual-head{display:flex;align-items:flex-start;gap:16px;padding:0;margin:0 0 18px;font-size:clamp(23px,5vw,34px);line-height:1.18;font-weight:600}.manual-head .back{width:54px;height:54px;flex:none;font-size:34px}.manual-help{padding:0;margin:0 0 28px;font-size:clamp(16px,4vw,22px);line-height:1.35;color:#505866}.manual-entry{display:flex;justify-content:center;padding:0;margin:0 auto;position:relative;max-width:360px}.manual-entry .code-input{position:absolute;inset:0;width:100%;height:100%;max-width:none;opacity:.01;border:0;letter-spacing:0;z-index:2}.digit-row{display:flex;justify-content:center;gap:clamp(16px,5vw,42px);width:100%;padding:4px 0 22px}.digit-dot{width:clamp(48px,14vw,72px);height:clamp(48px,14vw,72px);border:2px solid #111;border-radius:50%;display:grid;place-items:center;font-size:30px;background:#fff}.digit-dot.filled{border-color:#111}.manual-keypad{display:none}.manual-key{display:none}.route-screen{background:#f5f8fb}.route-top{background:#f5f8fb}.map-area{position:relative;flex:1;min-height:0;overflow:hidden}.map-art{position:absolute;width:100%;height:100%;inset:0}.reward{position:absolute;top:14px;left:25%;width:48%;background:#fff;border-radius:40px;padding:12px 18px;box-shadow:0 2px 8px #0001;display:flex;flex-direction:column;font-size:15px}.reward strong{font-size:23px}.reward b{position:absolute;right:14px;top:25px;font-size:28px}.compass{position:absolute;right:14px;top:18px;width:62px;height:62px;border:0;border-radius:50%;background:#000;color:#fff;font-size:30px}.map-controls{position:absolute;left:12px;top:42%;display:flex;flex-direction:column;gap:10px}.map-controls button{width:52px;height:52px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 7px #0002;font-size:26px}.moto{position:absolute;left:45%;top:66%;font-size:30px}.route-sheet{flex:none;background:#fff;border-radius:28px 28px 0 0;padding:16px 5% 20px;box-shadow:0 -3px 10px #0001}.navigate{width:100%;height:54px;border:0;border-radius:35px;background:#087cf5;color:#fff;font-size:20px;font-weight:600;margin-bottom:24px}.route-kicker{font-size:13px;color:#505866;margin-bottom:8px}.route-sheet h2{font-size:clamp(22px,4.7vw,31px);line-height:1.2;font-weight:500;margin:0 0 10px}.address{font-size:clamp(17px,3.8vw,22px);color:#505866;margin:0 0 16px}.route-stats{border-top:1px solid #e5e8ec;padding-top:14px;display:flex;justify-content:space-between;align-items:center}.route-stats div{display:flex;flex-direction:column;gap:3px}.route-stats strong{font-size:clamp(22px,5vw,30px);color:#29964a}.route-stats span{font-size:15px;color:#29964a}.route-stats>b{font-size:20px}
+@media(max-width:480px){.reward{top:8px;left:22%;width:56%;padding:9px 12px}.reward strong{font-size:19px}.reward span{font-size:12px}.compass{width:48px;height:48px}.map-controls button{width:42px;height:42px}.route-sheet{padding:12px 5% 14px}.navigate{height:48px;margin-bottom:16px}.route-sheet h2{font-size:21px}.address{font-size:16px}.route-stats strong{font-size:23px}}
+
+
+/* Correcciones solicitadas: modal inferior y mapa más limpio */
+.manual-screen{position:fixed;inset:0;z-index:999;align-items:flex-end;justify-content:center;padding:0;overflow:hidden}
+.manual-sheet{position:absolute;left:0;right:0;bottom:0;margin:0;width:100%;max-height:72dvh;overflow:visible;border-radius:30px 30px 0 0;padding:28px 5.7% max(22px,env(safe-area-inset-bottom));}
+.manual-head{align-items:center}
+.manual-entry{margin-top:8px}
+.route-stats strong{font-variant-numeric:tabular-nums}
+.map-art{background:#eeeae5}
+@media(max-width:480px){
+ .manual-sheet{padding:24px 5.7% max(18px,env(safe-area-inset-bottom));max-height:68dvh}
+ .manual-head{font-size:clamp(21px,5vw,26px);margin-bottom:18px}
+ .manual-help{margin-bottom:24px}
+ .digit-dot{width:clamp(48px,14vw,60px);height:clamp(48px,14vw,60px)}
+}
+
 </style>
 </head>
 <body>
@@ -89,25 +128,87 @@ body{overflow:hidden;overscroll-behavior:none}
 <section class="screen" id="stage2">
  <div class="scan-head"><button class="back" id="backToStage1" aria-label="Volver">‹</button><div class="scan-title">Escanea código QR</div></div>
  <div class="scan-instruction"><div class="bags">🛍️</div><p>Enfoca la cámara al QR ubicado en la factura del pedido.</p></div>
- <div class="camera"><video id="video" autoplay playsinline muted></video><div class="camera-shade"></div><div class="camera-caption">Apunta al código QR de la factura</div><div class="scan-frame"></div><button class="flash" id="flashButton" aria-label="Linterna">ϟ</button></div>
+ <div class="camera"><video id="video" autoplay playsinline muted></video><div class="camera-shade"></div><div class="camera-caption" id="cameraMessage">Apunta al código QR de la factura</div><div class="scan-frame"></div><button class="flash" id="flashButton" aria-label="Linterna">ϟ</button></div>
  <div class="scan-bottom"><button class="code-open" id="openCode">Ingresar código de entrega</button></div>
 </section>
-<section class="screen success" id="stage3"><div class="success-mark"><span>✓</span></div><h1>Tienes el pedido<br>correcto</h1></section>
+<section class="screen manual-screen" id="stage3" aria-label="Código de entrega">
+ <div class="manual-sheet">
+  <header class="manual-head"><button class="back" id="backToScanner" aria-label="Cerrar">×</button><div>Ingresa los 4 dígitos del código de entrega</div></header>
+  <p class="manual-help">Encuéntralo en la parte superior de la factura o consúltalo con el encargado</p>
+  <div class="manual-entry"><input id="deliveryCodeFull" class="code-input" type="tel" inputmode="numeric" maxlength="4" autocomplete="one-time-code" aria-label="Código de cuatro dígitos"><div class="digit-row" aria-hidden="true"><span class="digit-dot" id="dot0"></span><span class="digit-dot" id="dot1"></span><span class="digit-dot" id="dot2"></span><span class="digit-dot" id="dot3"></span></div></div>
+ </div>
+</section>
+<section class="screen success" id="stage4"><div class="success-mark"><span>✓</span></div><h1>Tienes el pedido<br>correcto</h1></section>
+<section class="screen" id="stage5">
+<header class="top">
+ <div class="circle"><span class="hamb">☰</span></div>
+ <div class="pill"><span class="pill-chevron">⌄</span><span>En tienda</span><span class="pill-store">▥</span><span class="pill-dash">−</span><span style="font-size:20px">▥</span></div>
+ <div class="support" aria-label="Soporte">♧</div>
+</header>
+<main class="content">
+ <section class="store-row"><img class="logo" id="restaurantLogo5" alt="Logo del restaurante"><div class="store-info"><div class="store-name" id="restaurantName5">El Corral Hamburguesas Modelia</div><div class="store-actions"><button class="outline-btn" type="button">Ver más</button><button class="outline-btn" type="button">Reportar retrasos</button></div></div></section>
+ <h1 class="heading">Pedido de esta tienda</h1>
+ <section class="order-card collected-card"><div class="card-top"><span class="customer" id="customerName5">André</span><span class="collected-pill">✓ &nbsp;Lo tienes</span></div><div class="order-code collected-code" id="orderCode5">2539288383</div><div class="products"><span id="productCount5">2 productos</span><span class="chevron">›</span></div><button class="post-action" id="exitCodeButton" type="button">Código de salida</button><button class="post-action" id="addPhotoButton" type="button"><span class="camera-icon">▣</span> &nbsp;Agregar foto</button><input id="photoInput" type="file" accept="image/*" capture="environment" hidden>
+ </section>
+</main>
+<footer class="bottom-area"><div class="go-wrap"><button class="go-home go-enabled" id="goHomeButton" type="button"><span class="arrow">→</span><span>Ir al domicilio</span></button></div></footer>
+</section>
+<section class="screen route-screen" id="stage6">
+ <header class="top route-top"><div class="circle"><span class="hamb">☰</span></div><div class="pill"><span class="pill-chevron">⌄</span><span>En ruta</span><span class="pill-store">♟</span><span class="pill-dash">−</span><span>▥</span></div><div class="support">♧</div></header>
+ <div class="map-area">
+  <svg class="map-art" viewBox="0 0 900 1100" preserveAspectRatio="xMidYMid slice" aria-label="Mapa esquemático de calles y ruta">
+  <rect width="900" height="1100" fill="#f0eeeb"/>
+  <g fill="#c6e8b8"><rect x="35" y="80" width="170" height="135" rx="5"/><rect x="630" y="110" width="190" height="150" rx="5"/><rect x="325" y="690" width="180" height="150" rx="5"/><rect x="690" y="850" width="160" height="155" rx="5"/></g>
+  <g stroke="#d5d1cb" stroke-width="2" fill="none">
+   <path d="M-50 150L950 150M-50 350L950 350M-50 560L950 560M-50 780L950 780M-50 990L950 990"/>
+   <path d="M100 -50L100 1150M300 -50L300 1150M510 -50L510 1150M720 -50L720 1150"/>
+  </g>
+  <g stroke="#fff" stroke-width="15" fill="none">
+   <path d="M-80 245L980 245M-80 465L980 465M-80 675L980 675M-80 890L980 890"/>
+   <path d="M205 -50L205 1150M420 -50L420 1150M625 -50L625 1150M835 -50L835 1150"/>
+   <path d="M-60 100L960 1030M-80 760L950 -40"/>
+  </g>
+  <g stroke="#c9c5bf" stroke-width="2" fill="none">
+   <path d="M-80 245L980 245M-80 465L980 465M-80 675L980 675M-80 890L980 890"/>
+   <path d="M205 -50L205 1150M420 -50L420 1150M625 -50L625 1150M835 -50L835 1150"/>
+  </g>
+  <g fill="#5f625f" font-family="Arial,sans-serif" font-size="22">
+   <text x="42" y="225">Calle 24D</text><text x="445" y="225">Calle 24D</text>
+   <text x="240" y="440" transform="rotate(-90 240 440)">Carrera 81</text>
+   <text x="655" y="630" transform="rotate(-90 655 630)">Carrera 80B</text>
+   <text x="65" y="625" transform="rotate(-43 65 625)">Calle 25B</text>
+  </g>
+  <path d="M485 820L395 700L520 545L435 405" stroke="#2878ed" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="485" cy="820" r="20" fill="#2878ed" stroke="#fff" stroke-width="8"/>
+  <circle cx="435" cy="405" r="36" fill="#050505"/><text x="435" y="418" font-size="34" text-anchor="middle" fill="#fff">⌂</text>
+  <g fill="#f4a62a" stroke="#fff" stroke-width="4"><circle cx="280" cy="555" r="14"/><circle cx="750" cy="510" r="14"/></g>
+ </svg>
+  <div class="reward"><strong>+$8,200</strong><span>Al completar la ruta</span><b>›</b></div><button class="compass">◆</button><div class="map-controls"><button>⊙</button><button>⬟</button><button>✚</button></div><div class="moto">🛵</div>
+ </div>
+ <section class="route-sheet"><button class="navigate" type="button">Navegar</button><div class="route-kicker">EN CAMINO A TIENDA</div><h2>Hamburguesas Tierra Querida Bogota Modelia.</h2><p class="address">Cl. 24d #80B - 49, Bogotá, Colombia</p><div class="route-stats"><div><strong id="routeCurrentTime">--:--</strong><span>Hora actual</span></div><b>478 mts.</b></div></section>
+</section>
 </div>
-<div class="modal-backdrop" id="codeModal"><div class="sheet"><h2>Ingresa los 4 dígitos del código de entrega</h2><p>Solicita al personal de la tienda el código de entrega para continuar.</p><div class="digits"><div class="digit"></div><div class="digit"></div><div class="digit"></div><div class="digit"></div></div><div class="keypad" id="keypad"><button class="key">1</button><button class="key">2</button><button class="key">3</button><button class="key">4</button><button class="key">5</button><button class="key">6</button><button class="key">7</button><button class="key">8</button><button class="key">9</button><button class="key" data-action="clear">⌫</button><button class="key">0</button><button class="key submit" data-action="submit">✓</button></div></div></div>
+<div class="modal-backdrop" id="codeModal"><div class="sheet"><h2>Ingresa los 4 dígitos del código de entrega</h2><p>Solicita al personal de la tienda el código de entrega para continuar.</p><div class="digits"><input id="deliveryCode" class="code-input" type="tel" inputmode="numeric" autocomplete="one-time-code" maxlength="4" aria-label="Código de cuatro dígitos" placeholder="○  ○  ○  ○"></div></div></div>
 <script>
 const byId=id=>document.getElementById(id);let digits='';let stream=null;
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));byId(id).classList.add('active')}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));if(id==='stage3'){byId('stage2').classList.add('active');byId('stage3').classList.add('active')}else{byId(id).classList.add('active')}}
 
-async function startCamera(){try{if(!navigator.mediaDevices?.getUserMedia)return;stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});byId('video').srcObject=stream}catch(e){/* Si no se concede permiso, queda visible el marco del escáner. */}}
+async function startCamera(){const msg=byId('cameraMessage');if(!navigator.mediaDevices?.getUserMedia){msg.textContent='La cámara requiere abrir esta aplicación desde su dirección HTTPS en Chrome.';return}try{msg.textContent='Solicitando acceso a la cámara…';stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});byId('video').srcObject=stream;await byId('video').play();msg.textContent='Apunta al código QR de la factura'}catch(e){msg.textContent=e.name==='NotAllowedError'?'Permite el acceso a la cámara en Chrome para escanear el QR.':'No se pudo iniciar la cámara. Revisa los permisos de Chrome.'}}
 function stopCamera(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}byId('video').srcObject=null}
 byId('pickupButton').addEventListener('click',()=>{show('stage2');startCamera()});
 byId('backToStage1').addEventListener('click',()=>{stopCamera();show('stage1')});
-byId('openCode').addEventListener('click',()=>{digits='';renderDigits();byId('codeModal').classList.add('show')});
-function renderDigits(){document.querySelectorAll('.digit').forEach((el,i)=>el.textContent=digits[i]||'')}
-byId('keypad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.action;if(a==='clear'){digits=digits.slice(0,-1)}else if(a==='submit'){if(digits.length===4){byId('codeModal').classList.remove('show');stopCamera();show('stage3')}return}else if(/^\d$/.test(b.textContent.trim())&&digits.length<4){digits+=b.textContent.trim()}renderDigits();if(digits.length===4){setTimeout(()=>{byId('codeModal').classList.remove('show');stopCamera();show('stage3')},250)}});
-byId('codeModal').addEventListener('click',e=>{if(e.target===byId('codeModal'))byId('codeModal').classList.remove('show')});
+byId('openCode').addEventListener('click',()=>{show('stage3');byId('deliveryCodeFull').value='';updateDots();setTimeout(()=>byId('deliveryCodeFull').focus(),180)});
+byId('backToScanner').addEventListener('click',()=>{byId('deliveryCodeFull').blur();show('stage2')});
+function updateDots(){const v=byId('deliveryCodeFull').value||'';for(let n=0;n<4;n++){const el=byId('dot'+n);el.textContent=v[n]||'';el.classList.toggle('filled',!!v[n])}}
+function finishCode(){const v=byId('deliveryCodeFull').value.replace(/\D/g,'').slice(0,4);byId('deliveryCodeFull').value=v;if(v.length===4){stopCamera();show('stage4');setTimeout(()=>show('stage5'),1500)}}
+byId('deliveryCodeFull').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,4);updateDots();if(e.target.value.length===4)setTimeout(finishCode,250)});
+
+const goButton=byId('goHomeButton'), goHandle=goButton.querySelector('.arrow');let dragStart=0,dragging=false;goHandle.style.touchAction='pan-y';goHandle.addEventListener('pointerdown',e=>{dragStart=e.clientX;dragging=true;goHandle.setPointerCapture(e.pointerId);goHandle.style.transition='none'});goHandle.addEventListener('pointermove',e=>{if(!dragging)return;const dx=Math.max(0,Math.min(e.clientX-dragStart,goButton.clientWidth*.72));goHandle.style.transform=`translateX(${dx}px)`});goHandle.addEventListener('pointerup',e=>{if(!dragging)return;dragging=false;const distance=e.clientX-dragStart;goHandle.style.transition='transform .18s ease';goHandle.style.transform='';if(distance>Math.min(100,goButton.clientWidth*.22))show('stage6')});goHandle.addEventListener('pointercancel',()=>{dragging=false;goHandle.style.transition='transform .18s ease';goHandle.style.transform=''});goButton.addEventListener('click',e=>{if(e.target===goHandle)return;show('stage6')});
 // Edita los datos del pedido desde la consola del navegador: updateOrder({restaurant,customer,code,productCount,logo}).
-window.updateOrder=function(data={}){if(data.restaurant!==undefined)byId('restaurantName').textContent=data.restaurant;if(data.customer!==undefined)byId('customerName').textContent=data.customer;if(data.code!==undefined)byId('orderCode').textContent=data.code;if(data.productCount!==undefined)byId('productCount').textContent=data.productCount;if(data.logo!==undefined)byId('restaurantLogo').src=data.logo};
+window.updateOrder=function(data={}){if(data.restaurant!==undefined)byId('restaurantName').textContent=data.restaurant;if(data.customer!==undefined)byId('customerName').textContent=data.customer;if(data.code!==undefined)byId('orderCode').textContent=data.code;if(data.productCount!==undefined)byId('productCount').textContent=data.productCount;if(data.logo!==undefined){byId('restaurantLogo').src=data.logo;byId('restaurantLogo5').src=data.logo}byId('restaurantName5').textContent=byId('restaurantName').textContent;byId('customerName5').textContent=byId('customerName').textContent;byId('orderCode5').textContent=byId('orderCode').textContent;byId('productCount5').textContent=byId('productCount').textContent;};
+byId('restaurantLogo5').src=byId('restaurantLogo').src;
+function updateRouteClock(){const now=new Date();const t=new Intl.DateTimeFormat('es-CO',{hour:'2-digit',minute:'2-digit',hour12:true}).format(now).replace('a. m.','a.m.').replace('p. m.','p.m.');const el=byId('routeCurrentTime');if(el)el.textContent=t;}
+updateRouteClock();setInterval(updateRouteClock,15000);
+
 </script>
 </body></html>
