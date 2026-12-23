@@ -126,7 +126,7 @@ html{font-size:16px}#app{min-height:0;height:100dvh;height:100svh} .screen{width
 .transition-check{width:132px;height:132px;border-radius:50%;background:#c5dfc8;display:grid;place-items:center;position:relative;margin-bottom:48px}
 .transition-check:before{content:'';position:absolute;width:46px;height:46px;left:calc(50% - 23px);top:calc(100% - 1px);box-sizing:border-box;border:6px solid transparent;border-right-color:#111;border-bottom-color:#111;border-radius:50%;transform-origin:center;animation:transitionSpin .85s linear infinite}
 .transition-check span{width:66px;height:66px;border-radius:50%;background:#fff;color:#b9d8bd;display:grid;place-items:center;font-size:48px;font-weight:700;line-height:1}
-.transition-title{font-size:clamp(30px,7vw,46px);line-height:1.18;font-weight:300;color:#aaa;max-width:620px}
+.transition-title{font-size:clamp(32px,7.6vw,46px);line-height:1.18;font-weight:300;color:#aaa;max-width:340px;margin-left:auto;margin-right:auto}
 .transition-subtitle{font-size:16px;color:#8b929b;margin-top:16px}
 @keyframes transitionSpin{to{transform:rotate(360deg)}}
 
@@ -215,7 +215,7 @@ function showTransition(title,subtitle='Un momento…'){
 }
 function hideTransition(){byId('stageTransition').classList.remove('active')}
 async function transitionToStage6(){
- showTransition('En camino al cliente','Preparando tu ruta…');
+ showTransition('En camino al cliente','');
  show('stage6');
  const prep=preparedRoutePromise||prepareRouteBeforeStage6();
  await Promise.race([
@@ -239,7 +239,7 @@ function scanQrFrame(){
    const frame=qrContext.getImageData(0,0,qrCanvas.width,qrCanvas.height);
    const result=window.jsQR(frame.data,frame.width,frame.height,{inversionAttempts:'attemptBoth'});
    if(result&&result.data){qrDetected=true;byId('cameraMessage').textContent='¡Código QR detectado!';stopCamera();show('stage4');setTimeout(()=>{
- showTransition('Tienes el pedido correcto','Preparando el pedido…');
+ showTransition('Tienes el pedido correcto','');
  setTimeout(()=>{show('stage5');hideTransition()},1100);
 },850);return;}
   }
