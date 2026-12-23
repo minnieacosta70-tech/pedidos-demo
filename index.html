@@ -179,12 +179,28 @@ html{font-size:16px}#app{min-height:0;height:100dvh;height:100svh} .screen{width
 </div>
 <div class="modal-backdrop" id="codeModal"><div class="sheet"><h2>Ingresa los 4 dígitos del código de entrega</h2><p>Solicita al personal de la tienda el código de entrega para continuar.</p><div class="digits"><input id="deliveryCode" class="code-input" type="tel" inputmode="numeric" autocomplete="one-time-code" maxlength="4" aria-label="Código de cuatro dígitos" placeholder="○  ○  ○  ○"></div></div></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script>
-const byId=id=>document.getElementById(id);let digits='';let stream=null;
+const byId=id=>document.getElementById(id);let digits='';let stream=null,qrScanFrame=0,qrCanvas=null,qrContext=null,qrDetected=false;
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));if(id==='stage3'){byId('stage2').classList.add('active');byId('stage3').classList.add('active')}else{byId(id).classList.add('active')}if(id==='stage6')setTimeout(initRealMap,80)}
-
-async function startCamera(){const msg=byId('cameraMessage');if(!navigator.mediaDevices?.getUserMedia){msg.textContent='La cámara requiere abrir esta aplicación desde su dirección HTTPS en Chrome.';return}try{msg.textContent='Solicitando acceso a la cámara…';stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});byId('video').srcObject=stream;await byId('video').play();msg.textContent='Apunta al código QR de la factura'}catch(e){msg.textContent=e.name==='NotAllowedError'?'Permite el acceso a la cámara en Chrome para escanear el QR.':'No se pudo iniciar la cámara. Revisa los permisos de Chrome.'}}
-function stopCamera(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}byId('video').srcObject=null}
+function scanQrFrame(){
+ if(!stream||qrDetected)return;
+ const video=byId('video');
+ if(video.readyState>=HTMLMediaElement.HAVE_CURRENT_DATA&&window.jsQR){
+  const w=video.videoWidth,h=video.videoHeight;
+  if(w&&h){
+   if(!qrCanvas){qrCanvas=document.createElement('canvas');qrContext=qrCanvas.getContext('2d',{willReadFrequently:true})}
+   const scale=Math.min(1,720/Math.max(w,h));qrCanvas.width=Math.round(w*scale);qrCanvas.height=Math.round(h*scale);
+   qrContext.drawImage(video,0,0,qrCanvas.width,qrCanvas.height);
+   const frame=qrContext.getImageData(0,0,qrCanvas.width,qrCanvas.height);
+   const result=window.jsQR(frame.data,frame.width,frame.height,{inversionAttempts:'attemptBoth'});
+   if(result&&result.data){qrDetected=true;byId('cameraMessage').textContent='¡Código QR detectado!';stopCamera();show('stage4');setTimeout(()=>show('stage5'),1500);return;}
+  }
+ }
+ qrScanFrame=requestAnimationFrame(scanQrFrame);
+}
+async function startCamera(){const msg=byId('cameraMessage');qrDetected=false;cancelAnimationFrame(qrScanFrame);if(!navigator.mediaDevices?.getUserMedia){msg.textContent='La cámara requiere abrir esta aplicación desde su dirección HTTPS en Chrome.';return}try{msg.textContent='Solicitando acceso a la cámara…';stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});byId('video').srcObject=stream;await byId('video').play();msg.textContent='Apunta al código QR de la factura';qrScanFrame=requestAnimationFrame(scanQrFrame)}catch(e){msg.textContent=e.name==='NotAllowedError'?'Permite el acceso a la cámara en Chrome para escanear el QR.':'No se pudo iniciar la cámara. Revisa los permisos de Chrome.'}}
+function stopCamera(){cancelAnimationFrame(qrScanFrame);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}byId('video').srcObject=null}
 byId('pickupButton').addEventListener('click',()=>{show('stage2');startCamera()});
 byId('backToStage1').addEventListener('click',()=>{stopCamera();show('stage1')});
 byId('openCode').addEventListener('click',()=>{show('stage3');byId('deliveryCodeFull').value='';updateDots();setTimeout(()=>byId('deliveryCodeFull').focus(),180)});
