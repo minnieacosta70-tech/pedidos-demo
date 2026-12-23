@@ -119,6 +119,16 @@ html{font-size:16px}#app{min-height:0;height:100dvh;height:100svh} .screen{width
 .map-area .reward,.map-area .compass,.map-area .map-controls,.map-area .moto{z-index:500}
 .map-area .moto{left:55%;top:64%;text-shadow:0 2px 4px #0004;pointer-events:none}
 .map-area .map-controls button{cursor:pointer}
+
+/* Pantalla de transición de carga */
+#stageTransition{position:fixed;inset:0;z-index:9999;background:#fff;display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px;text-align:center}
+#stageTransition.active{display:flex}
+.transition-check{width:132px;height:132px;border-radius:50%;background:#c5dfc8;display:grid;place-items:center;position:relative;margin-bottom:48px}
+.transition-check:before{content:'';position:absolute;inset:0;border:5px solid transparent;border-right-color:#111;border-bottom-color:#111;border-radius:50%;animation:transitionSpin .85s linear infinite}
+.transition-check span{width:66px;height:66px;border-radius:50%;background:#fff;color:#b9d8bd;display:grid;place-items:center;font-size:48px;font-weight:700;line-height:1}
+.transition-title{font-size:clamp(30px,7vw,46px);line-height:1.18;font-weight:300;color:#aaa;max-width:620px}
+.transition-subtitle{font-size:16px;color:#8b929b;margin-top:16px}
+@keyframes transitionSpin{to{transform:rotate(360deg)}}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
 </head>
@@ -184,11 +194,35 @@ html{font-size:16px}#app{min-height:0;height:100dvh;height:100svh} .screen{width
 </section>
 </div>
 <div class="modal-backdrop" id="codeModal"><div class="sheet"><h2>Ingresa los 4 dígitos del código de entrega</h2><p>Solicita al personal de la tienda el código de entrega para continuar.</p><div class="digits"><input id="deliveryCode" class="code-input" type="tel" inputmode="numeric" autocomplete="one-time-code" maxlength="4" aria-label="Código de cuatro dígitos" placeholder="○  ○  ○  ○"></div></div></div>
+<div id="stageTransition" aria-live="polite">
+<div class="transition-check"><span>✓</span></div>
+<div class="transition-title" id="transitionTitle">Tienes el pedido correcto</div>
+<div class="transition-subtitle" id="transitionSubtitle">Un momento…</div>
+</div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script>
 const byId=id=>document.getElementById(id);let digits='';let stream=null,qrScanFrame=0,qrCanvas=null,qrContext=null,qrDetected=false;
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));if(id==='stage3'){byId('stage2').classList.add('active');byId('stage3').classList.add('active')}else{byId(id).classList.add('active')}if(id==='stage5')prepareRouteBeforeStage6();if(id==='stage6')setTimeout(initRealMap,40)}
+function showTransition(title,subtitle='Un momento…'){
+ byId('transitionTitle').textContent=title;
+ byId('transitionSubtitle').textContent=subtitle;
+ byId('stageTransition').classList.add('active');
+}
+function hideTransition(){byId('stageTransition').classList.remove('active')}
+async function transitionToStage6(){
+ showTransition('En camino al cliente','Preparando tu ruta…');
+ show('stage6');
+ const prep=preparedRoutePromise||prepareRouteBeforeStage6();
+ await Promise.race([
+  Promise.resolve(prep).catch(()=>{}),
+  new Promise(resolve=>setTimeout(resolve,8000))
+ ]);
+ if(!routeMap)initRealMap();
+ await new Promise(resolve=>setTimeout(resolve,650));
+ hideTransition();
+}
+
 function scanQrFrame(){
  if(!stream||qrDetected)return;
  const video=byId('video');
@@ -200,7 +234,10 @@ function scanQrFrame(){
    qrContext.drawImage(video,0,0,qrCanvas.width,qrCanvas.height);
    const frame=qrContext.getImageData(0,0,qrCanvas.width,qrCanvas.height);
    const result=window.jsQR(frame.data,frame.width,frame.height,{inversionAttempts:'attemptBoth'});
-   if(result&&result.data){qrDetected=true;byId('cameraMessage').textContent='¡Código QR detectado!';stopCamera();show('stage4');setTimeout(()=>show('stage5'),1500);return;}
+   if(result&&result.data){qrDetected=true;byId('cameraMessage').textContent='¡Código QR detectado!';stopCamera();show('stage4');setTimeout(()=>{
+ showTransition('Tienes el pedido correcto','Preparando el pedido…');
+ setTimeout(()=>{show('stage5');hideTransition()},1100);
+},850);return;}
   }
  }
  qrScanFrame=requestAnimationFrame(scanQrFrame);
@@ -220,7 +257,7 @@ goHandle.style.touchAction='none';
 function resetSlider(){goHandle.style.transition='transform .18s ease';goProgress.style.transition='width .18s ease';goHandle.style.transform='translateX(0px)';goProgress.style.width='0%'}
 goHandle.addEventListener('pointerdown',e=>{dragStart=e.clientX;dragging=true;dragOffset=0;goHandle.setPointerCapture(e.pointerId);goHandle.style.transition='none';goProgress.style.transition='none';e.preventDefault()});
 goHandle.addEventListener('pointermove',e=>{if(!dragging)return;const max=Math.max(0,goButton.clientWidth-goHandle.offsetWidth-8);dragOffset=Math.max(0,Math.min(e.clientX-dragStart,max));goHandle.style.transform=`translateX(${dragOffset}px)`;goProgress.style.width=`${Math.min(100,(dragOffset+goHandle.offsetWidth)/goButton.clientWidth*100)}%`});
-function finishSlider(){if(!dragging)return;dragging=false;const max=Math.max(0,goButton.clientWidth-goHandle.offsetWidth-8);const completed=dragOffset>=max*.82;if(completed){goHandle.style.transition='transform .12s ease';goProgress.style.transition='width .12s ease';goHandle.style.transform=`translateX(${max}px)`;goProgress.style.width='100%';setTimeout(()=>show('stage6'),140)}else resetSlider()}
+function finishSlider(){if(!dragging)return;dragging=false;const max=Math.max(0,goButton.clientWidth-goHandle.offsetWidth-8);const completed=dragOffset>=max*.82;if(completed){goHandle.style.transition='transform .12s ease';goProgress.style.transition='width .12s ease';goHandle.style.transform=`translateX(${max}px)`;goProgress.style.width='100%';setTimeout(()=>transitionToStage6(),140)}else resetSlider()}
 goHandle.addEventListener('pointerup',finishSlider);goHandle.addEventListener('pointercancel',()=>{dragging=false;resetSlider()});
 // Edita los datos del pedido desde la consola del navegador: updateOrder({restaurant,customer,code,productCount,logo}).
 function renderOrderCode(el,value){const digits=String(value??'').replace(/\D/g,'');const split=Math.max(0,digits.length-4);el.replaceChildren(document.createTextNode(digits.slice(0,split)));const strong=document.createElement('span');strong.className='last-four';strong.textContent=digits.slice(split);el.appendChild(strong)}
