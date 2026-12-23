@@ -134,17 +134,17 @@ html{font-size:16px}#app{min-height:0;height:100dvh;height:100svh} .screen{width
 .scan-instruction .bags{width:52px;min-width:52px;height:68px;display:flex;align-items:center;justify-content:center;font-size:0;line-height:1}
 .scan-instruction .bags img{display:block;width:48px;height:64px;object-fit:contain}
 
-/* Editor sencillo para cambiar los datos de cada pedido desde las etapas 1 y 5. */
-.edit-order-trigger{border:0;padding:0;cursor:pointer;color:#111}
-.edit-order-backdrop{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}
+/* Editor de los datos variables del pedido: solo logo, tienda, cliente, código y productos. */
+.edit-order-backdrop{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.48);display:none;align-items:flex-end;justify-content:center;padding:14px}
 .edit-order-backdrop.open{display:flex}
-.edit-order-sheet{width:100%;max-width:560px;max-height:88dvh;overflow:auto;background:#fff;border-radius:26px 26px 0 0;padding:22px 22px max(22px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
-.edit-order-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.edit-order-sheet{width:min(100%,560px);max-height:88vh;overflow:auto;background:#fff;border-radius:26px;padding:22px 20px calc(22px + env(safe-area-inset-bottom));box-shadow:0 12px 45px #0003;color:#171717}
+.edit-order-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
 .edit-order-head h2{font-size:25px;margin:0}
-.edit-order-head button{border:0;background:#eef1f5;border-radius:50%;width:40px;height:40px;font-size:28px}
-.edit-order-sheet label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#424a55}
-.edit-order-sheet input{width:100%;height:46px;border:1px solid #d7dce2;border-radius:11px;padding:0 12px;font-size:16px;color:#111;background:#fff}
-.edit-order-save{height:52px;border:0;border-radius:30px;background:#176b65;color:#fff;font-size:18px;font-weight:700;margin-top:6px}
+.edit-order-head button{border:0;background:#eef1f5;border-radius:50%;width:40px;height:40px;font-size:30px;line-height:1}
+.edit-order-sheet label{display:block;font-size:15px;font-weight:650;margin:13px 0;color:#343a40}
+.edit-order-sheet input{display:block;width:100%;box-sizing:border-box;margin-top:7px;min-height:48px;border:1px solid #cfd4da;border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;background:#fff;color:#111}
+.edit-order-sheet input[type=file]{padding:9px;font-size:14px}
+.edit-order-save{width:100%;height:54px;border:0;border-radius:30px;background:#176b65;color:#fff;font-size:19px;font-weight:700;margin-top:12px}
 
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
@@ -224,12 +224,11 @@ html{font-size:16px}#app{min-height:0;height:100dvh;height:100svh} .screen{width
 <div class="edit-order-backdrop" id="editOrderBackdrop">
  <form class="edit-order-sheet" id="editOrderForm">
   <div class="edit-order-head"><h2>Editar pedido</h2><button type="button" id="closeOrderEditor" aria-label="Cerrar">×</button></div>
-  <label>Restaurante<input id="editRestaurant" type="text" placeholder="Nombre del restaurante"></label>
-  <label>Nombre del cliente<input id="editCustomer" type="text" placeholder="Nombre del cliente"></label>
-  <label>Código del pedido<input id="editCode" type="text" inputmode="numeric" maxlength="18" placeholder="Código"></label>
-  <label>Cantidad de productos<input id="editProductCount" type="text" placeholder="Ej. 2 productos"></label>
-  <label>Logo / imagen del restaurante (URL)<input id="editLogo" type="url" placeholder="https://..."></label>
-  <label>Dirección de entrega<input id="editAddress" type="text" placeholder="Dirección del cliente"></label>
+  <label>Logo de la tienda<input id="editLogo" type="file" accept="image/*"></label>
+  <label>Nombre de la tienda<input id="editRestaurant" type="text" placeholder="Nombre de la tienda" required></label>
+  <label>Nombre del cliente<input id="editCustomer" type="text" placeholder="Nombre del cliente" required></label>
+  <label>Número de pedido<input id="editCode" type="text" inputmode="numeric" maxlength="18" placeholder="Número de pedido" required></label>
+  <label>Cantidad de productos<input id="editProductCount" type="number" inputmode="numeric" min="1" step="1" placeholder="Ej. 2" required></label>
   <button class="edit-order-save" type="submit">Guardar cambios</button>
  </form>
 </div>
@@ -300,44 +299,84 @@ goHandle.addEventListener('pointerdown',e=>{dragStart=e.clientX;dragging=true;dr
 goHandle.addEventListener('pointermove',e=>{if(!dragging)return;const max=Math.max(0,goButton.clientWidth-goHandle.offsetWidth-8);dragOffset=Math.max(0,Math.min(e.clientX-dragStart,max));goHandle.style.transform=`translateX(${dragOffset}px)`;goProgress.style.width=`${Math.min(100,(dragOffset+goHandle.offsetWidth)/goButton.clientWidth*100)}%`});
 function finishSlider(){if(!dragging)return;dragging=false;const max=Math.max(0,goButton.clientWidth-goHandle.offsetWidth-8);const completed=dragOffset>=max*.82;if(completed){goHandle.style.transition='transform .12s ease';goProgress.style.transition='width .12s ease';goHandle.style.transform=`translateX(${max}px)`;goProgress.style.width='100%';setTimeout(()=>transitionToStage6(),140)}else resetSlider()}
 goHandle.addEventListener('pointerup',finishSlider);goHandle.addEventListener('pointercancel',()=>{dragging=false;resetSlider()});
+// Edita los datos del pedido desde la consola del navegador: updateOrder({restaurant,customer,code,productCount,logo}).
+function renderOrderCode(el,value){const digits=String(value??'').replace(/\D/g,'');const split=Math.max(0,digits.length-4);el.replaceChildren(document.createTextNode(digits.slice(0,split)));const strong=document.createElement('span');strong.className='last-four';strong.textContent=digits.slice(split);el.appendChild(strong)}
+window.updateOrder=function(data={}){if(data.restaurant!==undefined)byId('restaurantName').textContent=data.restaurant;if(data.customer!==undefined)byId('customerName').textContent=data.customer;if(data.code!==undefined)renderOrderCode(byId('orderCode'),data.code);if(data.productCount!==undefined)byId('productCount').textContent=data.productCount;if(data.logo!==undefined){byId('restaurantLogo').src=data.logo;byId('restaurantLogo5').src=data.logo}byId('restaurantName5').textContent=byId('restaurantName').textContent;byId('customerName5').textContent=byId('customerName').textContent;renderOrderCode(byId('orderCode5'),byId('orderCode').textContent);byId('productCount5').textContent=byId('productCount').textContent;};
+byId('restaurantLogo5').src=byId('restaurantLogo').src;
 
-// Editor visual: abre desde el menú de las etapas 1 y 5.
+
+// Editor compartido por las etapas 1 y 5.
 const orderEditor=byId('editOrderBackdrop');
 function openOrderEditor(){
- byId('editRestaurant').value=byId('restaurantName')?.textContent.trim()||'';
- byId('editCustomer').value=byId('customerName')?.textContent.trim()||'';
- byId('editCode').value=(byId('orderCode')?.textContent||'').replace(/\D/g,'');
- byId('editProductCount').value=byId('productCount')?.textContent.trim()||'';
+ byId('editRestaurant').value=byId('restaurantName').textContent.trim();
+ byId('editCustomer').value=byId('customerName').textContent.trim();
+ byId('editCode').value=byId('orderCode').textContent.replace(/\D/g,'');
+ byId('editProductCount').value=(byId('productCount').textContent.match(/\d+/)||['1'])[0];
  byId('editLogo').value='';
- byId('editAddress').value=byId('routeDestinationAddress')?.textContent.trim()||'';
  orderEditor.classList.add('open');
 }
 document.querySelectorAll('.edit-order-trigger').forEach(button=>button.addEventListener('click',openOrderEditor));
 byId('closeOrderEditor').addEventListener('click',()=>orderEditor.classList.remove('open'));
 orderEditor.addEventListener('click',e=>{if(e.target===orderEditor)orderEditor.classList.remove('open')});
+
+function renderOrderCode(el,value){
+ const digits=String(value??'').replace(/\D/g,'');
+ const split=Math.max(0,digits.length-4);
+ el.replaceChildren(document.createTextNode(digits.slice(0,split)));
+ const strong=document.createElement('span');
+ strong.className='last-four';
+ strong.textContent=digits.slice(split);
+ el.appendChild(strong);
+}
+function syncOrderFields(){
+ byId('restaurantName5').textContent=byId('restaurantName').textContent;
+ byId('customerName5').textContent=byId('customerName').textContent;
+ renderOrderCode(byId('orderCode5'),byId('orderCode').textContent);
+ byId('productCount5').textContent=byId('productCount').textContent;
+ const routeName=byId('routeCustomerName');
+ if(routeName)routeName.textContent=byId('customerName').textContent;
+}
+window.updateOrder=function(data={}){
+ if(data.restaurant!==undefined)byId('restaurantName').textContent=data.restaurant;
+ if(data.customer!==undefined)byId('customerName').textContent=data.customer;
+ if(data.code!==undefined)renderOrderCode(byId('orderCode'),data.code);
+ if(data.productCount!==undefined)byId('productCount').textContent=data.productCount;
+ if(data.logo!==undefined){
+  byId('restaurantLogo').src=data.logo;
+  byId('restaurantLogo5').src=data.logo;
+ }
+ syncOrderFields();
+};
 byId('editOrderForm').addEventListener('submit',e=>{
  e.preventDefault();
- const data={
-  restaurant:byId('editRestaurant').value.trim(),
-  customer:byId('editCustomer').value.trim(),
-  code:byId('editCode').value.replace(/\D/g,''),
-  productCount:byId('editProductCount').value.trim(),
-  address:byId('editAddress').value.trim()
+ const save=logoData=>{
+  const count=Math.max(1,Number(byId('editProductCount').value)||1);
+  const data={
+   restaurant:byId('editRestaurant').value.trim(),
+   customer:byId('editCustomer').value.trim(),
+   code:byId('editCode').value.replace(/\D/g,''),
+   productCount:count+' productos'
+  };
+  if(logoData)data.logo=logoData;
+  window.updateOrder(data);
+  try{localStorage.setItem('pedidosDemoOrder',JSON.stringify({
+   restaurant:data.restaurant,customer:data.customer,code:data.code,
+   productCount:data.productCount,logo:logoData||byId('restaurantLogo').src
+  }));}catch(err){console.warn('No se pudieron guardar los datos localmente.',err);}
+  orderEditor.classList.remove('open');
  };
- const logo=byId('editLogo').value.trim();
- if(logo)data.logo=logo;
- window.updateOrder(data);
- if(data.address){
-  byId('routeDestinationAddress').textContent=data.address;
-  window.manualDeliveryAddress=data.address;
- }
- orderEditor.classList.remove('open');
+ const file=byId('editLogo').files?.[0];
+ if(!file){save(null);return;}
+ const reader=new FileReader();
+ reader.onload=()=>save(String(reader.result));
+ reader.onerror=()=>alert('No se pudo cargar el logo. Inténtalo de nuevo.');
+ reader.readAsDataURL(file);
 });
-
-// Edita los datos del pedido desde la consola del navegador: updateOrder({restaurant,customer,code,productCount,logo}).
-function renderOrderCode(el,value){const digits=String(value??'').replace(/\D/g,'');const split=Math.max(0,digits.length-4);el.replaceChildren(document.createTextNode(digits.slice(0,split)));const strong=document.createElement('span');strong.className='last-four';strong.textContent=digits.slice(split);el.appendChild(strong)}
-window.updateOrder=function(data={}){if(data.restaurant!==undefined)byId('restaurantName').textContent=data.restaurant;if(data.customer!==undefined)byId('customerName').textContent=data.customer;if(data.code!==undefined)renderOrderCode(byId('orderCode'),data.code);if(data.productCount!==undefined)byId('productCount').textContent=data.productCount;if(data.logo!==undefined){byId('restaurantLogo').src=data.logo;byId('restaurantLogo5').src=data.logo}byId('restaurantName5').textContent=byId('restaurantName').textContent;byId('customerName5').textContent=byId('customerName').textContent;renderOrderCode(byId('orderCode5'),byId('orderCode').textContent);byId('productCount5').textContent=byId('productCount').textContent;};
 byId('restaurantLogo5').src=byId('restaurantLogo').src;
+try{
+ const saved=JSON.parse(localStorage.getItem('pedidosDemoOrder')||'null');
+ if(saved)window.updateOrder(saved);
+}catch(err){console.warn('No se pudieron recuperar los datos guardados.',err);}
 
 let routeMap=null,routeLine=null,routeStartMarker=null,routeEndMarker=null;
 let gpsWatchId=null,liveLocationMarker=null,liveAccuracyCircle=null,gpsHasCentered=false;
@@ -421,7 +460,7 @@ async function generateRandomRoute(origin){
   const nameEl=byId('routeCustomerName');
   if(nameEl)nameEl.textContent=(byId('customerName')?.textContent||byId('customerName5')?.textContent||'Cliente').trim();
   const addressEl=byId('routeDestinationAddress');
-  if(addressEl)addressEl.textContent=window.manualDeliveryAddress||best.address||'Dirección de destino no disponible';
+  if(addressEl)addressEl.textContent=best.address||'Dirección de destino no disponible';
   const distanceEl=document.querySelector('.route-stats b');
   if(distanceEl)distanceEl.textContent=(best.route.distance>=1000?(best.route.distance/1000).toFixed(2)+' km':Math.round(best.route.distance)+' mts.');
  }catch(e){
