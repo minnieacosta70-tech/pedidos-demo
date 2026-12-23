@@ -218,7 +218,7 @@ html{font-size:16px}#app{min-height:0;height:100dvh;height:100svh} .screen{width
 <section class="screen route-screen" id="stage6">
  <header class="top route-top"><div class="circle"><span class="hamb">☰</span></div><div class="route-heading">En camino al cliente</div><div class="support" aria-label="Soporte"><svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true"><path d="M9 25v-4a15 15 0 0 1 30 0v4" fill="none" stroke="#344565" stroke-width="4" stroke-linecap="round"/><path d="M9 23h5v13H9a4 4 0 0 1-4-4v-5a4 4 0 0 1 4-4Zm30 0h-5v13h5a4 4 0 0 0 4-4v-5a4 4 0 0 0-4-4Z" fill="none" stroke="#344565" stroke-width="3.5" stroke-linejoin="round"/><path d="M35 36c-1 4-5 6-11 6" fill="none" stroke="#344565" stroke-width="3" stroke-linecap="round"/></svg></div></header>
  <div class="map-area" id="realMapArea">
-  <div id="realMap" class="real-map" aria-label="Mapa real de Modelia, Bogotá"></div>
+  <div id="realMap" class="real-map" aria-label="Mapa real centrado en tu ubicación GPS"></div>
   <div class="reward"><strong>+$8,200</strong><span>Al completar la ruta</span><b>›</b></div>
   <button class="compass" id="mapCompass" type="button" aria-label="Centrar mapa">
 <svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true">
@@ -490,73 +490,91 @@ async function generateRandomRoute(origin){
  if(routeGenerating)return;
  routeGenerating=true;
  const status=byId('routeCurrentTime');
- let best=null;
+ const addressEl=byId('routeDestinationAddress');
  try{
+  let best=null;
   if(preparedRoute&&preparedOrigin&&Math.abs(preparedOrigin[0]-origin[0])+Math.abs(preparedOrigin[1]-origin[1])<0.01){
    best=preparedRoute;
   }else if(preparedRoutePromise){
-   try{best=await preparedRoutePromise;}catch(e){best=null;}
+   try{best=await preparedRoutePromise;}catch(_){best=null;}
   }
   if(!best)best=await calculateRandomRoute(origin);
   randomRouteDestination=best.destination;
-  routeLine?.setLatLngs(best.route.coordinates);
-  routeStartMarker?.setLatLng(best.destination);
-  if(routeMap&&routeLine.getLatLngs().length)routeMap.fitBounds(routeLine.getBounds(),{padding:[55,55]});
+  if(routeLine)routeLine.setLatLngs(best.route.coordinates);
+  const finishIcon=L.divIcon({className:'',html:'<div style="width:52px;height:52px;border-radius:50%;background:#050505;border:3px solid white;display:grid;place-items:center;box-sizing:border-box"><svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><circle cx="24" cy="15" r="7" fill="#fff"/><path d="M10 40c0-9 5.8-15 14-15s14 6 14 15" fill="#fff"/></svg></div>',iconSize:[52,52],iconAnchor:[26,26]});
+  if(routeMap&&best.destination){
+   if(!routeStartMarker)routeStartMarker=L.marker(best.destination,{icon:finishIcon}).addTo(routeMap);
+   else routeStartMarker.setLatLng(best.destination);
+   if(routeLine&&routeLine.getLatLngs().length)routeMap.fitBounds(routeLine.getBounds(),{padding:[55,55]});
+  }
   randomRouteReady=true;
   if(status)status.title='Ruta calculada: '+(best.route.distance/1000).toFixed(2)+' km por calles.';
   const nameEl=byId('routeCustomerName');
   if(nameEl)nameEl.textContent=(byId('customerName')?.textContent||byId('customerName5')?.textContent||'Cliente').trim();
-  const addressEl=byId('routeDestinationAddress');
   if(addressEl)addressEl.textContent=best.address||'Dirección de destino no disponible';
   const distanceEl=document.querySelector('.route-stats b');
-  if(distanceEl)distanceEl.textContent=(best.route.distance>=1000?(best.route.distance/1000).toFixed(2)+' km':Math.round(best.route.distance)+' mts.');
+  if(distanceEl)distanceEl.textContent=best.route.distance>=1000?(best.route.distance/1000).toFixed(2)+' km':Math.round(best.route.distance)+' mts.';
  }catch(e){
   if(status)status.title=e.message||'No se pudo generar la ruta.';
+  if(addressEl)addressEl.textContent='Ubicación GPS detectada. No se pudo calcular la ruta; comprueba tu conexión.';
   console.warn('Ruta aleatoria:',e);
  }finally{routeGenerating=false;}
 }
 
 function initRealMap(){
  if(routeMap||!window.L)return;
- const fallback=[4.6840,-74.1222];
- routeMap=L.map('realMap',{zoomControl:false,attributionControl:true}).setView(fallback,13);
- L.tileLayer('https://api.mapbox.com/styles/v1/mapbox/streets-v12/tiles/256/{z}/{x}/{y}?access_token=pk.eyJ1IjoibWlubmllYWNvc3RhNzAiLCJhIjoiY214enM2MDdwMGRxZTJ4cW4wMjE3OHFrciJ9.0F791u_OaCbC6gjf3_H6jg',{
-  tileSize:256,maxZoom:20,attribution:'© Mapbox © OpenStreetMap'
- }).addTo(routeMap);
+ // El mapa no debe arrancar en una coordenada inventada ni mostrar marcadores falsos.
+ routeMap=L.map('realMap',{zoomControl:false,attributionControl:true}).setView(preparedOrigin||[0,0],preparedOrigin?16:2);
+ L.tileLayer('https://api.mapbox.com/styles/v1/mapbox/streets-v12/tiles/256/{z}/{x}/{y}?access_token=pk.eyJ1IjoibWlubmllYWNvc3RhNzAiLCJhIjoiY214enM2MDdwZTJ4cW4wMjE3OHFrciJ9.0F791u_OaCbC6gjf3_H6jg',{tileSize:256,maxZoom:20,attribution:'© Mapbox © OpenStreetMap'}).addTo(routeMap);
  routeLine=L.polyline([],{color:'#3478f6',weight:7,opacity:.95,lineCap:'round',lineJoin:'round'}).addTo(routeMap);
- const finishIcon=L.divIcon({className:'',html:'<div style="width:52px;height:52px;border-radius:50%;background:#050505;border:3px solid white;display:grid;place-items:center;box-sizing:border-box"><svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><circle cx="24" cy="15" r="7" fill="#fff"/><path d="M10 40c0-9 5.8-15 14-15s14 6 14 15" fill="#fff"/></svg></div>',iconSize:[52,52],iconAnchor:[26,26]});
  const riderIcon=L.divIcon({className:'',html:'<div style="font-size:30px;filter:drop-shadow(0 2px 3px #0005)">🛵</div>',iconSize:[36,36],iconAnchor:[18,18]});
- routeStartMarker=L.marker(fallback,{icon:finishIcon}).addTo(routeMap);
- liveLocationMarker=L.marker(fallback,{icon:riderIcon}).addTo(routeMap);
- liveAccuracyCircle=L.circle(fallback,{radius:30,color:'#1677ee',weight:1,fillOpacity:.10}).addTo(routeMap);
- setTimeout(()=>routeMap.invalidateSize(),250);
  if(preparedOrigin){
-  liveLocationMarker.setLatLng(preparedOrigin);
-  liveAccuracyCircle.setLatLng(preparedOrigin);
-  
+  liveLocationMarker=L.marker(preparedOrigin,{icon:riderIcon}).addTo(routeMap);
+  liveAccuracyCircle=L.circle(preparedOrigin,{radius:30,color:'#1677ee',weight:1,fillOpacity:.10}).addTo(routeMap);
  }
- if(preparedRoute){
+ if(preparedRoute&&preparedRoute.route){
   routeLine.setLatLngs(preparedRoute.route.coordinates);
-  routeStartMarker.setLatLng(preparedRoute.destination);
+  const finishIcon=L.divIcon({className:'',html:'<div style="width:52px;height:52px;border-radius:50%;background:#050505;border:3px solid white;display:grid;place-items:center;box-sizing:border-box"><svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><circle cx="24" cy="15" r="7" fill="#fff"/><path d="M10 40c0-9 5.8-15 14-15s14 6 14 15" fill="#fff"/></svg></div>',iconSize:[52,52],iconAnchor:[26,26]});
+  routeStartMarker=L.marker(preparedRoute.destination,{icon:finishIcon}).addTo(routeMap);
   randomRouteDestination=preparedRoute.destination;
   randomRouteReady=true;
-  routeMap.fitBounds(routeLine.getBounds(),{padding:[55,55]});
+  if(routeLine.getLatLngs().length)routeMap.fitBounds(routeLine.getBounds(),{padding:[55,55]});
  }
+ setTimeout(()=>routeMap.invalidateSize(),250);
+ gpsHasCentered=!!preparedOrigin;
  startLiveLocation();
 }
 function startLiveLocation(){
  const status=byId('routeCurrentTime');
- if(!navigator.geolocation){if(status)status.title='Este navegador no permite obtener la ubicación.';return;}
+ const addressEl=byId('routeDestinationAddress');
+ if(!navigator.geolocation){
+  if(status)status.title='Este navegador no permite obtener la ubicación.';
+  if(addressEl)addressEl.textContent='No se puede acceder al GPS desde este navegador.';
+  return;
+ }
  if(status)status.title='Solicitando permiso para usar la ubicación GPS…';
+ if(addressEl&&!preparedRoute)addressEl.textContent='Esperando señal GPS…';
+ if(gpsWatchId!==null&&gpsWatchId!==undefined)navigator.geolocation.clearWatch(gpsWatchId);
  gpsWatchId=navigator.geolocation.watchPosition(async pos=>{
   const here=[pos.coords.latitude,pos.coords.longitude];
-  liveLocationMarker?.setLatLng(here);
-  liveAccuracyCircle?.setLatLng(here).setRadius(Math.max(8,pos.coords.accuracy||25));
+  const riderIcon=L.divIcon({className:'',html:'<div style="font-size:30px;filter:drop-shadow(0 2px 3px #0005)">🛵</div>',iconSize:[36,36],iconAnchor:[18,18]});
+  if(!liveLocationMarker)liveLocationMarker=L.marker(here,{icon:riderIcon}).addTo(routeMap);
+  else liveLocationMarker.setLatLng(here);
+  const accuracy=Math.max(8,pos.coords.accuracy||25);
+  if(!liveAccuracyCircle)liveAccuracyCircle=L.circle(here,{radius:accuracy,color:'#1677ee',weight:1,fillOpacity:.10}).addTo(routeMap);
+  else liveAccuracyCircle.setLatLng(here).setRadius(accuracy);
+  if(!gpsHasCentered){
+   gpsHasCentered=true;
+   routeMap.setView(here,16);
+   if(addressEl)addressEl.textContent='GPS detectado. Calculando recorrido…';
+   await generateRandomRoute(here);
+  }
   if(status)status.title='GPS activo · precisión aproximada '+Math.round(pos.coords.accuracy||0)+' metros';
-  if(!gpsHasCentered){gpsHasCentered=true;await generateRandomRoute(here);}
  },err=>{
   const messages={1:'Permiso de ubicación denegado. Activa Ubicación para este sitio en Chrome.',2:'No se pudo determinar la ubicación. Comprueba que el GPS esté activado.',3:'El GPS tardó demasiado. Inténtalo de nuevo en un lugar despejado.'};
-  if(status)status.title=messages[err.code]||'No se pudo obtener la ubicación GPS.';
+  const message=messages[err.code]||'No se pudo obtener la ubicación GPS.';
+  if(status)status.title=message;
+  if(addressEl&&!preparedRoute)addressEl.textContent=message;
   console.warn('Geolocalización:',err.message);
  },{enableHighAccuracy:true,maximumAge:0,timeout:20000});
 }
