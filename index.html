@@ -143,7 +143,7 @@ html{font-size:16px}#app{min-height:0;height:100dvh;height:100svh} .screen{width
 .edit-order-head h2{font-size:25px;margin:0}
 .edit-order-head button{border:0;background:#eef1f5;border-radius:50%;width:40px;height:40px;font-size:28px}
 .edit-order-sheet label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#424a55}
-.edit-order-sheet input{width:100%;height:46px;border:1px solid #d7dce2;border-radius:11px;padding:0 12px;font-size:16px;color:#111;background:#fff}
+.edit-order-sheet input{width:100%;min-height:46px;border:1px solid #d7dce2;border-radius:11px;padding:0 12px;font-size:16px;color:#111;background:#fff}.edit-order-sheet input[type=file]{height:auto;padding:10px}
 .edit-order-save{height:52px;border:0;border-radius:30px;background:#176b65;color:#fff;font-size:18px;font-weight:700;margin-top:6px}
 
 </style>
@@ -228,7 +228,8 @@ html{font-size:16px}#app{min-height:0;height:100dvh;height:100svh} .screen{width
   <label>Nombre del cliente<input id="editCustomer" type="text" placeholder="Nombre del cliente"></label>
   <label>Código del pedido<input id="editCode" type="text" inputmode="numeric" maxlength="18" placeholder="Código"></label>
   <label>Cantidad de productos<input id="editProductCount" type="text" placeholder="Ej. 2 productos"></label>
-  <label>Logo / imagen del restaurante (URL)<input id="editLogo" type="url" placeholder="https://..."></label>
+  <label>Logo / imagen del restaurante (URL, opcional)<input id="editLogo" type="url" placeholder="https://..."></label>
+  <label>O seleccionar una imagen del teléfono<input id="editLogoFile" type="file" accept="image/*"></label>
   <label>Dirección de entrega<input id="editAddress" type="text" placeholder="Dirección del cliente"></label>
   <button class="edit-order-save" type="submit">Guardar cambios</button>
  </form>
@@ -308,14 +309,14 @@ function openOrderEditor(){
  byId('editCustomer').value=byId('customerName')?.textContent.trim()||'';
  byId('editCode').value=(byId('orderCode')?.textContent||'').replace(/\D/g,'');
  byId('editProductCount').value=byId('productCount')?.textContent.trim()||'';
- byId('editLogo').value='';
+ byId('editLogo').value='';byId('editLogoFile').value='';
  byId('editAddress').value=byId('routeDestinationAddress')?.textContent.trim()||'';
  orderEditor.classList.add('open');
 }
 document.querySelectorAll('.edit-order-trigger').forEach(button=>button.addEventListener('click',openOrderEditor));
 byId('closeOrderEditor').addEventListener('click',()=>orderEditor.classList.remove('open'));
 orderEditor.addEventListener('click',e=>{if(e.target===orderEditor)orderEditor.classList.remove('open')});
-byId('editOrderForm').addEventListener('submit',e=>{
+byId('editOrderForm').addEventListener('submit',async e=>{
  e.preventDefault();
  const data={
   restaurant:byId('editRestaurant').value.trim(),
@@ -325,7 +326,15 @@ byId('editOrderForm').addEventListener('submit',e=>{
   address:byId('editAddress').value.trim()
  };
  const logo=byId('editLogo').value.trim();
- if(logo)data.logo=logo;
+ const file=byId('editLogoFile').files?.[0];
+ if(file){
+  data.logo=await new Promise((resolve,reject)=>{
+   const reader=new FileReader();
+   reader.onload=()=>resolve(String(reader.result));
+   reader.onerror=reject;
+   reader.readAsDataURL(file);
+  });
+ }else if(logo)data.logo=logo;
  window.updateOrder(data);
  if(data.address){
   byId('routeDestinationAddress').textContent=data.address;
@@ -336,8 +345,34 @@ byId('editOrderForm').addEventListener('submit',e=>{
 
 // Edita los datos del pedido desde la consola del navegador: updateOrder({restaurant,customer,code,productCount,logo}).
 function renderOrderCode(el,value){const digits=String(value??'').replace(/\D/g,'');const split=Math.max(0,digits.length-4);el.replaceChildren(document.createTextNode(digits.slice(0,split)));const strong=document.createElement('span');strong.className='last-four';strong.textContent=digits.slice(split);el.appendChild(strong)}
-window.updateOrder=function(data={}){if(data.restaurant!==undefined)byId('restaurantName').textContent=data.restaurant;if(data.customer!==undefined)byId('customerName').textContent=data.customer;if(data.code!==undefined)renderOrderCode(byId('orderCode'),data.code);if(data.productCount!==undefined)byId('productCount').textContent=data.productCount;if(data.logo!==undefined){byId('restaurantLogo').src=data.logo;byId('restaurantLogo5').src=data.logo}byId('restaurantName5').textContent=byId('restaurantName').textContent;byId('customerName5').textContent=byId('customerName').textContent;renderOrderCode(byId('orderCode5'),byId('orderCode').textContent);byId('productCount5').textContent=byId('productCount').textContent;};
+window.updateOrder=function(data={},save=true){
+ if(data.restaurant!==undefined)byId('restaurantName').textContent=data.restaurant;
+ if(data.customer!==undefined)byId('customerName').textContent=data.customer;
+ if(data.code!==undefined)renderOrderCode(byId('orderCode'),data.code);
+ if(data.productCount!==undefined)byId('productCount').textContent=data.productCount;
+ if(data.logo!==undefined){byId('restaurantLogo').src=data.logo;byId('restaurantLogo5').src=data.logo}
+ if(data.address!==undefined){byId('routeDestinationAddress').textContent=data.address;window.manualDeliveryAddress=data.address}
+ byId('restaurantName5').textContent=byId('restaurantName').textContent;
+ byId('customerName5').textContent=byId('customerName').textContent;
+ renderOrderCode(byId('orderCode5'),byId('orderCode').textContent);
+ byId('productCount5').textContent=byId('productCount').textContent;
+ if(save){
+  const snapshot={
+   restaurant:byId('restaurantName').textContent,
+   customer:byId('customerName').textContent,
+   code:byId('orderCode').textContent.replace(/\D/g,''),
+   productCount:byId('productCount').textContent,
+   logo:byId('restaurantLogo').src,
+   address:window.manualDeliveryAddress||byId('routeDestinationAddress').textContent
+  };
+  try{localStorage.setItem('pedidosDemoOrder',JSON.stringify(snapshot))}catch(err){}
+ }
+};
 byId('restaurantLogo5').src=byId('restaurantLogo').src;
+try{
+ const saved=JSON.parse(localStorage.getItem('pedidosDemoOrder')||'null');
+ if(saved&&typeof saved==='object')window.updateOrder(saved,false);
+}catch(err){}
 
 let routeMap=null,routeLine=null,routeStartMarker=null,routeEndMarker=null;
 let gpsWatchId=null,liveLocationMarker=null,liveAccuracyCircle=null,gpsHasCentered=false;
