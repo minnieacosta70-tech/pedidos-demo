@@ -251,15 +251,39 @@ function showTransition(title,subtitle='Un momento…'){
 }
 function hideTransition(){byId('stageTransition').classList.remove('active')}
 async function transitionToStage6(){
+ // Mantener la pantalla de carga mientras se termina de preparar GPS y ruta.
  showTransition('En camino al cliente','');
+ let ready=null;
+ try{
+  ready=preparedRoute||await (preparedRoutePromise||prepareRouteBeforeStage6());
+ }catch(err){
+  console.warn('La ruta anticipada no estaba lista; reintentando GPS y ruta:',err);
+  preparedRoutePromise=null;
+  try{ready=await prepareRouteBeforeStage6();}catch(retryError){
+   console.warn('No se pudo preparar la ruta antes de abrir el mapa:',retryError);
+  }
+ }
+ // Solo mostrar la etapa 6 cuando la ruta ya esté preparada o el intento haya fallado.
  show('stage6');
- const prep=preparedRoutePromise||prepareRouteBeforeStage6();
- await Promise.race([
-  Promise.resolve(prep).catch(()=>{}),
-  new Promise(resolve=>setTimeout(resolve,8000))
- ]);
  if(!routeMap)initRealMap();
- await new Promise(resolve=>setTimeout(resolve,650));
+ if(ready&&routeMap){
+  preparedRoute=ready;
+  routeLine?.setLatLngs(ready.route.coordinates);
+  routeStartMarker?.setLatLng(ready.destination);
+  if(preparedOrigin){
+   liveLocationMarker?.setLatLng(preparedOrigin);
+   liveAccuracyCircle?.setLatLng(preparedOrigin);
+   routeMap.setView(preparedOrigin,16);
+  }
+  if(routeLine?.getLatLngs().length)routeMap.fitBounds(routeLine.getBounds(),{padding:[55,55]});
+  randomRouteDestination=ready.destination;
+  randomRouteReady=true;
+  const addressEl=byId('routeDestinationAddress');
+  if(addressEl)addressEl.textContent=ready.address||'Dirección de destino no disponible';
+  const distanceEl=document.querySelector('.route-stats b');
+  if(distanceEl)distanceEl.textContent=(ready.route.distance>=1000?(ready.route.distance/1000).toFixed(2)+' km':Math.round(ready.route.distance)+' mts.');
+ }
+ await new Promise(resolve=>setTimeout(resolve,250));
  hideTransition();
 }
 
@@ -483,6 +507,18 @@ function initRealMap(){
  liveLocationMarker=L.marker(fallback,{icon:riderIcon}).addTo(routeMap);
  liveAccuracyCircle=L.circle(fallback,{radius:30,color:'#1677ee',weight:1,fillOpacity:.10}).addTo(routeMap);
  setTimeout(()=>routeMap.invalidateSize(),250);
+ if(preparedOrigin){
+  liveLocationMarker.setLatLng(preparedOrigin);
+  liveAccuracyCircle.setLatLng(preparedOrigin);
+  routeMap.setView(preparedOrigin,16);
+ }
+ if(preparedRoute){
+  routeLine.setLatLngs(preparedRoute.route.coordinates);
+  routeStartMarker.setLatLng(preparedRoute.destination);
+  randomRouteDestination=preparedRoute.destination;
+  randomRouteReady=true;
+  routeMap.fitBounds(routeLine.getBounds(),{padding:[55,55]});
+ }
  startLiveLocation();
 }
 function startLiveLocation(){
