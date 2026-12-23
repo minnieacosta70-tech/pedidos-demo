@@ -124,7 +124,7 @@ html{font-size:16px}#app{min-height:0;height:100dvh;height:100svh} .screen{width
 #stageTransition{position:fixed;inset:0;z-index:9999;background:#fff;display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px;text-align:center}
 #stageTransition.active{display:flex}
 .transition-check{width:132px;height:132px;border-radius:50%;background:#c5dfc8;display:grid;place-items:center;position:relative;margin-bottom:48px}
-.transition-check:before{content:'';position:absolute;inset:0;border:5px solid transparent;border-right-color:#111;border-bottom-color:#111;border-radius:50%;animation:transitionSpin .85s linear infinite}
+.transition-check:before{content:'';position:absolute;width:34px;height:58px;left:calc(50% - 3px);top:calc(100% - 2px);box-sizing:border-box;border:0;border-right:6px solid #111;border-radius:0 50% 50% 0;transform-origin:top center;animation:transitionSpin .85s linear infinite}
 .transition-check span{width:66px;height:66px;border-radius:50%;background:#fff;color:#b9d8bd;display:grid;place-items:center;font-size:48px;font-weight:700;line-height:1}
 .transition-title{font-size:clamp(30px,7vw,46px);line-height:1.18;font-weight:300;color:#aaa;max-width:620px}
 .transition-subtitle{font-size:16px;color:#8b929b;margin-top:16px}
