@@ -224,11 +224,12 @@ byId('restaurantLogo5').src=byId('restaurantLogo').src;
 let routeMap=null,routeLine=null,routeStartMarker=null,routeEndMarker=null;
 function initRealMap(){
  if(routeMap||!window.L)return;
- // Zona de Modelia, Bogotá. Coordenadas de demostración configurables.
+ // Mapa base de OpenStreetMap. Las posiciones y la ruta siguen siendo de demostración.
  const destination=[4.6826,-74.1198], rider=[4.6840,-74.1222];
  routeMap=L.map('realMap',{zoomControl:false,attributionControl:true}).setView([4.6833,-74.1212],16);
- L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{
-  subdomains:'abcd',maxZoom:20,attribution:'© OpenStreetMap © CARTO'
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+  maxZoom:19,
+  attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>'
  }).addTo(routeMap);
  const routePoints=[rider,[4.6837,-74.1217],[4.6832,-74.1212],[4.6829,-74.1205],destination];
  routeLine=L.polyline(routePoints,{color:'#3478f6',weight:8,opacity:.96,lineCap:'round',lineJoin:'round'}).addTo(routeMap);
