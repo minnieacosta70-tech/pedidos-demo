@@ -160,8 +160,7 @@ html{font-size:16px}#app{min-height:0;height:100dvh;height:100svh} .screen{width
 #startupSplash .startup-progress span{display:block;width:48%;height:100%;background:#ff625f;animation:startupLoad 1.25s ease-in-out infinite alternate}
 #startupSplash .startup-center{position:static;display:block;color:#ff625f;font-size:clamp(18px,3.2vw,25px);font-weight:400}
 #startupSplash .startup-center div{position:absolute;top:8.7%;left:0;width:100%;text-align:center}
-#startupSplash img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block;width:min(46vw,300px);height:auto;object-fit:contain;opacity:0;animation:startupLogoIn .35s ease 1.7s forwards}
-@keyframes startupLogoIn{to{opacity:1}}
+#startupSplash img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block;width:min(46vw,300px);height:auto;object-fit:contain}
 @keyframes startupLoad{from{transform:translateX(-35%)}to{transform:translateX(145%)}}
 
 </style>
@@ -576,6 +575,6 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 \n<script>
-window.addEventListener('load',()=>{const splash=document.getElementById('startupSplash');if(!splash)return;setTimeout(()=>{splash.classList.add('done');setTimeout(()=>splash.remove(),300);},2800);});
+window.addEventListener('load',()=>{const splash=document.getElementById('startupSplash');if(!splash)return;setTimeout(()=>{splash.classList.add('done');setTimeout(()=>splash.remove(),300);},1900);});
 </script>
 </body></html>
