@@ -172,7 +172,7 @@ html{font-size:16px}#app{min-height:0;height:100dvh;height:100svh} .screen{width
   <div class="reward"><strong>+$8,200</strong><span>Al completar la ruta</span><b>›</b></div>
   <button class="compass" id="mapCompass" type="button" aria-label="Centrar mapa">◆</button>
   <div class="map-controls"><button id="mapLocate" type="button" aria-label="Mi ubicación">⊙</button><button type="button" aria-label="Seguridad">⬟</button><button id="mapZoomIn" type="button" aria-label="Acercar">✚</button></div>
-  <div class="moto" id="mapMoto">🛵</div>
+  
  </div>
  <section class="route-sheet"><button class="navigate" type="button">Navegar</button><div class="route-kicker">EN CAMINO A ENTREGAR</div><h2 id="routeCustomerName">Cliente</h2><p class="address" id="routeDestinationAddress">Calculando dirección del domicilio…</p><div class="route-stats"><div><strong id="routeCurrentTime">--:--</strong><span>Hora actual</span></div><b>478 mts.</b></div></section>
 </section>
@@ -293,7 +293,7 @@ function initRealMap(){
   subdomains:'abc',maxZoom:19,attribution:'© OpenStreetMap contributors'
  }).addTo(routeMap);
  routeLine=L.polyline([],{color:'#3478f6',weight:7,opacity:.95,lineCap:'round',lineJoin:'round'}).addTo(routeMap);
- const finishIcon=L.divIcon({className:'',html:'<div style="width:48px;height:48px;border-radius:50%;background:#050505;border:3px solid white;color:white;display:grid;place-items:center;font-size:24px">◆</div>',iconSize:[48,48],iconAnchor:[24,24]});
+ const finishIcon=L.divIcon({className:'',html:'<div style="width:52px;height:52px;border-radius:50%;background:#050505;border:3px solid white;display:grid;place-items:center;box-sizing:border-box"><svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><circle cx="24" cy="15" r="7" fill="#fff"/><path d="M10 40c0-9 5.8-15 14-15s14 6 14 15" fill="#fff"/></svg></div>',iconSize:[52,52],iconAnchor:[26,26]});
  const riderIcon=L.divIcon({className:'',html:'<div style="font-size:30px;filter:drop-shadow(0 2px 3px #0005)">🛵</div>',iconSize:[36,36],iconAnchor:[18,18]});
  routeStartMarker=L.marker(fallback,{icon:finishIcon}).addTo(routeMap);
  liveLocationMarker=L.marker(fallback,{icon:riderIcon}).addTo(routeMap);
