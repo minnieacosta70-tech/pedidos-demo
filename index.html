@@ -363,8 +363,8 @@ function initRealMap(){
  if(routeMap||!window.L)return;
  const fallback=[4.6840,-74.1222];
  routeMap=L.map('realMap',{zoomControl:false,attributionControl:true}).setView(fallback,16);
- L.tileLayer('https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_5ud3_1_569886d669a76bfdac387ba5',{
-  maxZoom:20,attribution:'© OpenStreetMap contributors © CARTO'
+ L.tileLayer('https://api.mapbox.com/styles/v1/mapbox/streets-v12/tiles/256/{z}/{x}/{y}?access_token=pk.eyJ1IjoibWlubmllYWNvc3RhNzAiLCJhIjoiY214enM2MDdwMGRxZTJ4cW4wMjE3OHFrciJ9.0F791u_OaCbC6gjf3_H6jg',{
+  tileSize:256,maxZoom:20,attribution:'© Mapbox © OpenStreetMap'
  }).addTo(routeMap);
  routeLine=L.polyline([],{color:'#3478f6',weight:7,opacity:.95,lineCap:'round',lineJoin:'round'}).addTo(routeMap);
  const finishIcon=L.divIcon({className:'',html:'<div style="width:52px;height:52px;border-radius:50%;background:#050505;border:3px solid white;display:grid;place-items:center;box-sizing:border-box"><svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><circle cx="24" cy="15" r="7" fill="#fff"/><path d="M10 40c0-9 5.8-15 14-15s14 6 14 15" fill="#fff"/></svg></div>',iconSize:[52,52],iconAnchor:[26,26]});
