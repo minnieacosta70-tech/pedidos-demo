@@ -188,7 +188,7 @@ html{font-size:16px}#app{min-height:0;height:100dvh;height:100svh} .screen{width
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script>
 const byId=id=>document.getElementById(id);let digits='';let stream=null,qrScanFrame=0,qrCanvas=null,qrContext=null,qrDetected=false;
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));if(id==='stage3'){byId('stage2').classList.add('active');byId('stage3').classList.add('active')}else{byId(id).classList.add('active')}if(id==='stage6')setTimeout(initRealMap,80)}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));if(id==='stage3'){byId('stage2').classList.add('active');byId('stage3').classList.add('active')}else{byId(id).classList.add('active')}if(id==='stage5')prepareRouteBeforeStage6();if(id==='stage6')setTimeout(initRealMap,40)}
 function scanQrFrame(){
  if(!stream||qrDetected)return;
  const video=byId('video');
@@ -255,35 +255,61 @@ async function reverseGeocode(point){
  const area=[a.suburb||a.neighbourhood||a.quarter,a.city||a.town||a.municipality].filter(Boolean).join(', ');
  return [street,area].filter(Boolean).join(', ')||data.display_name||'';
 }
+let preparedRoutePromise=null,preparedRoute=null,preparedOrigin=null;
+function getCurrentGpsPosition(){
+ return new Promise((resolve,reject)=>{
+  if(!navigator.geolocation)return reject(new Error('Este navegador no permite obtener la ubicación.'));
+  navigator.geolocation.getCurrentPosition(
+   p=>resolve([p.coords.latitude,p.coords.longitude]),
+   e=>reject(new Error(e.code===1?'Permite el acceso a la ubicación GPS.':'No se pudo obtener la ubicación GPS.')),
+   {enableHighAccuracy:true,maximumAge:8000,timeout:12000}
+  );
+ });
+}
+async function calculateRandomRoute(origin){
+ const candidates=Array.from({length:4},()=>randomPointAround(origin[0],origin[1],850+Math.random()*650,Math.random()*360));
+ const results=await Promise.allSettled(candidates.map(destination=>getRoadRoute(origin,destination).then(route=>({destination,route,difference:Math.abs(route.distance-TARGET_ROUTE_METERS)}))));
+ const valid=results.filter(r=>r.status==='fulfilled').map(r=>r.value).sort((a,b)=>a.difference-b.difference);
+ if(!valid.length)throw new Error('No se pudo calcular la ruta. Revisa la conexión.');
+ return valid[0];
+}
+function prepareRouteBeforeStage6(){
+ if(preparedRoutePromise||randomRouteReady)return preparedRoutePromise;
+ const name=(byId('customerName')?.textContent||byId('customerName5')?.textContent||'Cliente').trim();
+ const nameEl=byId('routeCustomerName');if(nameEl)nameEl.textContent=name;
+ const addressEl=byId('routeDestinationAddress');if(addressEl)addressEl.textContent='Calculando dirección…';
+ preparedRoutePromise=(async()=>{
+  const origin=await getCurrentGpsPosition();
+  preparedOrigin=origin;
+  const best=await calculateRandomRoute(origin);
+  const address=await reverseGeocode(best.destination).catch(()=> 'Dirección de destino no disponible');
+  preparedRoute={...best,address};
+  return preparedRoute;
+ })().catch(err=>{preparedRoutePromise=null;console.warn('Preparación anticipada de ruta:',err);throw err;});
+ return preparedRoutePromise;
+}
 async function generateRandomRoute(origin){
  if(routeGenerating)return;
  routeGenerating=true;
  const status=byId('routeCurrentTime');
- if(status)status.title='Calculando el domicilio a unos 2 km por calles…';
  let best=null;
  try{
-  // Se prueban destinos aleatorios y se elige el recorrido por calles más cercano a 2 km.
-  for(let attempt=0;attempt<16;attempt++){
-   const radius=850+Math.random()*650,bearing=Math.random()*360;
-   const candidate=randomPointAround(origin[0],origin[1],radius,bearing);
-   try{
-    const route=await getRoadRoute(origin,candidate);
-    const difference=Math.abs(route.distance-TARGET_ROUTE_METERS);
-    if(!best||difference<best.difference)best={destination:candidate,route,difference};
-    if(difference<=350)break;
-   }catch(e){/* prueba otro destino */}
+  if(preparedRoute&&preparedOrigin&&Math.abs(preparedOrigin[0]-origin[0])+Math.abs(preparedOrigin[1]-origin[1])<0.01){
+   best=preparedRoute;
+  }else if(preparedRoutePromise){
+   try{best=await preparedRoutePromise;}catch(e){best=null;}
   }
-  if(!best)throw new Error('No se pudo calcular una ruta. Revisa la conexión e inténtalo otra vez.');
+  if(!best)best=await calculateRandomRoute(origin);
   randomRouteDestination=best.destination;
   routeLine?.setLatLngs(best.route.coordinates);
   routeStartMarker?.setLatLng(best.destination);
-  routeMap?.fitBounds(routeLine.getBounds(),{padding:[55,55]});
+  if(routeMap&&routeLine.getLatLngs().length)routeMap.fitBounds(routeLine.getBounds(),{padding:[55,55]});
   randomRouteReady=true;
   if(status)status.title='Ruta calculada: '+(best.route.distance/1000).toFixed(2)+' km por calles.';
-  const nameEl=document.getElementById('routeCustomerName');
+  const nameEl=byId('routeCustomerName');
   if(nameEl)nameEl.textContent=(byId('customerName')?.textContent||byId('customerName5')?.textContent||'Cliente').trim();
-  const addressEl=document.getElementById('routeDestinationAddress');
-  if(addressEl){addressEl.textContent='Buscando dirección…';reverseGeocode(best.destination).then(addr=>{addressEl.textContent=addr||'Dirección de destino no disponible';}).catch(()=>{addressEl.textContent='Dirección de destino no disponible';});}
+  const addressEl=byId('routeDestinationAddress');
+  if(addressEl)addressEl.textContent=best.address||'Dirección de destino no disponible';
   const distanceEl=document.querySelector('.route-stats b');
   if(distanceEl)distanceEl.textContent=(best.route.distance>=1000?(best.route.distance/1000).toFixed(2)+' km':Math.round(best.route.distance)+' mts.');
  }catch(e){
@@ -291,6 +317,7 @@ async function generateRandomRoute(origin){
   console.warn('Ruta aleatoria:',e);
  }finally{routeGenerating=false;}
 }
+
 function initRealMap(){
  if(routeMap||!window.L)return;
  const fallback=[4.6840,-74.1222];
