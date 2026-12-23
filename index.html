@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no,interactive-widget=overlays-content">
 <meta name="theme-color" content="#f6f9fc">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -90,23 +90,8 @@ html{font-size:16px}#app{min-height:0;height:100dvh;height:100svh} .screen{width
  .manual-head{padding:16px 5%;gap:12px;font-size:clamp(20px,5vw,25px)}.manual-help{font-size:clamp(15px,3.8vw,18px);padding:10px 6%}.manual-entry{padding:8px 0 16px}.manual-keypad{gap:8px;padding:10px 12% 16px}.manual-key{height:clamp(48px,8vh,60px);font-size:25px}
  .collected-card{padding:12px 13px}.post-action{height:55px;font-size:19px;margin-top:9px}
 }
-.manual-screen{position:absolute;inset:0;z-index:20;display:none;flex:none;background:rgba(0,0,0,.58);color:#080808;align-items:flex-end;overflow:hidden}.manual-screen.active{display:flex}.manual-sheet{width:100%;background:#fff;border-radius:30px 30px 0 0;padding:28px 5.7% max(22px,env(safe-area-inset-bottom));box-shadow:0 -4px 18px #0002}.manual-head{display:flex;align-items:flex-start;gap:16px;padding:0;margin:0 0 18px;font-size:clamp(23px,5vw,34px);line-height:1.18;font-weight:600}.manual-head .back{width:54px;height:54px;flex:none;font-size:34px}.manual-help{padding:0;margin:0 0 28px;font-size:clamp(16px,4vw,22px);line-height:1.35;color:#505866}.manual-entry{display:flex;justify-content:center;padding:0;margin:0 auto;position:relative;max-width:360px}.manual-entry .code-input{position:absolute;inset:0;width:100%;height:100%;max-width:none;opacity:.01;border:0;letter-spacing:0;z-index:2}.digit-row{display:flex;justify-content:center;gap:clamp(16px,5vw,42px);width:100%;padding:4px 0 22px}.digit-dot{width:clamp(48px,14vw,72px);height:clamp(48px,14vw,72px);border:2px solid #111;border-radius:50%;display:grid;place-items:center;font-size:30px;background:#fff}.digit-dot.filled{border-color:#111}.manual-keypad{display:none}.manual-key{display:none}.route-screen{background:#f5f8fb}.route-top{background:#f5f8fb}.map-area{position:relative;flex:1;min-height:0;overflow:hidden}.map-art{position:absolute;width:100%;height:100%;inset:0}.reward{position:absolute;top:14px;left:25%;width:48%;background:#fff;border-radius:40px;padding:12px 18px;box-shadow:0 2px 8px #0001;display:flex;flex-direction:column;font-size:15px}.reward strong{font-size:23px}.reward b{position:absolute;right:14px;top:25px;font-size:28px}.compass{position:absolute;right:14px;top:18px;width:62px;height:62px;border:0;border-radius:50%;background:#000;color:#fff;font-size:30px}.map-controls{position:absolute;left:12px;top:42%;display:flex;flex-direction:column;gap:10px}.map-controls button{width:52px;height:52px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 7px #0002;font-size:26px}.moto{position:absolute;left:45%;top:66%;font-size:30px}.route-sheet{flex:none;background:#fff;border-radius:28px 28px 0 0;padding:16px 5% 20px;box-shadow:0 -3px 10px #0001}.navigate{width:100%;height:54px;border:0;border-radius:35px;background:#087cf5;color:#fff;font-size:20px;font-weight:600;margin-bottom:24px}.route-kicker{font-size:13px;color:#505866;margin-bottom:8px}.route-sheet h2{font-size:clamp(22px,4.7vw,31px);line-height:1.2;font-weight:500;margin:0 0 10px}.address{font-size:clamp(17px,3.8vw,22px);color:#505866;margin:0 0 16px}.route-stats{border-top:1px solid #e5e8ec;padding-top:14px;display:flex;justify-content:space-between;align-items:center}.route-stats div{display:flex;flex-direction:column;gap:3px}.route-stats strong{font-size:clamp(22px,5vw,30px);color:#29964a}.route-stats span{font-size:15px;color:#29964a}.route-stats>b{font-size:20px}
+.manual-screen{position:fixed;inset:0;z-index:999;display:none;flex:none;width:100%;height:100vh;height:100dvh;background:rgba(0,0,0,.58);color:#080808;align-items:flex-end;justify-content:flex-end;overflow:hidden}.manual-screen.active{display:flex}.manual-sheet{position:absolute;left:0;right:0;bottom:var(--keyboard-height,0px);width:100%;max-height:calc(100% - var(--keyboard-height,0px));overflow-y:auto;margin:0;background:#fff;border-radius:30px 30px 0 0;padding:28px 5.7% max(22px,env(safe-area-inset-bottom));box-shadow:0 -4px 18px #0002;transition:bottom .12s ease}.manual-head{display:flex;align-items:flex-start;gap:16px;padding:0;margin:0 0 18px;font-size:clamp(23px,5vw,34px);line-height:1.18;font-weight:600}.manual-head .back{width:54px;height:54px;flex:none;font-size:34px}.manual-help{padding:0;margin:0 0 28px;font-size:clamp(16px,4vw,22px);line-height:1.35;color:#505866}.manual-entry{display:flex;justify-content:center;padding:0;margin:0 auto;position:relative;max-width:360px}.manual-entry .code-input{position:absolute;inset:0;width:100%;height:100%;max-width:none;opacity:.01;border:0;letter-spacing:0;z-index:2}.digit-row{display:flex;justify-content:center;gap:clamp(16px,5vw,42px);width:100%;padding:4px 0 22px}.digit-dot{width:clamp(48px,14vw,72px);height:clamp(48px,14vw,72px);border:2px solid #111;border-radius:50%;display:grid;place-items:center;font-size:30px;background:#fff}.digit-dot.filled{border-color:#111}.manual-keypad{display:none}.manual-key{display:none}.route-screen{background:#f5f8fb}.route-top{background:#f5f8fb}.map-area{position:relative;flex:1;min-height:0;overflow:hidden}.map-art{position:absolute;width:100%;height:100%;inset:0}.reward{position:absolute;top:14px;left:25%;width:48%;background:#fff;border-radius:40px;padding:12px 18px;box-shadow:0 2px 8px #0001;display:flex;flex-direction:column;font-size:15px}.reward strong{font-size:23px}.reward b{position:absolute;right:14px;top:25px;font-size:28px}.compass{position:absolute;right:14px;top:18px;width:62px;height:62px;border:0;border-radius:50%;background:#000;color:#fff;font-size:30px}.map-controls{position:absolute;left:12px;top:42%;display:flex;flex-direction:column;gap:10px}.map-controls button{width:52px;height:52px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 7px #0002;font-size:26px}.moto{position:absolute;left:45%;top:66%;font-size:30px}.route-sheet{flex:none;background:#fff;border-radius:28px 28px 0 0;padding:16px 5% 20px;box-shadow:0 -3px 10px #0001}.navigate{width:100%;height:54px;border:0;border-radius:35px;background:#087cf5;color:#fff;font-size:20px;font-weight:600;margin-bottom:24px}.route-kicker{font-size:13px;color:#505866;margin-bottom:8px}.route-sheet h2{font-size:clamp(22px,4.7vw,31px);line-height:1.2;font-weight:500;margin:0 0 10px}.address{font-size:clamp(17px,3.8vw,22px);color:#505866;margin:0 0 16px}.route-stats{border-top:1px solid #e5e8ec;padding-top:14px;display:flex;justify-content:space-between;align-items:center}.route-stats div{display:flex;flex-direction:column;gap:3px}.route-stats strong{font-size:clamp(22px,5vw,30px);color:#29964a}.route-stats span{font-size:15px;color:#29964a}.route-stats>b{font-size:20px}
 @media(max-width:480px){.reward{top:8px;left:22%;width:56%;padding:9px 12px}.reward strong{font-size:19px}.reward span{font-size:12px}.compass{width:48px;height:48px}.map-controls button{width:42px;height:42px}.route-sheet{padding:12px 5% 14px}.navigate{height:48px;margin-bottom:16px}.route-sheet h2{font-size:21px}.address{font-size:16px}.route-stats strong{font-size:23px}}
-
-
-/* Correcciones solicitadas: modal inferior y mapa más limpio */
-.manual-screen{position:fixed;inset:0;z-index:999;align-items:flex-end;justify-content:center;padding:0;overflow:hidden}
-.manual-sheet{position:absolute;left:0;right:0;bottom:0;margin:0;width:100%;max-height:72dvh;overflow:visible;border-radius:30px 30px 0 0;padding:28px 5.7% max(22px,env(safe-area-inset-bottom));}
-.manual-head{align-items:center}
-.manual-entry{margin-top:8px}
-.route-stats strong{font-variant-numeric:tabular-nums}
-.map-art{background:#eeeae5}
-@media(max-width:480px){
- .manual-sheet{padding:24px 5.7% max(18px,env(safe-area-inset-bottom));max-height:68dvh}
- .manual-head{font-size:clamp(21px,5vw,26px);margin-bottom:18px}
- .manual-help{margin-bottom:24px}
- .digit-dot{width:clamp(48px,14vw,60px);height:clamp(48px,14vw,60px)}
-}
 
 </style>
 </head>
@@ -128,7 +113,7 @@ html{font-size:16px}#app{min-height:0;height:100dvh;height:100svh} .screen{width
 <section class="screen" id="stage2">
  <div class="scan-head"><button class="back" id="backToStage1" aria-label="Volver">‹</button><div class="scan-title">Escanea código QR</div></div>
  <div class="scan-instruction"><div class="bags">🛍️</div><p>Enfoca la cámara al QR ubicado en la factura del pedido.</p></div>
- <div class="camera"><video id="video" autoplay playsinline muted></video><div class="camera-shade"></div><div class="camera-caption" id="cameraMessage">Apunta al código QR de la factura</div><div class="scan-frame"></div><button class="flash" id="flashButton" aria-label="Linterna">ϟ</button></div>
+ <div class="camera"><video id="video" autoplay playsinline muted></video><div class="camera-shade"></div><div class="camera-caption" id="cameraMessage">Apunta al código QR de la factura</div><div class="scan-frame" id="scanFrame"></div><button class="flash" id="flashButton" aria-label="Linterna">ϟ</button></div>
  <div class="scan-bottom"><button class="code-open" id="openCode">Ingresar código de entrega</button></div>
 </section>
 <section class="screen manual-screen" id="stage3" aria-label="Código de entrega">
@@ -143,7 +128,7 @@ html{font-size:16px}#app{min-height:0;height:100dvh;height:100svh} .screen{width
 <header class="top">
  <div class="circle"><span class="hamb">☰</span></div>
  <div class="pill"><span class="pill-chevron">⌄</span><span>En tienda</span><span class="pill-store">▥</span><span class="pill-dash">−</span><span style="font-size:20px">▥</span></div>
- <div class="support" aria-label="Soporte">♧</div>
+ <div class="support" aria-label="Soporte"><svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true"><path d="M9 25v-4a15 15 0 0 1 30 0v4" fill="none" stroke="#344565" stroke-width="4" stroke-linecap="round"/><path d="M9 23h5v13H9a4 4 0 0 1-4-4v-5a4 4 0 0 1 4-4Zm30 0h-5v13h5a4 4 0 0 0 4-4v-5a4 4 0 0 0-4-4Z" fill="none" stroke="#344565" stroke-width="3.5" stroke-linejoin="round"/><path d="M35 36c-1 4-5 6-11 6" fill="none" stroke="#344565" stroke-width="3" stroke-linecap="round"/></svg></div>
 </header>
 <main class="content">
  <section class="store-row"><img class="logo" id="restaurantLogo5" alt="Logo del restaurante"><div class="store-info"><div class="store-name" id="restaurantName5">El Corral Hamburguesas Modelia</div><div class="store-actions"><button class="outline-btn" type="button">Ver más</button><button class="outline-btn" type="button">Reportar retrasos</button></div></div></section>
@@ -156,36 +141,10 @@ html{font-size:16px}#app{min-height:0;height:100dvh;height:100svh} .screen{width
 <section class="screen route-screen" id="stage6">
  <header class="top route-top"><div class="circle"><span class="hamb">☰</span></div><div class="pill"><span class="pill-chevron">⌄</span><span>En ruta</span><span class="pill-store">♟</span><span class="pill-dash">−</span><span>▥</span></div><div class="support">♧</div></header>
  <div class="map-area">
-  <svg class="map-art" viewBox="0 0 900 1100" preserveAspectRatio="xMidYMid slice" aria-label="Mapa esquemático de calles y ruta">
-  <rect width="900" height="1100" fill="#f0eeeb"/>
-  <g fill="#c6e8b8"><rect x="35" y="80" width="170" height="135" rx="5"/><rect x="630" y="110" width="190" height="150" rx="5"/><rect x="325" y="690" width="180" height="150" rx="5"/><rect x="690" y="850" width="160" height="155" rx="5"/></g>
-  <g stroke="#d5d1cb" stroke-width="2" fill="none">
-   <path d="M-50 150L950 150M-50 350L950 350M-50 560L950 560M-50 780L950 780M-50 990L950 990"/>
-   <path d="M100 -50L100 1150M300 -50L300 1150M510 -50L510 1150M720 -50L720 1150"/>
-  </g>
-  <g stroke="#fff" stroke-width="15" fill="none">
-   <path d="M-80 245L980 245M-80 465L980 465M-80 675L980 675M-80 890L980 890"/>
-   <path d="M205 -50L205 1150M420 -50L420 1150M625 -50L625 1150M835 -50L835 1150"/>
-   <path d="M-60 100L960 1030M-80 760L950 -40"/>
-  </g>
-  <g stroke="#c9c5bf" stroke-width="2" fill="none">
-   <path d="M-80 245L980 245M-80 465L980 465M-80 675L980 675M-80 890L980 890"/>
-   <path d="M205 -50L205 1150M420 -50L420 1150M625 -50L625 1150M835 -50L835 1150"/>
-  </g>
-  <g fill="#5f625f" font-family="Arial,sans-serif" font-size="22">
-   <text x="42" y="225">Calle 24D</text><text x="445" y="225">Calle 24D</text>
-   <text x="240" y="440" transform="rotate(-90 240 440)">Carrera 81</text>
-   <text x="655" y="630" transform="rotate(-90 655 630)">Carrera 80B</text>
-   <text x="65" y="625" transform="rotate(-43 65 625)">Calle 25B</text>
-  </g>
-  <path d="M485 820L395 700L520 545L435 405" stroke="#2878ed" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="485" cy="820" r="20" fill="#2878ed" stroke="#fff" stroke-width="8"/>
-  <circle cx="435" cy="405" r="36" fill="#050505"/><text x="435" y="418" font-size="34" text-anchor="middle" fill="#fff">⌂</text>
-  <g fill="#f4a62a" stroke="#fff" stroke-width="4"><circle cx="280" cy="555" r="14"/><circle cx="750" cy="510" r="14"/></g>
- </svg>
+  <svg class="map-art" viewBox="0 0 900 1100" preserveAspectRatio="xMidYMid slice" aria-label="Mapa de ruta"><rect width="900" height="1100" fill="#eeeae5"/><g stroke="#fff" stroke-width="13" fill="none"><path d="M-80 120 L980 850 M-90 360 L920 1060 M80 -50 L-20 1160 M300 -50 L220 1160 M560 -50 L490 1160 M820 -50 L760 1160 M-60 220 L960 20 M-80 580 L960 390 M-80 900 L960 700"/><path d="M-80 120 L980 850 M-90 360 L920 1060 M80 -50 L-20 1160 M300 -50 L220 1160 M560 -50 L490 1160 M820 -50 L760 1160" stroke="#d4d0ca" stroke-width="2"/></g><g fill="#b8e5a9"><path d="M30 80h170v110H30zM600 120h180v130H600zM340 650h170v160H340zM700 800h180v170H700z"/></g><path d="M480 800 L390 690 L520 540 L430 410" stroke="#2878ed" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="480" cy="800" r="19" fill="#2878ed" stroke="white" stroke-width="8"/><circle cx="430" cy="410" r="35" fill="#000"/><text x="430" y="423" font-size="36" text-anchor="middle" fill="white">⌂</text><g fill="#6e9fdb"><circle cx="610" cy="470" r="16"/><circle cx="260" cy="710" r="16"/></g><g font-family="Arial" font-size="22" fill="#68645f"><text x="70" y="300" transform="rotate(35 70 300)">Calle 24D</text><text x="570" y="300" transform="rotate(-48 570 300)">Carrera 80B</text><text x="120" y="760" transform="rotate(-50 120 760)">Carrera 81</text></g></svg>
   <div class="reward"><strong>+$8,200</strong><span>Al completar la ruta</span><b>›</b></div><button class="compass">◆</button><div class="map-controls"><button>⊙</button><button>⬟</button><button>✚</button></div><div class="moto">🛵</div>
  </div>
- <section class="route-sheet"><button class="navigate" type="button">Navegar</button><div class="route-kicker">EN CAMINO A TIENDA</div><h2>Hamburguesas Tierra Querida Bogota Modelia.</h2><p class="address">Cl. 24d #80B - 49, Bogotá, Colombia</p><div class="route-stats"><div><strong id="routeCurrentTime">--:--</strong><span>Hora actual</span></div><b>478 mts.</b></div></section>
+ <section class="route-sheet"><button class="navigate" type="button">Navegar</button><div class="route-kicker">EN CAMINO A TIENDA</div><h2>Hamburguesas Tierra Querida Bogota Modelia.</h2><p class="address">Cl. 24d #80B - 49, Bogotá, Colombia</p><div class="route-stats"><div><strong>09:21 p.m.</strong><span>Llegada estimada</span></div><b>478 mts.</b></div></section>
 </section>
 </div>
 <div class="modal-backdrop" id="codeModal"><div class="sheet"><h2>Ingresa los 4 dígitos del código de entrega</h2><p>Solicita al personal de la tienda el código de entrega para continuar.</p><div class="digits"><input id="deliveryCode" class="code-input" type="tel" inputmode="numeric" autocomplete="one-time-code" maxlength="4" aria-label="Código de cuatro dígitos" placeholder="○  ○  ○  ○"></div></div></div>
@@ -193,11 +152,15 @@ html{font-size:16px}#app{min-height:0;height:100dvh;height:100svh} .screen{width
 const byId=id=>document.getElementById(id);let digits='';let stream=null;
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));if(id==='stage3'){byId('stage2').classList.add('active');byId('stage3').classList.add('active')}else{byId(id).classList.add('active')}}
 
-async function startCamera(){const msg=byId('cameraMessage');if(!navigator.mediaDevices?.getUserMedia){msg.textContent='La cámara requiere abrir esta aplicación desde su dirección HTTPS en Chrome.';return}try{msg.textContent='Solicitando acceso a la cámara…';stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});byId('video').srcObject=stream;await byId('video').play();msg.textContent='Apunta al código QR de la factura'}catch(e){msg.textContent=e.name==='NotAllowedError'?'Permite el acceso a la cámara en Chrome para escanear el QR.':'No se pudo iniciar la cámara. Revisa los permisos de Chrome.'}}
-function stopCamera(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}byId('video').srcObject=null}
+let qrDetector=null,scanActive=false,scanLoopToken=0;
+async function startCamera(){const msg=byId('cameraMessage');if(!navigator.mediaDevices?.getUserMedia){msg.textContent='La cámara requiere abrir esta aplicación desde HTTPS en Chrome.';return}try{msg.textContent='Solicitando acceso a la cámara…';stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});const video=byId('video');video.srcObject=stream;await video.play();if(!('BarcodeDetector'in window)){msg.textContent='Este Chrome no admite lectura QR automática. Usa «Ingresar código de entrega».';return}qrDetector=new BarcodeDetector({formats:['qr_code']});scanActive=true;const token=++scanLoopToken;msg.textContent='Centra el QR dentro del cuadro amarillo';scanForQr(token)}catch(e){msg.textContent=e.name==='NotAllowedError'?'Permite el acceso a la cámara en Chrome para escanear el QR.':'No se pudo iniciar la cámara. Revisa los permisos de Chrome.'}}
+async function scanForQr(token){if(!scanActive||token!==scanLoopToken)return;const video=byId('video'),frame=byId('scanFrame');try{if(video.readyState>=2&&qrDetector){const codes=await qrDetector.detect(video);if(codes.length){const vr=video.getBoundingClientRect(),fr=frame.getBoundingClientRect(),scale=Math.max(vr.width/video.videoWidth,vr.height/video.videoHeight),ox=(vr.width-video.videoWidth*scale)/2,oy=(vr.height-video.videoHeight*scale)/2;const hit=codes.some(code=>{const b=code.boundingBox;if(!b)return false;const x=vr.left+ox+(b.x+b.width/2)*scale,y=vr.top+oy+(b.y+b.height/2)*scale;return x>=fr.left&&x<=fr.right&&y>=fr.top&&y<=fr.bottom});if(hit){scanActive=false;stopCamera();show('stage4');setTimeout(()=>show('stage5'),1500);return}}}}catch(e){}setTimeout(()=>scanForQr(token),180)}
+function stopCamera(){scanActive=false;scanLoopToken++;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}byId('video').srcObject=null}
 byId('pickupButton').addEventListener('click',()=>{show('stage2');startCamera()});
 byId('backToStage1').addEventListener('click',()=>{stopCamera();show('stage1')});
 byId('openCode').addEventListener('click',()=>{show('stage3');byId('deliveryCodeFull').value='';updateDots();setTimeout(()=>byId('deliveryCodeFull').focus(),180)});
+// Mantiene el panel de código pegado al borde inferior y lo eleva justo por encima del teclado Android.
+(function bindKeyboardViewport(){const panel=byId('stage3');const vv=window.visualViewport;function sync(){const keyboardHeight=vv?Math.max(0,window.innerHeight-vv.height-vv.offsetTop):0;panel.style.setProperty('--keyboard-height',keyboardHeight+'px')}if(vv){vv.addEventListener('resize',sync);vv.addEventListener('scroll',sync)}window.addEventListener('resize',sync);sync()})();
 byId('backToScanner').addEventListener('click',()=>{byId('deliveryCodeFull').blur();show('stage2')});
 function updateDots(){const v=byId('deliveryCodeFull').value||'';for(let n=0;n<4;n++){const el=byId('dot'+n);el.textContent=v[n]||'';el.classList.toggle('filled',!!v[n])}}
 function finishCode(){const v=byId('deliveryCodeFull').value.replace(/\D/g,'').slice(0,4);byId('deliveryCodeFull').value=v;if(v.length===4){stopCamera();show('stage4');setTimeout(()=>show('stage5'),1500)}}
@@ -207,8 +170,5 @@ const goButton=byId('goHomeButton'), goHandle=goButton.querySelector('.arrow');l
 // Edita los datos del pedido desde la consola del navegador: updateOrder({restaurant,customer,code,productCount,logo}).
 window.updateOrder=function(data={}){if(data.restaurant!==undefined)byId('restaurantName').textContent=data.restaurant;if(data.customer!==undefined)byId('customerName').textContent=data.customer;if(data.code!==undefined)byId('orderCode').textContent=data.code;if(data.productCount!==undefined)byId('productCount').textContent=data.productCount;if(data.logo!==undefined){byId('restaurantLogo').src=data.logo;byId('restaurantLogo5').src=data.logo}byId('restaurantName5').textContent=byId('restaurantName').textContent;byId('customerName5').textContent=byId('customerName').textContent;byId('orderCode5').textContent=byId('orderCode').textContent;byId('productCount5').textContent=byId('productCount').textContent;};
 byId('restaurantLogo5').src=byId('restaurantLogo').src;
-function updateRouteClock(){const now=new Date();const t=new Intl.DateTimeFormat('es-CO',{hour:'2-digit',minute:'2-digit',hour12:true}).format(now).replace('a. m.','a.m.').replace('p. m.','p.m.');const el=byId('routeCurrentTime');if(el)el.textContent=t;}
-updateRouteClock();setInterval(updateRouteClock,15000);
-
 </script>
 </body></html>
