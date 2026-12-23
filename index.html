@@ -121,6 +121,9 @@ html{font-size:16px}#app{min-height:0;height:100dvh;height:100svh} .screen{width
 .map-area .map-controls button{cursor:pointer}
 
 /* Pantalla de transición de carga */
+#routePreparing{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;pointer-events:none;background:transparent}
+#routePreparing.active{display:flex}
+.route-preparing-spinner{width:48px;height:48px;border:6px solid transparent;border-right-color:#111;border-bottom-color:#111;border-radius:50%;animation:transitionSpin .85s linear infinite}
 #stageTransition{position:fixed;inset:0;z-index:9999;background:#fff;display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px;text-align:center}
 #stageTransition.active{display:flex}
 .transition-check{width:132px;height:132px;border-radius:50%;background:#c5dfc8;display:grid;place-items:center;position:relative;margin-bottom:48px}
@@ -194,6 +197,7 @@ html{font-size:16px}#app{min-height:0;height:100dvh;height:100svh} .screen{width
 </section>
 </div>
 <div class="modal-backdrop" id="codeModal"><div class="sheet"><h2>Ingresa los 4 dígitos del código de entrega</h2><p>Solicita al personal de la tienda el código de entrega para continuar.</p><div class="digits"><input id="deliveryCode" class="code-input" type="tel" inputmode="numeric" autocomplete="one-time-code" maxlength="4" aria-label="Código de cuatro dígitos" placeholder="○  ○  ○  ○"></div></div></div>
+<div id="routePreparing" aria-hidden="true"><div class="route-preparing-spinner"></div></div>
 <div id="stageTransition" aria-live="polite">
 <div class="transition-check"><span>✓</span></div>
 <div class="transition-title" id="transitionTitle">Tienes el pedido correcto</div>
@@ -211,16 +215,18 @@ function showTransition(title,subtitle='Un momento…'){
 }
 function hideTransition(){byId('stageTransition').classList.remove('active')}
 async function transitionToStage6(){
- showTransition('En camino al cliente','Preparando tu ruta…');
- show('stage6');
+ // Mantener visible la etapa 5 y mostrar solo el indicador negro.
+ byId('routePreparing').classList.add('active');
  const prep=preparedRoutePromise||prepareRouteBeforeStage6();
  await Promise.race([
   Promise.resolve(prep).catch(()=>{}),
   new Promise(resolve=>setTimeout(resolve,8000))
  ]);
+ // La ruta ya está preparada: ahora sí entrar al mapa.
+ show('stage6');
  if(!routeMap)initRealMap();
  await new Promise(resolve=>setTimeout(resolve,650));
- hideTransition();
+ byId('routePreparing').classList.remove('active');
 }
 
 function scanQrFrame(){
