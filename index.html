@@ -97,7 +97,7 @@ html{font-size:16px}#app{min-height:0;height:100dvh;height:100svh} .screen{width
  .top{height:58px;padding:0 5%;}.circle,.support{width:42px;height:42px}.hamb{font-size:26px}.pill{height:46px;width:48vw;font-size:17px;gap:4px}.pill-chevron{width:32px;height:32px;font-size:19px}.pill-store{width:35px;height:35px;font-size:16px}.pill-dash{font-size:22px}
  .content{padding:8px 5% 10px}.store-row{gap:9px;margin-top:4px}.logo{width:56px;height:56px}.store-name{font-size:clamp(16px,4.1vw,20px)}.store-actions{gap:6px;margin-top:6px}.outline-btn{height:34px;padding:0 10px;font-size:clamp(12px,3vw,15px);border-width:2px}.heading{font-size:clamp(22px,5.2vw,26px);margin:20px 0 16px}.order-card{border-radius:24px;padding:12px 13px 13px}.customer{font-size:clamp(19px,5vw,23px)}.ready,.collected-pill{font-size:clamp(11px,3vw,14px);padding:6px 8px}.ready-check{width:17px;height:17px;font-size:12px}.order-code{font-size:clamp(30px,8vw,38px)}.products{font-size:clamp(17px,4.5vw,21px);margin-top:20px}.pickup{height:58px;margin-top:18px;font-size:22px}.go-home{height:62px;font-size:21px}.go-home .arrow{left:15%;font-size:34px}.go-home.go-enabled .arrow{width:16%;font-size:34px}
  .scan-head{padding:10px 5%;gap:12px}.back{width:46px;height:46px;font-size:30px}.scan-title{font-size:clamp(20px,5vw,25px)}.scan-instruction{padding:18px 5% 18px;gap:12px}.bags{font-size:36px}.scan-instruction p{font-size:clamp(17px,4.3vw,21px)}.scan-frame{width:58vw;height:58vw;max-height:42%;border-width:5px;border-radius:24px}.flash{width:60px;height:60px;bottom:0}.flash svg{width:14px;height:28px}.scan-bottom{padding:12px 5% 16px}.code-open{height:62px;font-size:19px}
- .success-mark{width:128px;height:128px;margin-bottom:34px}.success-mark span{width:68px;height:68px;font-size:44px}.success h1{font-size:clamp(34px,8vw,44px)}
+ .success-mark{width:128px;height:128px;margin-bottom:34px}.success-mark span{width:68px;height:68px}.success-mark span svg{display:block;width:58%;height:58%;color:#4b914e}.success h1{font-size:clamp(34px,8vw,44px)}
  .manual-head{padding:16px 5%;gap:12px;font-size:clamp(20px,5vw,25px)}.manual-help{font-size:clamp(15px,3.8vw,18px);padding:10px 6%}.manual-entry{padding:8px 0 16px}.manual-keypad{gap:8px;padding:10px 12% 16px}.manual-key{height:clamp(48px,8vh,60px);font-size:25px}
  .collected-card{padding:12px 13px}.post-action{height:55px;font-size:19px;margin-top:9px}
 }
@@ -209,7 +209,7 @@ html{font-size:16px}#app{min-height:0;height:100dvh;height:100svh} .screen{width
   <div class="manual-problem" aria-hidden="true">Tengo problemas con el código</div>
  </div>
 </section>
-<section class="screen success" id="stage4"><div class="success-mark"><span>✓</span></div><h1>Tienes el pedido<br>correcto</h1></section>
+<section class="screen success" id="stage4"><div class="success-mark"><span><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M13 33 25 45 51 19" fill="none" stroke="currentColor" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><h1>Tienes el pedido<br>correcto</h1></section>
 <section class="screen" id="stage5">
 <header class="top">
  <button class="circle edit-order-trigger" type="button" aria-label="Editar datos del pedido"><span class="hamb">☰</span></button>
