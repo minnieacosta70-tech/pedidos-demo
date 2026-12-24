@@ -127,14 +127,16 @@ html{font-size:16px}#app{min-height:0;height:100dvh;height:100svh} .screen{width
 .map-area .moto{left:55%;top:64%;text-shadow:0 2px 4px #0004;pointer-events:none}
 .map-area .map-controls button{cursor:pointer}
 
-/* Pantalla de transición de carga */
-#stageTransition{position:fixed;inset:0;z-index:9999;background:#fff;display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px;text-align:center}
-#stageTransition.active{display:flex}
-.transition-check{width:132px;height:132px;border-radius:50%;background:#c5dfc8;display:grid;place-items:center;position:relative;margin-bottom:48px}
-.transition-check:before{content:'';position:absolute;width:46px;height:46px;left:calc(50% - 23px);top:calc(100% - 1px);box-sizing:border-box;border:6px solid transparent;border-right-color:#111;border-bottom-color:#111;border-radius:50%;transform-origin:center;animation:transitionSpin .85s linear infinite}
-.transition-check span{width:66px;height:66px;border-radius:50%;background:#fff;color:#b9d8bd;display:grid;place-items:center;font-size:48px;font-weight:700;line-height:1}
-.transition-title{font-size:clamp(32px,7.6vw,46px);line-height:1.18;font-weight:300;color:#aaa;max-width:340px;margin-left:auto;margin-right:auto}
-.transition-subtitle{font-size:16px;color:#8b929b;margin-top:16px}
+/* Transición suave de etapa 5 a etapa 6 */
+#stage5{transition:opacity .42s ease,transform .42s ease}
+#stage5.stage-leaving{opacity:0;transform:scale(.985);pointer-events:none}
+#stageTransition{position:fixed;inset:0;z-index:9999;background:rgba(255,255,255,.97);display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px;text-align:center;opacity:0;transition:opacity .28s ease}
+#stageTransition.active{display:flex;opacity:1}
+.transition-check{width:58px;height:58px;border-radius:50%;background:transparent;border:5px solid #e6e9ed;border-top-color:#ff625f;display:grid;place-items:center;position:relative;margin-bottom:24px;animation:transitionSpin .8s linear infinite}
+.transition-check:before{display:none}
+.transition-check span{display:none}
+.transition-title{font-size:clamp(20px,5vw,26px);line-height:1.25;font-weight:500;color:#596273;max-width:340px;margin-left:auto;margin-right:auto}
+.transition-subtitle{display:none}
 @keyframes transitionSpin{to{transform:rotate(360deg)}}
 
 /* Bolsa pequeña junto a la instrucción, como en la referencia */
@@ -273,8 +275,10 @@ function showTransition(title,subtitle='Un momento…'){
 }
 function hideTransition(){byId('stageTransition').classList.remove('active')}
 async function transitionToStage6(){
- // Mantener la pantalla de carga mientras se termina de preparar GPS y ruta.
- showTransition('En camino al cliente','');
+ // Desvanecer progresivamente la etapa 5 mientras se prepara GPS y ruta.
+ byId('stage5').classList.add('stage-leaving');
+ showTransition('Preparando tu ruta','');
+ await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
  let ready=null;
  try{
   ready=preparedRoute||await (preparedRoutePromise||prepareRouteBeforeStage6());
@@ -285,7 +289,7 @@ async function transitionToStage6(){
    console.warn('No se pudo preparar la ruta antes de abrir el mapa:',retryError);
   }
  }
- // Solo mostrar la etapa 6 cuando la ruta ya esté preparada o el intento haya fallado.
+ // Mostrar la etapa 6 cuando la ruta esté preparada o el intento haya terminado.
  show('stage6');
  if(!routeMap)initRealMap();
  if(ready&&routeMap){
@@ -295,7 +299,6 @@ async function transitionToStage6(){
   if(preparedOrigin){
    liveLocationMarker?.setLatLng(preparedOrigin);
    liveAccuracyCircle?.setLatLng(preparedOrigin);
-   
   }
   if(routeLine?.getLatLngs().length)routeMap.fitBounds(routeLine.getBounds(),{padding:[55,55]});
   randomRouteDestination=ready.destination;
@@ -305,8 +308,9 @@ async function transitionToStage6(){
   const distanceEl=document.querySelector('.route-stats b');
   if(distanceEl)distanceEl.textContent=(ready.route.distance>=1000?(ready.route.distance/1000).toFixed(2)+' km':Math.round(ready.route.distance)+' mts.');
  }
- await new Promise(resolve=>setTimeout(resolve,250));
+ await new Promise(resolve=>setTimeout(resolve,220));
  hideTransition();
+ byId('stage5').classList.remove('stage-leaving');
 }
 
 function scanQrFrame(){
