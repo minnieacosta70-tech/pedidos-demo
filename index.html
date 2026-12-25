@@ -163,15 +163,6 @@ html{font-size:16px}#app{min-height:0;height:100dvh;height:100svh} .screen{width
 #readOrderScreenshot:disabled{opacity:.55}
 
 
-.saved-logos-section{margin:12px 0 16px;padding:12px;border:1px solid #dfe4e8;border-radius:14px;background:#f8fafb}
-.saved-logos-section>label{display:block;font-weight:650;margin:0 0 9px}
-.saved-logos-gallery{display:flex;gap:10px;overflow-x:auto;padding:3px 2px 9px;min-height:76px;align-items:stretch}
-.saved-logo-card{flex:0 0 76px;width:76px;min-height:72px;border:1.5px solid #d9dee5;border-radius:12px;background:#fff;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#333;font:inherit;cursor:pointer}
-.saved-logo-card img{width:44px;height:40px;object-fit:contain}
-.saved-logo-card span{display:block;width:100%;font-size:10px;line-height:1.15;text-align:center;overflow-wrap:anywhere}
-.saved-logo-card.selected{border:2px solid #176b64;background:#eef8f6}
-.saved-logos-gallery:empty:after{content:'Aún no hay logos guardados';font-size:13px;color:#7b8490;align-self:center}
-#savedLogosStatus{font-size:12px;color:#667080;margin:5px 0 0;line-height:1.35}
 #startupSplash{position:fixed;inset:0;z-index:99999;background:#fff;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity .25s ease}
 #startupSplash.done{opacity:0;pointer-events:none}
 #startupSplash .startup-progress{position:absolute;top:0;left:0;width:100%;height:4px;background:#ffd0cd;overflow:hidden}
@@ -270,11 +261,6 @@ html{font-size:16px}#app{min-height:0;height:100dvh;height:100svh} .screen{width
   <input id="orderScreenshot" type="file" accept="image/*">
   <button class="edit-order-save" id="readOrderScreenshot" type="button">Leer datos de la captura</button>
   <p id="captureStatus" aria-live="polite">Selecciona una captura para intentar rellenar los datos del pedido.</p>
- </div>
- <div class="saved-logos-section">
-  <label>Seleccionar logo existente:</label>
-  <div id="savedLogosGallery" class="saved-logos-gallery" aria-label="Logos guardados"></div>
-  <p id="savedLogosStatus" aria-live="polite">Los logos extraídos de tus capturas se guardarán aquí automáticamente.</p>
  </div>
  <label>Logo de la tienda<input id="editLogo" type="file" accept="image/*"></label>
   <label>Nombre de la tienda<input id="editRestaurant" type="text" maxlength="120" placeholder="Nombre de la tienda" required></label>
@@ -406,56 +392,12 @@ function openOrderEditor(){
  byId('editCode').value=byId('orderCode').textContent.replace(/\D/g,'');
  byId('editProductCount').value=(byId('productCount').textContent.match(/\d+/)||['1'])[0];
  byId('editLogo').value='';
- detectedLogoData=null;
- renderSavedLogos();
  orderEditor.classList.add('open');
 }
 document.querySelectorAll('.edit-order-trigger').forEach(button=>button.addEventListener('click',openOrderEditor));
 byId('closeOrderEditor').addEventListener('click',()=>orderEditor.classList.remove('open'));
 
 let detectedLogoData=null;
-const SAVED_LOGOS_KEY='pedidosDemoSavedLogos';
-function getSavedLogos(){
- try{const list=JSON.parse(localStorage.getItem(SAVED_LOGOS_KEY)||'[]');return Array.isArray(list)?list.filter(x=>x&&typeof x.name==='string'&&typeof x.data==='string'):[];}
- catch(err){console.warn('No se pudieron leer los logos guardados.',err);return [];}
-}
-function renderSavedLogos(selectedName=''){
- const gallery=byId('savedLogosGallery');if(!gallery)return;
- gallery.replaceChildren();
- const logos=getSavedLogos();
- logos.forEach(item=>{
-  const card=document.createElement('button');card.type='button';card.className='saved-logo-card'+(item.name===selectedName?' selected':'');
-  card.setAttribute('aria-label','Seleccionar logo '+item.name);card.title=item.name;
-  const img=document.createElement('img');img.src=item.data;img.alt='';
-  const name=document.createElement('span');name.textContent=item.name;
-  card.append(img,name);
-  card.addEventListener('click',()=>{
-   detectedLogoData=item.data;
-   byId('editLogo').value='';
-   gallery.querySelectorAll('.saved-logo-card').forEach(el=>el.classList.remove('selected'));
-   card.classList.add('selected');
-   byId('savedLogosStatus').textContent='Logo seleccionado: '+item.name;
-  });
-  gallery.append(card);
- });
-}
-function saveExtractedLogo(data,restaurantName){
- if(!data)return;
- const cleanName=(restaurantName||'').trim();
- const name=cleanName||('Logo guardado '+(getSavedLogos().length+1));
- const logos=getSavedLogos(),index=logos.findIndex(x=>x.name.toLocaleLowerCase()===name.toLocaleLowerCase());
- if(index>=0)logos[index]={name,data};else logos.push({name,data});
- try{
-  localStorage.setItem(SAVED_LOGOS_KEY,JSON.stringify(logos));
-  renderSavedLogos(name);
-  byId('savedLogosStatus').textContent='Logo guardado automáticamente como «'+name+'».';
- }catch(err){
-  console.warn('No se pudo guardar el logo automáticamente.',err);
-  byId('savedLogosStatus').textContent='No se pudo guardar el logo: el almacenamiento del navegador está lleno.';
- }
-}
-renderSavedLogos();
-
 byId('readOrderScreenshot').addEventListener('click',async()=>{
  const file=byId('orderScreenshot').files?.[0],status=byId('captureStatus'),button=byId('readOrderScreenshot');
  if(!file){status.textContent='Primero selecciona la captura de pantalla.';return;}
@@ -575,7 +517,6 @@ byId('readOrderScreenshot').addEventListener('click',async()=>{
   canvas.width=lw*3;canvas.height=lh*3;ctx.clearRect(0,0,canvas.width,canvas.height);
   ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(image,lx,ly,lw,lh,0,0,canvas.width,canvas.height);
   detectedLogoData=canvas.toDataURL('image/png');
-  saveExtractedLogo(detectedLogoData,restaurant);
   const found=[restaurant.length>=3,customer.length>=2,!!code,!!productCount].filter(Boolean).length;
   const issues=[];
   if(!restaurant||restaurant.length<3)issues.push('tienda');
