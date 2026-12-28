@@ -292,7 +292,7 @@ html{font-size:16px}#app{min-height:0;height:100dvh;height:100svh} .screen{width
 <script>
 const byId=id=>document.getElementById(id);let digits='';let stream=null,qrScanFrame=0,qrCanvas=null,qrContext=null,qrDetected=false,torchEnabled=false;
 function playStage4ConfirmationSound(){const audio=byId('stage4ConfirmationSound');if(!audio)return;audio.pause();audio.currentTime=0;const playback=audio.play();if(playback&&typeof playback.catch==='function')playback.catch(error=>console.warn('El navegador bloqueó el sonido de confirmación:',error))}
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));if(id==='stage3'){byId('stage2').classList.add('active');byId('stage3').classList.add('active')}else{byId(id).classList.add('active')}if(id==='stage4')playStage4ConfirmationSound();if(id==='stage5')prepareRouteBeforeStage6();if(id==='stage6')setTimeout(initRealMap,40)}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));if(id==='stage3'){byId('stage2').classList.add('active');byId('stage3').classList.add('active')}else{byId(id).classList.add('active')}if(id==='stage4')playStage4ConfirmationSound();if(id==='stage5'){byId('exitCodeButton').style.display=selectedOrderMode==='no-code'?'none':'';prepareRouteBeforeStage6();}if(id==='stage6')setTimeout(initRealMap,40)}
 // La etapa 4 permanece visible hasta que termine el audio completo de confirmación.
 function showStage4ThenStage5(){
  const audio=byId('stage4ConfirmationSound');
