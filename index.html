@@ -379,7 +379,7 @@ function openNoCodeValidation(){noCodeBags=1;byId('bagsCount').textContent='1';b
 byId('closeValidation')?.addEventListener('click',()=>byId('noCodeValidation').classList.remove('open'));
 byId('bagsMinus')?.addEventListener('click',()=>{noCodeBags=Math.max(1,noCodeBags-1);byId('bagsCount').textContent=String(noCodeBags)});
 byId('bagsPlus')?.addEventListener('click',()=>{noCodeBags=Math.min(99,noCodeBags+1);byId('bagsCount').textContent=String(noCodeBags)});
-byId('confirmNoCode')?.addEventListener('click',()=>{byId('noCodeValidation').classList.remove('open');stopCamera();show('stage5')});
+byId('confirmNoCode')?.addEventListener('click',()=>{byId('noCodeValidation').classList.remove('open');stopCamera();showTransition('','');setTimeout(()=>{hideTransition();show('stage5')},700)});
 byId('pickupButton').addEventListener('click',()=>{if(selectedOrderMode==='no-code'){openNoCodeValidation();return;}show('stage2');startCamera()});
 byId('backToStage1').addEventListener('click',()=>{stopCamera();show('stage1')});
 byId('openCode').addEventListener('click',()=>{show('stage3');byId('deliveryCodeFull').value='';updateDots();setTimeout(()=>byId('deliveryCodeFull').focus(),180)});
