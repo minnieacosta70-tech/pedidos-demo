@@ -220,7 +220,7 @@ html{font-size:16px}#app{min-height:0;height:100dvh;height:100svh} .screen{width
 <header class="top">
  <button class="circle edit-order-trigger" type="button" aria-label="Editar datos del pedido"><span class="hamb">☰</span></button>
  
- <div class="support" aria-label="Soporte"><svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true"><path d="M9 25v-4a15 15 0 0 1 30 0v4" fill="none" stroke="#344565" stroke-width="4" stroke-linecap="round"/><path d="M9 23h5v13H9a4 4 0 0 1-4-4v-5a4 4 0 0 1 4-4Zm30 0h-5v13h5a4 4 0 0 0 4-4v-5a4 4 0 0 0-4-4Z" fill="none" stroke="#344565" stroke-width="3.5" stroke-linejoin="round"/><path d="M35 36c-1 4-5 6-11 6" fill="none" stroke="#344565" stroke-width="3" stroke-linecap="round"/></svg></div>
+ <button class="support home-return" id="returnHomeStage5" type="button" aria-label="Volver al inicio" title="Volver al inicio"><svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true"><path d="M6 22 24 7l18 15v19H29V29H19v12H6Z" fill="none" stroke="#176b65" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
 </header>
 <main class="content">
  <section class="store-row"><img class="logo" id="restaurantLogo5" alt="Logo del restaurante"><div class="store-info"><div class="store-name" id="restaurantName5">El Corral Hamburguesas Modelia</div><div class="store-actions"><button class="outline-btn" type="button">Ver más</button><button class="outline-btn" type="button">Reportar retrasos</button></div></div></section>
@@ -231,7 +231,7 @@ html{font-size:16px}#app{min-height:0;height:100dvh;height:100svh} .screen{width
 <footer class="bottom-area"><div class="go-wrap"><button class="go-home go-enabled" id="goHomeButton" type="button"><span class="slider-progress" id="sliderProgress"></span><span class="arrow">→</span><span class="go-label">Ir al domicilio</span></button></div></footer>
 </section>
 <section class="screen route-screen" id="stage6">
- <header class="top route-top"><div class="circle"><span class="hamb">☰</span></div><div class="route-heading">En camino al cliente</div><div class="support" aria-label="Soporte"><svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true"><path d="M9 25v-4a15 15 0 0 1 30 0v4" fill="none" stroke="#344565" stroke-width="4" stroke-linecap="round"/><path d="M9 23h5v13H9a4 4 0 0 1-4-4v-5a4 4 0 0 1 4-4Zm30 0h-5v13h5a4 4 0 0 0 4-4v-5a4 4 0 0 0-4-4Z" fill="none" stroke="#344565" stroke-width="3.5" stroke-linejoin="round"/><path d="M35 36c-1 4-5 6-11 6" fill="none" stroke="#344565" stroke-width="3" stroke-linecap="round"/></svg></div></header>
+ <header class="top route-top"><div class="circle"><span class="hamb">☰</span></div><div class="route-heading">En camino al cliente</div><button class="support home-return" id="returnHomeStage6" type="button" aria-label="Volver al inicio" title="Volver al inicio"><svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true"><path d="M6 22 24 7l18 15v19H29V29H19v12H6Z" fill="none" stroke="#176b65" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></svg></button></header>
  <div class="map-area" id="realMapArea">
   <div id="realMap" class="real-map" aria-label="Mapa real de Modelia, Bogotá"></div>
   <div class="reward"><strong>+$8,200</strong><span>Al completar la ruta</span><b>›</b></div>
@@ -395,6 +395,23 @@ goHandle.addEventListener('pointerdown',e=>{dragStart=e.clientX;dragging=true;dr
 goHandle.addEventListener('pointermove',e=>{if(!dragging)return;const max=Math.max(0,goButton.clientWidth-goHandle.offsetWidth-8);dragOffset=Math.max(0,Math.min(e.clientX-dragStart,max));goHandle.style.transform=`translateX(${dragOffset}px)`;goProgress.style.width=`${Math.min(100,(dragOffset+goHandle.offsetWidth)/goButton.clientWidth*100)}%`});
 function finishSlider(){if(!dragging)return;dragging=false;const max=Math.max(0,goButton.clientWidth-goHandle.offsetWidth-8);const completed=dragOffset>=max*.82;if(completed){goHandle.style.transition='transform .12s ease';goProgress.style.transition='width .12s ease';goHandle.style.transform=`translateX(${max}px)`;goProgress.style.width='100%';setTimeout(()=>transitionToStage6(),140)}else resetSlider()}
 goHandle.addEventListener('pointerup',finishSlider);goHandle.addEventListener('pointercancel',()=>{dragging=false;resetSlider()});
+function returnToStart(){
+ stopCamera();
+ hideTransition();
+ byId('orderTypeOverlay')?.classList.remove('open');
+ byId('noCodeValidation')?.classList.remove('open');
+ byId('editOrderBackdrop')?.classList.remove('open');
+ byId('stage5')?.classList.remove('stage-leaving');
+ if(typeof gpsWatchId!=='undefined'&&gpsWatchId!==null){navigator.geolocation?.clearWatch(gpsWatchId);gpsWatchId=null;}
+ gpsHasCentered=false;
+ selectedOrderMode='code';
+ if(byId('deliveryCodeFull'))byId('deliveryCodeFull').value='';
+ updateDots();
+ resetSlider();
+ show('stage1');
+}
+byId('returnHomeStage5')?.addEventListener('click',returnToStart);
+byId('returnHomeStage6')?.addEventListener('click',returnToStart);
 // Edita los datos del pedido desde la consola del navegador: updateOrder({restaurant,customer,code,productCount,logo}).
 function renderOrderCode(el,value){const digits=String(value??'').replace(/\D/g,'');const split=Math.max(0,digits.length-4);el.replaceChildren(document.createTextNode(digits.slice(0,split)));const strong=document.createElement('span');strong.className='last-four';strong.textContent=digits.slice(split);el.appendChild(strong)}
 function formatProductCount(value){const match=String(value??'').match(/\d+/);const count=Math.max(1,Number(match?.[0]||1));return `${count} ${count===1?'producto':'productos'}`}
