@@ -384,7 +384,7 @@ byId('bagsPlus')?.addEventListener('click',()=>{noCodeBags=Math.min(99,noCodeBag
 byId('confirmNoCode')?.addEventListener('click',()=>{byId('noCodeValidation').classList.remove('open');stopCamera();showTransition('','');setTimeout(()=>{hideTransition();show('stage5')},700)});
 byId('pickupButton').addEventListener('click',()=>{if(selectedOrderMode==='no-code'){openNoCodeValidation();return;}if(selectedOrderMode==='hand'){byId('handConfirmOverlay').classList.add('open');return;}show('stage2');startCamera()});
 byId('cancelHandOrder')?.addEventListener('click',()=>byId('handConfirmOverlay').classList.remove('open'));
-byId('confirmHandOrder')?.addEventListener('click',()=>{byId('handConfirmOverlay').classList.remove('open');const toast=byId('handOrderToast');toast.classList.add('show');setTimeout(()=>{toast.classList.remove('show');show('stage5')},850)});
+byId('confirmHandOrder')?.addEventListener('click',()=>{byId('handConfirmOverlay').classList.remove('open');const toast=byId('handOrderToast');toast.classList.add('show');setTimeout(()=>{toast.classList.remove('show');showTransition('','');setTimeout(()=>{hideTransition();show('stage5')},700)},850)});
 byId('backToStage1').addEventListener('click',()=>{stopCamera();show('stage1')});
 byId('openCode').addEventListener('click',()=>{show('stage3');byId('deliveryCodeFull').value='';updateDots();setTimeout(()=>byId('deliveryCodeFull').focus(),180)});
 byId('backToScanner').addEventListener('click',()=>{byId('deliveryCodeFull').blur();show('stage2')});
