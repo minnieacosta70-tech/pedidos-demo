@@ -373,7 +373,6 @@ byId('flashButton').addEventListener('click',toggleFlash);
 function stopCamera(){cancelAnimationFrame(qrScanFrame);if(stream){const track=stream.getVideoTracks?.()[0];if(track&&torchEnabled)track.applyConstraints({advanced:[{torch:false}]}).catch(()=>{});stream.getTracks().forEach(t=>t.stop());stream=null}torchEnabled=false;updateFlashButton();byId('video').srcObject=null}
 let selectedOrderMode='code',noCodeBags=1;
 byId('orderTypeButton')?.addEventListener('click',()=>byId('orderTypeOverlay').classList.add('open'));
-document.addEventListener('click',event=>{if(event.target.closest('#orderTypeButton')){event.preventDefault();byId('orderTypeOverlay')?.classList.add('open')}} ,true);
 byId('closeOrderType')?.addEventListener('click',()=>byId('orderTypeOverlay').classList.remove('open'));
 document.querySelectorAll('.type-option').forEach(button=>button.addEventListener('click',()=>{selectedOrderMode=button.dataset.mode;document.querySelectorAll('.type-option').forEach(x=>x.classList.toggle('selected',x===button));}));
 byId('applyOrderType')?.addEventListener('click',()=>byId('orderTypeOverlay').classList.remove('open'));
