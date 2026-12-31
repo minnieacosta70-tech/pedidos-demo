@@ -195,58 +195,10 @@ html{font-size:16px}#app{min-height:0;height:100dvh;height:100svh} .screen{width
 @keyframes turboSuccessIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
 .order-type-overlay,.validation-overlay{position:fixed;inset:0;z-index:10000;display:none;align-items:flex-end;background:rgba(0,0,0,.60)}.order-type-overlay.open,.validation-overlay.open{display:flex}.order-type-panel,.validation-panel{position:relative;width:100%;background:#fff;border-radius:30px 30px 0 0;padding:34px 5.7% max(24px,env(safe-area-inset-bottom));color:#080808}.order-type-panel h2{font-size:27px;margin:0 50px 22px 0}.type-option{display:block;width:100%;height:58px;margin:10px 0;border:1.5px solid #d7dbe1;border-radius:16px;background:#fff;text-align:left;padding:0 18px;font-size:19px}.type-option.selected{border:2px solid var(--teal);background:#f0f8f7}.type-apply,.validation-confirm{width:100%;height:76px;border:0;border-radius:50px;background:var(--teal);color:#fff;font-size:clamp(22px,4.5vw,30px);font-weight:600;margin-top:28px}.validation-panel{padding:48px 5.7% max(24px,env(safe-area-inset-bottom));}.validation-title-row{display:flex;align-items:flex-start;gap:14px;justify-content:space-between}.validation-title-row h2{font-size:clamp(27px,5.6vw,40px);line-height:1.28;font-weight:500;margin:0 0 52px;flex:1;letter-spacing:-.5px}.validation-close{flex:none;width:54px;height:54px;border:0;border-radius:50%;background:#f5f6f8;color:#080808;font-size:38px;line-height:1}.validation-section-title{font-size:clamp(24px,4.8vw,34px);font-weight:500;margin-bottom:4px}.validation-subtitle{font-size:clamp(16px,3.5vw,23px);color:#505866;margin:0 0 30px}.validation-quantity{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 28px;border-bottom:2px solid #eceef0;font-size:clamp(19px,4vw,28px);font-weight:500}.quantity-control{height:60px;min-width:174px;border:2px solid #d9dde3;border-radius:40px;display:flex;align-items:center;justify-content:space-around;gap:12px;padding:0 10px}.quantity-control button{border:0;background:transparent;font-size:38px;line-height:1;color:#111;width:34px;height:44px}.quantity-control button:first-child{color:#aab1bc}.quantity-control strong{font-size:27px;font-weight:600;min-width:18px;text-align:center}.drinks-check{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:38px 0 42px;font-size:clamp(19px,4vw,28px);font-weight:500}.drinks-check input{appearance:none;width:38px;height:38px;border:3px solid #111;border-radius:3px;margin:0;flex:none}.drinks-check input:checked{background:var(--teal);border-color:var(--teal);position:relative}.drinks-check input:checked:after{content:'✓';display:block;color:#fff;text-align:center;font-size:27px;line-height:32px}.validation-confirm{margin-top:0;height:clamp(70px,9vh,92px)}@media(max-width:480px){.validation-panel{padding:42px 5.7% max(20px,env(safe-area-inset-bottom))}.validation-title-row h2{font-size:clamp(26px,6vw,34px);margin-bottom:48px}.validation-close{width:48px;height:48px}.validation-section-title{font-size:clamp(23px,5.5vw,30px)}.validation-subtitle{font-size:clamp(16px,4vw,19px);margin-bottom:30px}.validation-quantity{font-size:clamp(18px,4.6vw,23px);padding-bottom:26px}.quantity-control{height:58px;min-width:164px}.drinks-check{font-size:clamp(18px,4.5vw,23px);padding:36px 0 40px}.drinks-check input{width:36px;height:36px}.validation-confirm{height:clamp(70px,9vh,88px)}}
 
-/* Acceso protegido: conserva el acceso después de validar una vez. */
-body:not(.auth-ok) #app{visibility:hidden!important}
-#accessGate{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(145deg,#f4f7fa,#e8eef3);font-family:Roboto,Arial,sans-serif}
-#accessGate[hidden]{display:none}
-#accessGate .access-card{width:min(100%,390px);padding:30px 24px;border-radius:26px;background:#fff;box-shadow:0 12px 40px #172b4d20;text-align:center}
-#accessGate .access-mark{width:64px;height:64px;margin:0 auto 18px;border-radius:20px;background:#176b65;color:#fff;display:grid;place-items:center;font-size:30px;font-weight:800}
-#accessGate h1{margin:0 0 8px;font-size:25px;color:#111}
-#accessGate p{margin:0 0 22px;color:#596273;font-size:15px}
-#accessGate .access-field{display:flex;gap:8px}
-#accessGate input{min-width:0;flex:1;height:54px;border:1.5px solid #cfd5dd;border-radius:13px;padding:0 14px;font-size:17px;color:#111;background:#fff}
-#accessGate button{border:0;border-radius:13px;font-weight:700;cursor:pointer}
-#accessGate .access-show{width:54px;background:#eef1f5;color:#263238;font-size:13px}
-#accessGate .access-submit{width:100%;height:54px;margin-top:14px;background:#176b65;color:#fff;font-size:17px}
-#accessGate .access-error{min-height:20px;margin:12px 0 0;color:#c62828;font-size:14px}
-
 </style>
 <link href="https://api.mapbox.com/mapbox-gl-js/v3.9.4/mapbox-gl.css" rel="stylesheet">
 </head>
 <body>
-
-<div id="accessGate" role="dialog" aria-modal="true" aria-labelledby="accessTitle">
- <div class="access-card">
-  <div class="access-mark" aria-hidden="true">P</div>
-  <h1 id="accessTitle">Pedidos DEMO</h1>
-  <p>Introduce la contraseña para continuar.</p>
-  <form id="accessForm">
-   <div class="access-field">
-    <input id="accessPassword" type="password" autocomplete="current-password" placeholder="Contraseña" aria-label="Contraseña" required>
-    <button class="access-show" id="accessShow" type="button" aria-label="Mostrar contraseña">Ver</button>
-   </div>
-   <button class="access-submit" type="submit">Entrar</button>
-   <div class="access-error" id="accessError" role="alert" aria-live="polite"></div>
-  </form>
- </div>
-</div>
-<script>
-(()=>{
- const KEY='pedidosDemoAccessGrantedV1',gate=document.getElementById('accessGate');
- if(localStorage.getItem(KEY)==='yes'){document.body.classList.add('auth-ok');gate.hidden=true;return;}
- const form=document.getElementById('accessForm'),field=document.getElementById('accessPassword');
- const error=document.getElementById('accessError'),show=document.getElementById('accessShow');
- const expected="4xbz&?-fVs=?7q@#a@h!";
- show.addEventListener('click',()=>{const visible=field.type==='text';field.type=visible?'password':'text';show.textContent=visible?'Ver':'Ocultar';show.setAttribute('aria-label',visible?'Mostrar contraseña':'Ocultar contraseña');});
- form.addEventListener('submit',event=>{
-  event.preventDefault();error.textContent='';
-  if(field.value!==expected){error.textContent='Contraseña incorrecta. Inténtalo de nuevo.';field.select();return;}
-  try{localStorage.setItem(KEY,'yes');}catch(e){}
-  document.body.classList.add('auth-ok');gate.hidden=true;
- });
- field.focus();
-})();
-</script>
 
 <div id="startupSplash" aria-label="Verificando actualización">
   <div class="startup-progress"><span></span></div>
