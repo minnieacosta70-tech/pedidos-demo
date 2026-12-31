@@ -8,7 +8,7 @@ const PORT = process.env.PORT || 10000;
 const PASSWORD = process.env.APP_PASSWORD;
 const SESSION_SECRET = process.env.SESSION_SECRET;
 const COOKIE_NAME = "pedidos_demo_session";
-const MAX_AGE = 30 * 24 * 60 * 60;
+const MAX_AGE = 365 * 24 * 60 * 60;
 
 if (!PASSWORD || !SESSION_SECRET) {
   console.error("Faltan APP_PASSWORD y SESSION_SECRET en las variables de entorno.");
