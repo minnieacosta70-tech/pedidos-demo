@@ -210,6 +210,17 @@ body:not(.auth-ok) #app{visibility:hidden!important}
 #accessGate .access-submit{width:100%;height:54px;margin-top:14px;background:#176b65;color:#fff;font-size:17px}
 #accessGate .access-error{min-height:20px;margin:12px 0 0;color:#c62828;font-size:14px}
 
+
+/* Selector de pedido abierto desde el audífono de etapa 6 */
+#stage6OrderPicker{position:fixed;inset:0;z-index:100000;background:#fff;display:none;flex-direction:column;padding:30px 3.8% 24px;overflow-y:auto}
+#stage6OrderPicker.open{display:flex}
+#stage6OrderPicker .picker-back{width:60px;height:60px;flex:none;border:0;border-radius:50%;background:#eef1f5;color:#080808;font-size:42px;line-height:1;display:grid;place-items:center}
+#stage6OrderPicker .picker-title{font-size:clamp(27px,5vw,40px);line-height:1.22;font-weight:500;color:#211f25;margin:34px 0 64px;letter-spacing:-.35px}
+#stage6OrderPicker .picker-card{width:100%;min-height:140px;border:2px solid #e8edf2;border-radius:38px;background:#fff;display:flex;align-items:center;gap:24px;padding:20px 28px;text-align:left;color:#211f25}
+#stage6OrderPicker .picker-logo{width:92px;height:92px;flex:none;border-radius:32px;background:#eef1f5;object-fit:contain}
+#stage6OrderPicker .picker-details{flex:1;min-width:0;font-size:clamp(20px,4vw,29px);font-weight:500;line-height:1.25}
+#stage6OrderPicker .picker-arrow{width:56px;height:56px;flex:none;border-radius:50%;background:#176b65;color:#fff;display:grid;place-items:center;font-size:40px;font-weight:600;line-height:1}
+@media(max-width:480px){#stage6OrderPicker{padding:24px 3.8% 20px}#stage6OrderPicker .picker-back{width:54px;height:54px;font-size:38px}#stage6OrderPicker .picker-title{font-size:clamp(25px,5.2vw,31px);margin:34px 0 64px}#stage6OrderPicker .picker-card{min-height:140px;border-radius:38px;padding:18px 26px;gap:22px}#stage6OrderPicker .picker-logo{width:92px;height:92px;border-radius:32px}#stage6OrderPicker .picker-details{font-size:clamp(19px,4.5vw,27px)}#stage6OrderPicker .picker-arrow{width:56px;height:56px;font-size:40px}}
 </style>
 <link href="https://api.mapbox.com/mapbox-gl-js/v3.9.4/mapbox-gl.css" rel="stylesheet">
 </head>
@@ -297,7 +308,7 @@ body:not(.auth-ok) #app{visibility:hidden!important}
 <footer class="bottom-area"><div class="go-wrap"><button class="go-home go-enabled" id="goHomeButton" type="button"><span class="slider-progress" id="sliderProgress"></span><span class="arrow">→</span><span class="go-label">Ir al domicilio</span></button></div></footer>
 </section>
 <section class="screen route-screen" id="stage6">
- <header class="top route-top"><div class="circle"><span class="hamb">☰</span></div><div class="route-heading">En camino al cliente</div><div class="support" aria-label="Soporte"><svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true"><path d="M9 25v-4a15 15 0 0 1 30 0v4" fill="none" stroke="#344565" stroke-width="4" stroke-linecap="round"/><path d="M9 23h5v13H9a4 4 0 0 1-4-4v-5a4 4 0 0 1 4-4Zm30 0h-5v13h5a4 4 0 0 0 4-4v-5a4 4 0 0 0-4-4Z" fill="none" stroke="#344565" stroke-width="3.5" stroke-linejoin="round"/><path d="M35 36c-1 4-5 6-11 6" fill="none" stroke="#344565" stroke-width="3" stroke-linecap="round"/></svg></div></header>
+ <header class="top route-top"><div class="circle"><span class="hamb">☰</span></div><div class="route-heading">En camino al cliente</div><button class="support" id="stage6OrderPickerTrigger" type="button" aria-label="Seleccionar pedido"><svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true"><path d="M9 25v-4a15 15 0 0 1 30 0v4" fill="none" stroke="#344565" stroke-width="4" stroke-linecap="round"/><path d="M9 23h5v13H9a4 4 0 0 1-4-4v-5a4 4 0 0 1 4-4Zm30 0h-5v13h5a4 4 0 0 0 4-4v-5a4 4 0 0 0-4-4Z" fill="none" stroke="#344565" stroke-width="3.5" stroke-linejoin="round"/><path d="M35 36c-1 4-5 6-11 6" fill="none" stroke="#344565" stroke-width="3" stroke-linecap="round"/></svg></button></header>
  <div class="map-area" id="realMapArea">
   <div id="realMap" class="real-map" aria-label="Mapa real de Modelia, Bogotá"></div>
   <div class="reward"><strong>+$8,200</strong><span>Al completar la ruta</span><b>›</b></div>
@@ -325,6 +336,15 @@ body:not(.auth-ok) #app{visibility:hidden!important}
 </section>
 </div>
 
+<section id="stage6OrderPicker" aria-hidden="true">
+ <button class="picker-back" id="stage6OrderPickerBack" type="button" aria-label="Volver">‹</button>
+ <h1 class="picker-title">Selecciona el pedido que quieres gestionar</h1>
+ <button class="picker-card" id="stage6OrderPickerCard" type="button">
+  <img class="picker-logo" id="stage6PickerLogo" alt="Logo de la tienda">
+  <span class="picker-details"><span id="stage6PickerCode">ID del pedido</span> · <span id="stage6PickerProducts">0 productos</span></span>
+  <span class="picker-arrow" aria-hidden="true">›</span>
+ </button>
+</section>
 <div class="edit-order-backdrop" id="editOrderBackdrop">
  <form class="edit-order-sheet" id="editOrderForm">
   <div class="edit-order-head"><h2>Editar pedido</h2><button type="button" id="closeOrderEditor" aria-label="Cerrar">×</button></div>
@@ -792,6 +812,35 @@ byId('mapCompass')?.addEventListener('click',()=>{if(routeMap&&routeGeoJSON?.len
 function updateRouteClock(){const now=new Date();const t=new Intl.DateTimeFormat('es-CO',{hour:'2-digit',minute:'2-digit',hour12:true}).format(now).replace('a. m.','a.m.').replace('p. m.','p.m.');const el=byId('routeCurrentTime');if(el)el.textContent=t;}
 updateRouteClock();setInterval(updateRouteClock,15000);
 
+</script>
+<script>
+(()=>{
+ const trigger=document.getElementById('stage6OrderPickerTrigger');
+ const picker=document.getElementById('stage6OrderPicker');
+ const back=document.getElementById('stage6OrderPickerBack');
+ const card=document.getElementById('stage6OrderPickerCard');
+ const logo=document.getElementById('stage6PickerLogo');
+ const code=document.getElementById('stage6PickerCode');
+ const products=document.getElementById('stage6PickerProducts');
+ if(!trigger||!picker)return;
+ const open=()=>{
+  const sourceLogo=document.getElementById('restaurantLogo5')||document.getElementById('restaurantLogo');
+  const sourceCode=document.getElementById('orderCode5');
+  const sourceProducts=document.getElementById('productCount5');
+  if(sourceLogo&&sourceLogo.src)logo.src=sourceLogo.src;
+  if(sourceCode)code.textContent='ID '+sourceCode.textContent.trim();
+  if(sourceProducts)products.textContent=sourceProducts.textContent.trim();
+  picker.classList.add('open');
+  picker.setAttribute('aria-hidden','false');
+ };
+ const close=()=>{
+  picker.classList.remove('open');
+  picker.setAttribute('aria-hidden','true');
+ };
+ trigger.addEventListener('click',open);
+ back?.addEventListener('click',close);
+ card?.addEventListener('click',close);
+})();
 </script>
 <script>
 if ('serviceWorker' in navigator) {
