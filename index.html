@@ -223,6 +223,50 @@ body:not(.auth-ok) #app{visibility:hidden!important}
 .picker-chevron{width:48px;height:48px;flex:none;border-radius:50%;background:#176b65;display:grid;place-items:center}
 @media(max-width:480px){.stage6-order-picker{padding:12px 3.7% 20px}.picker-header{height:78px}.picker-title{font-size:clamp(25px,5.1vw,31px);margin:42px 0 64px}.picker-order-card{min-height:140px;padding:20px 28px;gap:28px}.picker-logo-wrap{width:92px;height:92px}.picker-order-text{font-size:clamp(20px,4.2vw,27px)}}
 
+
+/* Ajuste visual de prueba: escala más equilibrada en pantallas móviles */
+@media(max-width:480px){
+  .top{height:54px;padding:0 5%}
+  .circle,.support{width:40px;height:40px}
+  .hamb{font-size:24px}
+  .pill{height:43px;width:47vw;font-size:16px;padding:0 7px;gap:4px}
+  .pill-chevron{width:30px;height:30px;font-size:17px}
+  .pill-store{width:32px;height:32px;font-size:15px}
+  .pill-dash{font-size:20px}
+  .content{padding:7px 5% 9px}
+  .logo{width:50px;height:50px}
+  .store-name{font-size:clamp(15px,3.9vw,19px)}
+  .outline-btn{height:32px;padding:0 9px;font-size:12px}
+  .heading{font-size:clamp(20px,4.8vw,24px);margin:17px 0 14px}
+  .order-card{border-radius:20px;padding:10px 12px 12px}
+  .customer{font-size:clamp(18px,4.7vw,21px)}
+  .ready,.collected-pill{font-size:11px;padding:5px 7px}
+  .ready-check{width:16px;height:16px;font-size:11px}
+  .order-code{font-size:clamp(28px,7.4vw,35px)}
+  .products{font-size:clamp(16px,4.2vw,19px);margin-top:17px;gap:8px}
+  .pickup{height:53px;margin-top:15px;font-size:20px}
+  .go-home{height:56px;font-size:19px}
+  .go-home .arrow{font-size:30px}
+  .scan-head{padding:9px 5%;gap:10px}
+  .back{width:42px;height:42px;font-size:27px}
+  .scan-title{font-size:clamp(19px,4.7vw,23px)}
+  .scan-instruction{padding:16px 5%;gap:10px}
+  .bags{font-size:32px}
+  .scan-instruction p{font-size:clamp(16px,4vw,19px)}
+  .code-open{height:56px;font-size:18px}
+  .success-mark{width:116px;height:116px;margin-bottom:28px}
+  .success-mark span{width:62px;height:62px}
+  .success h1{font-size:clamp(31px,7.4vw,40px)}
+  .post-action{height:50px;font-size:18px}
+  .route-sheet{padding:11px 5% 12px}
+  .navigate{height:44px;font-size:18px;margin-bottom:13px}
+  .route-sheet h2{font-size:20px}
+  .address{font-size:15px}
+  .route-stats strong{font-size:21px}
+  .map-controls button{width:40px;height:40px;font-size:22px}
+  .compass{width:44px;height:44px;font-size:26px}
+}
+
 </style>
 <link href="https://api.mapbox.com/mapbox-gl-js/v3.9.4/mapbox-gl.css" rel="stylesheet">
 </head>
