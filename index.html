@@ -420,6 +420,25 @@ body:not(.auth-ok) #app{visibility:hidden!important}
   .mapbox-destination-marker svg{width:27px;height:27px}
 }
 
+
+/* Ajuste proporcional de la validación de pedido sin código en móvil. */
+@media(max-width:600px){
+ .validation-panel{box-sizing:border-box;padding:26px 5% max(14px,env(safe-area-inset-bottom))}
+ .validation-title-row{gap:10px;align-items:flex-start}
+ .validation-title-row h2{font-size:clamp(21px,5.2vw,25px);line-height:1.2;letter-spacing:-.25px;margin:0 0 26px}
+ .validation-close{width:40px;height:40px;font-size:28px}
+ .validation-section-title{font-size:21px;line-height:1.2;margin-bottom:4px}
+ .validation-subtitle{font-size:14px;line-height:1.35;margin:0 0 19px}
+ .validation-quantity{font-size:17px;line-height:1.25;gap:8px;padding:0 0 19px;border-bottom-width:1px}
+ .quantity-control{height:44px;min-width:126px;gap:6px;padding:0 7px;border-width:1.5px}
+ .quantity-control button{font-size:29px;width:27px;height:34px}
+ .quantity-control strong{font-size:21px}
+ .drinks-check{font-size:17px;line-height:1.25;gap:8px;padding:22px 0 25px}
+ .drinks-check input{width:27px;height:27px;border-width:2px}
+ .drinks-check input:checked:after{font-size:20px;line-height:23px}
+ .validation-confirm{height:58px;min-height:58px;font-size:21px;margin-top:0}
+}
+
 </style>
 <link href="https://api.mapbox.com/mapbox-gl-js/v3.9.4/mapbox-gl.css" rel="stylesheet">
 </head>
