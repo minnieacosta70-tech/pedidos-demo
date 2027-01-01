@@ -325,6 +325,101 @@ body:not(.auth-ok) #app{visibility:hidden!important}
   .route-stats span{font-size:12px}
 }
 
+
+/* Escala coherente para TODAS las pantallas y ventanas de la app en móvil */
+@media(max-width:480px){
+  /* Selector de pedido de etapa 6 */
+  .picker-header{height:58px}
+  .picker-back{width:42px;height:42px}
+  .picker-back svg{width:21px;height:21px}
+  .picker-title{font-size:21px;line-height:1.22;margin:26px 0 34px;letter-spacing:-.2px}
+  .picker-order-card{min-height:104px;padding:13px 14px;gap:14px;border-radius:24px}
+  .picker-logo-wrap{width:62px;height:62px;border-radius:20px}
+  .picker-order-text{font-size:17px;line-height:1.25}
+  .picker-chevron{width:36px;height:36px}
+  .picker-chevron svg{width:19px;height:19px}
+
+  /* Pantalla de acceso */
+  #accessGate .access-card{width:min(100%,340px);padding:24px 19px;border-radius:21px}
+  #accessGate .access-mark{width:52px;height:52px;margin-bottom:14px;font-size:24px}
+  #accessTitle{font-size:22px}
+  #accessGate input{height:46px;font-size:15px}
+  #accessGate .access-show{width:46px}
+  #accessGate .access-submit{height:46px;font-size:15px}
+
+  /* Ventana para editar los datos del pedido */
+  .edit-order-sheet{width:min(100%,480px);max-height:84dvh;border-radius:21px;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+  .edit-order-head{gap:10px;margin-bottom:12px}
+  .edit-order-head h2{font-size:20px}
+  .edit-order-head button{width:34px;height:34px;font-size:24px}
+  .edit-order-sheet label{font-size:14px}
+  .edit-order-sheet input{min-height:42px;margin-top:5px;border-radius:10px;padding:8px 10px;font-size:14px}
+  .edit-order-save{height:46px;font-size:16px;margin-top:10px}
+  #readOrderScreenshot{height:41px;font-size:14px}
+
+  /* Selección del tipo de pedido */
+  .order-type-panel,.validation-panel{border-radius:23px 23px 0 0;padding:24px 5% max(17px,env(safe-area-inset-bottom))}
+  .order-type-panel h2{font-size:21px;margin:0 42px 16px 0}
+  .type-option{height:47px;margin:8px 0;border-radius:13px;padding:0 14px;font-size:16px}
+  .type-apply{height:54px;font-size:19px;margin-top:18px}
+
+  /* Confirmación turbo y mensaje de éxito */
+  .turbo-confirm-panel{width:min(100%,560px);border-radius:26px;padding:27px 5% 28px}
+  .turbo-confirm-panel h2{font-size:22px;margin-bottom:15px}
+  .turbo-confirm-panel p{font-size:16px;margin-bottom:20px}
+  .turbo-confirm-primary,.turbo-confirm-secondary{min-height:58px;border-radius:40px;font-size:18px}
+  .turbo-success-card{width:min(340px,86vw);min-height:142px;border-radius:24px;gap:12px;padding:20px 16px}
+  .turbo-success-icon,.turbo-success-icon svg{width:46px;height:46px}
+  .turbo-success-icon{flex-basis:46px}
+  .turbo-success-label{font-size:19px}
+
+  /* Validación de productos y bebidas */
+  .validation-panel{padding:26px 5% max(17px,env(safe-area-inset-bottom))}
+  .validation-title-row{gap:12px}
+  .validation-title-row h2{font-size:22px;line-height:1.22;margin-bottom:30px}
+  .validation-close{width:40px;height:40px;font-size:30px}
+  .validation-section-title{font-size:20px}
+  .validation-subtitle{font-size:14px;margin-bottom:20px}
+  .quantity-control{height:47px;min-width:138px;gap:8px;padding:0 7px}
+  .quantity-control button{width:28px;height:36px;font-size:30px}
+  .drinks-check{font-size:16px;padding:25px 0 28px;gap:10px}
+  .drinks-check input{width:29px;height:29px;border-width:2px}
+  .drinks-check input:checked:after{font-size:21px;line-height:25px}
+  .validation-confirm{height:56px;margin-top:0;font-size:19px}
+
+  /* Entrada de código y ventanas inferiores */
+  .manual-sheet{max-height:68dvh;border-radius:23px 23px 0 0;padding:20px 5% max(16px,env(safe-area-inset-bottom))}
+  .manual-head{font-size:20px;gap:11px;margin-bottom:13px}
+  .manual-head .back{width:42px;height:42px;font-size:27px}
+  .manual-help{font-size:14px;margin-bottom:18px}
+  .digit-row{gap:clamp(12px,4vw,22px);padding:3px 0 16px}
+  .digit-dot{width:clamp(40px,12vw,53px);height:clamp(40px,12vw,53px);font-size:23px}
+  .manual-problem{height:49px;margin-top:12px;font-size:15px}
+  .sheet{border-radius:22px 22px 0 0;padding:20px 18px 16px}
+  .sheet h2{font-size:21px;margin-bottom:11px}
+  .sheet p{font-size:14px;margin-bottom:18px}
+  .digits{gap:12px;margin:15px 0 20px}
+  .digit{width:44px;height:49px;font-size:28px}
+  .code-input{height:60px;font-size:30px;letter-spacing:8px}
+  .keypad{gap:8px}
+  .key{height:50px;border-radius:10px;font-size:22px}
+
+  /* Elementos de transición y resultado */
+  .transition-check{width:46px;height:46px;border-width:4px;margin-bottom:18px}
+  .transition-title{font-size:20px}
+  .transition-subtitle{font-size:14px}
+  .success{padding:0 7%}
+  .success-mark{width:105px;height:105px;margin-bottom:24px}
+  .success-mark span{width:56px;height:56px;font-size:44px}
+  .success h1{font-size:29px}
+
+  /* Evita que botones grandes heredados queden fuera de escala */
+  .flash{width:46px;height:46px}
+  .mapbox-rider-marker,.mapbox-rider-marker img{width:36px;height:36px}
+  .mapbox-destination-marker{width:42px;height:42px}
+  .mapbox-destination-marker svg{width:27px;height:27px}
+}
+
 </style>
 <link href="https://api.mapbox.com/mapbox-gl-js/v3.9.4/mapbox-gl.css" rel="stylesheet">
 </head>
