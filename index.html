@@ -226,61 +226,61 @@ body:not(.auth-ok) #app{visibility:hidden!important}
 
 /* Prueba de dimensiones compactas: ajustar componentes por CSS, sin zoom ni transform global */
 @media(max-width:480px){
-  .top{height:54px}
-  .circle,.support{width:38px;height:38px}
-  .hamb{font-size:24px}
-  .pill{height:42px;font-size:15px}
-  .pill-chevron{width:29px;height:29px;font-size:17px}
-  .pill-store{width:32px;height:32px;font-size:15px}
-  .content{padding-top:6px;padding-bottom:8px}
-  .store-row{gap:8px;margin-top:2px}
-  .logo{width:50px;height:50px}
-  .store-name{font-size:clamp(15px,3.8vw,18px)}
-  .outline-btn{height:31px;padding:0 9px;font-size:clamp(11px,2.8vw,14px)}
-  .heading{font-size:clamp(20px,4.9vw,24px);margin:16px 0 13px}
-  .order-card{border-radius:21px;padding:10px 11px 11px}
-  .customer{font-size:clamp(17px,4.6vw,21px)}
-  .ready,.collected-pill{font-size:clamp(10px,2.8vw,13px);padding:5px 7px;gap:5px}
-  .ready-check{width:15px;height:15px;font-size:11px}
-  .order-code{font-size:clamp(27px,7.4vw,35px)}
-  .products{font-size:clamp(15px,4.1vw,19px);margin-top:16px;gap:8px}
-  .pickup{height:53px;margin-top:15px;font-size:20px}
-  .bottom-area{padding-top:6px}
-  .go-wrap{padding:6px 7px 8px}
-  .go-home{height:56px;font-size:19px}
-  .go-home .arrow{font-size:30px}
-  .scan-head{padding:8px 5%;gap:10px}
-  .back{width:42px;height:42px;font-size:27px}
-  .scan-title{font-size:clamp(18px,4.7vw,23px)}
-  .scan-instruction{padding:15px 5% 15px;gap:10px}
-  .bags{font-size:32px}
-  .scan-instruction p{font-size:clamp(16px,4vw,19px)}
-  .camera-caption{font-size:clamp(16px,3.2vw,23px)}
-  .scan-bottom{padding:10px 5% 13px}
-  .code-open{height:56px;font-size:17px}
-  .success-mark{width:116px;height:116px;margin-bottom:28px}
-  .success-mark span{width:60px;height:60px;font-size:48px}
-  .success h1{font-size:clamp(30px,7.5vw,40px)}
-  .collected-card{padding:10px 11px}
-  .post-action{height:50px;font-size:17px;margin-top:8px}
-  .manual-sheet{padding-top:22px}
-  .manual-head{font-size:clamp(19px,4.7vw,23px);gap:10px}
-  .manual-head .back{width:44px;height:44px;font-size:28px}
-  .manual-help{font-size:clamp(14px,3.6vw,17px);margin-bottom:22px}
-  .digit-row{gap:clamp(12px,4vw,22px)}
-  .digit-dot{width:clamp(43px,12vw,62px);height:clamp(43px,12vw,62px);font-size:26px}
-  .manual-problem{height:50px;margin-top:13px;font-size:clamp(15px,3.8vw,20px)}
-  .route-heading{font-size:clamp(18px,4.1vw,25px)}
-  .reward{padding:7px 10px}
-  .reward strong{font-size:17px}
-  .compass{width:44px;height:44px;font-size:26px}
-  .map-controls button{width:38px;height:38px;font-size:22px}
-  .route-sheet{padding:10px 5% 12px}
-  .navigate{height:44px;font-size:18px;margin-bottom:13px}
-  .route-sheet h2{font-size:19px}
-  .address{font-size:14px;margin-bottom:12px}
-  .route-stats strong{font-size:20px}
-  .route-stats>b{font-size:18px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .top{height:54px}
+  .circle,:is(#stage1,#stage2,#stage3,#stage4,#stage5) .support{width:38px;height:38px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .hamb{font-size:24px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .pill{height:42px;font-size:15px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .pill-chevron{width:29px;height:29px;font-size:17px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .pill-store{width:32px;height:32px;font-size:15px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .content{padding-top:6px;padding-bottom:8px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .store-row{gap:8px;margin-top:2px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .logo{width:50px;height:50px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .store-name{font-size:clamp(15px,3.8vw,18px)}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .outline-btn{height:31px;padding:0 9px;font-size:clamp(11px,2.8vw,14px)}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .heading{font-size:clamp(20px,4.9vw,24px);margin:16px 0 13px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .order-card{border-radius:21px;padding:10px 11px 11px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .customer{font-size:clamp(17px,4.6vw,21px)}
+  .ready,:is(#stage1,#stage2,#stage3,#stage4,#stage5) .collected-pill{font-size:clamp(10px,2.8vw,13px);padding:5px 7px;gap:5px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .ready-check{width:15px;height:15px;font-size:11px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .order-code{font-size:clamp(27px,7.4vw,35px)}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .products{font-size:clamp(15px,4.1vw,19px);margin-top:16px;gap:8px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .pickup{height:53px;margin-top:15px;font-size:20px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .bottom-area{padding-top:6px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .go-wrap{padding:6px 7px 8px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .go-home{height:56px;font-size:19px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .go-home .arrow{font-size:30px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .scan-head{padding:8px 5%;gap:10px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .back{width:42px;height:42px;font-size:27px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .scan-title{font-size:clamp(18px,4.7vw,23px)}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .scan-instruction{padding:15px 5% 15px;gap:10px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .bags{font-size:32px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .scan-instruction p{font-size:clamp(16px,4vw,19px)}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .camera-caption{font-size:clamp(16px,3.2vw,23px)}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .scan-bottom{padding:10px 5% 13px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .code-open{height:56px;font-size:17px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .success-mark{width:116px;height:116px;margin-bottom:28px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .success-mark span{width:60px;height:60px;font-size:48px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .success h1{font-size:clamp(30px,7.5vw,40px)}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .collected-card{padding:10px 11px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .post-action{height:50px;font-size:17px;margin-top:8px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .manual-sheet{padding-top:22px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .manual-head{font-size:clamp(19px,4.7vw,23px);gap:10px}
+  .manual-head :is(#stage1,#stage2,#stage3,#stage4,#stage5) .back{width:44px;height:44px;font-size:28px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .manual-help{font-size:clamp(14px,3.6vw,17px);margin-bottom:22px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .digit-row{gap:clamp(12px,4vw,22px)}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .digit-dot{width:clamp(43px,12vw,62px);height:clamp(43px,12vw,62px);font-size:26px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .manual-problem{height:50px;margin-top:13px;font-size:clamp(15px,3.8vw,20px)}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .route-heading{font-size:clamp(18px,4.1vw,25px)}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .reward{padding:7px 10px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .reward strong{font-size:17px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .compass{width:44px;height:44px;font-size:26px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .map-controls button{width:38px;height:38px;font-size:22px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .route-sheet{padding:10px 5% 12px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .navigate{height:44px;font-size:18px;margin-bottom:13px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .route-sheet h2{font-size:19px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .address{font-size:14px;margin-bottom:12px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .route-stats strong{font-size:20px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .route-stats>b{font-size:18px}
 }
 
 </style>
