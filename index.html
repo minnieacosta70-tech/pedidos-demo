@@ -439,6 +439,13 @@ body:not(.auth-ok) #app{visibility:hidden!important}
  .validation-confirm{height:58px;min-height:58px;font-size:21px;margin-top:0}
 }
 
+
+/* Ajuste global intermedio: un poco más grande sin volver al tamaño inicial. */
+@media(max-width:480px){
+  #app{zoom:1.05}
+  #accessGate .access-card{transform:scale(1.05)}
+}
+
 </style>
 <link href="https://api.mapbox.com/mapbox-gl-js/v3.9.4/mapbox-gl.css" rel="stylesheet">
 </head>
