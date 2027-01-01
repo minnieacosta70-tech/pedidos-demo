@@ -211,254 +211,20 @@ body:not(.auth-ok) #app{visibility:hidden!important}
 #accessGate .access-error{min-height:20px;margin:12px 0 0;color:#c62828;font-size:14px}
 
 
-.stage6-order-picker{position:fixed;inset:0;z-index:99999;display:none;flex-direction:column;background:#fff;padding:18px 3.7% 24px;overflow-y:auto}
-.stage6-order-picker.open{display:flex}
-.picker-header{height:82px;flex:none;display:flex;align-items:center}
-.picker-back{width:62px;height:62px;border:0;border-radius:50%;background:#eef1f5;color:#050505;display:grid;place-items:center;padding:0}
-.picker-title{font-size:clamp(27px,4.8vw,40px);line-height:1.18;letter-spacing:-.5px;font-weight:600;color:#211f25;margin:28px 0 62px}
-.picker-order-card{width:100%;min-height:140px;border:2px solid #e9edf2;border-radius:40px;background:#fff;display:flex;align-items:center;text-align:left;padding:20px 28px;gap:28px;color:#211f25}
-.picker-logo-wrap{width:92px;height:92px;flex:none;border-radius:32px;background:#eef1f5;overflow:hidden;display:grid;place-items:center}
-.picker-logo-wrap img{width:100%;height:100%;object-fit:contain}
-.picker-order-text{flex:1;min-width:0;font-size:clamp(21px,3.8vw,30px);font-weight:500;line-height:1.2}
-.picker-chevron{width:48px;height:48px;flex:none;border-radius:50%;background:#176b65;display:grid;place-items:center}
-@media(max-width:480px){.stage6-order-picker{padding:12px 3.7% 20px}.picker-header{height:78px}.picker-title{font-size:clamp(25px,5.1vw,31px);margin:42px 0 64px}.picker-order-card{min-height:140px;padding:20px 28px;gap:28px}.picker-logo-wrap{width:92px;height:92px}.picker-order-text{font-size:clamp(20px,4.2vw,27px)}}
+/* Selector de pedido abierto desde el audífono de etapa 6 */
+#stage6OrderPicker{position:fixed;inset:0;z-index:100000;background:#fff;display:none;flex-direction:column;padding:30px 3.8% 24px;overflow-y:auto}
+#stage6OrderPicker.open{display:flex}
+#stage6OrderPicker .picker-back{width:60px;height:60px;flex:none;border:0;border-radius:50%;background:#eef1f5;color:#080808;font-size:42px;line-height:1;display:grid;place-items:center}
+#stage6OrderPicker .picker-title{font-size:clamp(27px,5vw,40px);line-height:1.22;font-weight:500;color:#211f25;margin:34px 0 64px;letter-spacing:-.35px}
+#stage6OrderPicker .picker-card{width:100%;min-height:140px;border:2px solid #e8edf2;border-radius:38px;background:#fff;display:flex;align-items:center;gap:24px;padding:20px 28px;text-align:left;color:#211f25}
+#stage6OrderPicker .picker-logo{width:92px;height:92px;flex:none;border-radius:32px;background:#eef1f5;object-fit:contain}
+#stage6OrderPicker .picker-details{flex:1;min-width:0;font-size:clamp(20px,4vw,29px);font-weight:500;line-height:1.25}
+#stage6OrderPicker .picker-arrow{width:56px;height:56px;flex:none;border-radius:50%;background:#176b65;color:#fff;display:grid;place-items:center;font-size:40px;font-weight:600;line-height:1}
+@media(max-width:480px){#stage6OrderPicker{padding:24px 3.8% 20px}#stage6OrderPicker .picker-back{width:54px;height:54px;font-size:38px}#stage6OrderPicker .picker-title{font-size:clamp(25px,5.2vw,31px);margin:34px 0 64px}#stage6OrderPicker .picker-card{min-height:140px;border-radius:38px;padding:18px 26px;gap:22px}#stage6OrderPicker .picker-logo{width:92px;height:92px;border-radius:32px}#stage6OrderPicker .picker-details{font-size:clamp(19px,4.5vw,27px)}#stage6OrderPicker .picker-arrow{width:56px;height:56px;font-size:40px}}
 
-
-/* Ajuste visual de prueba: escala más equilibrada en pantallas móviles */
-@media(max-width:480px){
-  .top{height:54px;padding:0 5%}
-  .circle,.support{width:40px;height:40px}
-  .hamb{font-size:24px}
-  .pill{height:43px;width:47vw;font-size:16px;padding:0 7px;gap:4px}
-  .pill-chevron{width:30px;height:30px;font-size:17px}
-  .pill-store{width:32px;height:32px;font-size:15px}
-  .pill-dash{font-size:20px}
-  .content{padding:7px 5% 9px}
-  .logo{width:50px;height:50px}
-  .store-name{font-size:clamp(15px,3.9vw,19px)}
-  .outline-btn{height:32px;padding:0 9px;font-size:12px}
-  .heading{font-size:clamp(20px,4.8vw,24px);margin:17px 0 14px}
-  .order-card{border-radius:20px;padding:10px 12px 12px}
-  .customer{font-size:clamp(18px,4.7vw,21px)}
-  .ready,.collected-pill{font-size:11px;padding:5px 7px}
-  .ready-check{width:16px;height:16px;font-size:11px}
-  .order-code{font-size:clamp(28px,7.4vw,35px)}
-  .products{font-size:clamp(16px,4.2vw,19px);margin-top:17px;gap:8px}
-  .pickup{height:53px;margin-top:15px;font-size:20px}
-  .go-home{height:56px;font-size:19px}
-  .go-home .arrow{font-size:30px}
-  .scan-head{padding:9px 5%;gap:10px}
-  .back{width:42px;height:42px;font-size:27px}
-  .scan-title{font-size:clamp(19px,4.7vw,23px)}
-  .scan-instruction{padding:16px 5%;gap:10px}
-  .bags{font-size:32px}
-  .scan-instruction p{font-size:clamp(16px,4vw,19px)}
-  .code-open{height:56px;font-size:18px}
-  .success-mark{width:116px;height:116px;margin-bottom:28px}
-  .success-mark span{width:62px;height:62px}
-  .success h1{font-size:clamp(31px,7.4vw,40px)}
-  .post-action{height:50px;font-size:18px}
-  .route-sheet{padding:11px 5% 12px}
-  .navigate{height:44px;font-size:18px;margin-bottom:13px}
-  .route-sheet h2{font-size:20px}
-  .address{font-size:15px}
-  .route-stats strong{font-size:21px}
-  .map-controls button{width:40px;height:40px;font-size:22px}
-  .compass{width:44px;height:44px;font-size:26px}
-}
-
-
-/* Segunda prueba: reducción visible de escala en móvil */
-@media(max-width:480px){
-  .top{height:50px;padding:0 4.5%}
-  .circle,.support{width:38px;height:38px}
-  .hamb{font-size:22px}
-  .pill{height:39px;width:45vw;font-size:14px;padding:0 6px;gap:3px}
-  .pill-chevron{width:27px;height:27px;font-size:15px}
-  .pill-store{width:29px;height:29px;font-size:13px}
-  .pill-dash{font-size:18px}
-  .content{padding:6px 4.5% 8px}
-  .store-row{gap:8px;margin-top:2px}
-  .logo{width:46px;height:46px}
-  .store-name{font-size:15px}
-  .store-actions{gap:5px;margin-top:5px}
-  .outline-btn{height:29px;padding:0 8px;font-size:11px}
-  .heading{font-size:20px;margin:14px 0 12px}
-  .order-card{border-radius:18px;padding:9px 10px 10px}
-  .customer{font-size:17px}
-  .ready,.collected-pill{font-size:10px;padding:4px 6px;gap:4px}
-  .ready-check{width:14px;height:14px;font-size:10px}
-  .order-code{font-size:27px}
-  .products{font-size:15px;margin-top:14px;gap:7px}
-  .pickup{height:49px;margin-top:13px;font-size:18px}
-  .go-wrap{padding:6px 7px 8px}
-  .go-home{height:51px;font-size:17px}
-  .go-home .arrow{font-size:27px}
-  .scan-head{padding:8px 4.5%;gap:9px}
-  .back{width:39px;height:39px;font-size:25px}
-  .scan-title{font-size:18px}
-  .scan-instruction{padding:13px 4.5%;gap:9px}
-  .bags{font-size:29px}
-  .scan-instruction p{font-size:15px}
-  .scan-bottom{padding:10px 4.5% 13px}
-  .code-open{height:51px;font-size:16px}
-  .success-mark{width:105px;height:105px;margin-bottom:24px}
-  .success-mark span{width:56px;height:56px;font-size:44px}
-  .success h1{font-size:29px}
-  .post-action{height:46px;font-size:16px;margin-top:7px}
-  .route-heading{font-size:18px}
-  .reward{top:7px;padding:7px 10px}
-  .reward strong{font-size:17px}
-  .reward span{font-size:11px}
-  .reward b{font-size:23px;top:20px}
-  .compass{width:40px;height:40px;font-size:23px}
-  .map-controls{left:9px;gap:8px}
-  .map-controls button{width:36px;height:36px;font-size:19px}
-  .map-controls button svg{width:25px;height:25px}
-  .route-sheet{padding:9px 4.5% 11px}
-  .navigate{height:40px;font-size:16px;margin-bottom:10px}
-  .route-kicker{font-size:11px}
-  .route-sheet h2{font-size:18px;margin-bottom:7px}
-  .address{font-size:14px;margin-bottom:12px}
-  .route-stats{padding-top:10px}
-  .route-stats strong{font-size:19px}
-  .route-stats span{font-size:12px}
-}
-
-
-/* Escala coherente para TODAS las pantallas y ventanas de la app en móvil */
-@media(max-width:480px){
-  /* Selector de pedido de etapa 6 */
-  .picker-header{height:58px}
-  .picker-back{width:42px;height:42px}
-  .picker-back svg{width:21px;height:21px}
-  .picker-title{font-size:21px;line-height:1.22;margin:26px 0 34px;letter-spacing:-.2px}
-  .picker-order-card{min-height:104px;padding:13px 14px;gap:14px;border-radius:24px}
-  .picker-logo-wrap{width:62px;height:62px;border-radius:20px}
-  .picker-order-text{font-size:17px;line-height:1.25}
-  .picker-chevron{width:36px;height:36px}
-  .picker-chevron svg{width:19px;height:19px}
-
-  /* Pantalla de acceso */
-  #accessGate .access-card{width:min(100%,340px);padding:24px 19px;border-radius:21px}
-  #accessGate .access-mark{width:52px;height:52px;margin-bottom:14px;font-size:24px}
-  #accessTitle{font-size:22px}
-  #accessGate input{height:46px;font-size:15px}
-  #accessGate .access-show{width:46px}
-  #accessGate .access-submit{height:46px;font-size:15px}
-
-  /* Ventana para editar los datos del pedido */
-  .edit-order-sheet{width:min(100%,480px);max-height:84dvh;border-radius:21px;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
-  .edit-order-head{gap:10px;margin-bottom:12px}
-  .edit-order-head h2{font-size:20px}
-  .edit-order-head button{width:34px;height:34px;font-size:24px}
-  .edit-order-sheet label{font-size:14px}
-  .edit-order-sheet input{min-height:42px;margin-top:5px;border-radius:10px;padding:8px 10px;font-size:14px}
-  .edit-order-save{height:46px;font-size:16px;margin-top:10px}
-  #readOrderScreenshot{height:41px;font-size:14px}
-
-  /* Selección del tipo de pedido */
-  .order-type-panel,.validation-panel{border-radius:23px 23px 0 0;padding:24px 5% max(17px,env(safe-area-inset-bottom))}
-  .order-type-panel h2{font-size:21px;margin:0 42px 16px 0}
-  .type-option{height:47px;margin:8px 0;border-radius:13px;padding:0 14px;font-size:16px}
-  .type-apply{height:54px;font-size:19px;margin-top:18px}
-
-  /* Confirmación turbo y mensaje de éxito */
-  .turbo-confirm-panel{width:min(100%,560px);border-radius:26px;padding:27px 5% 28px}
-  .turbo-confirm-panel h2{font-size:22px;margin-bottom:15px}
-  .turbo-confirm-panel p{font-size:16px;margin-bottom:20px}
-  .turbo-confirm-primary,.turbo-confirm-secondary{min-height:58px;border-radius:40px;font-size:18px}
-  .turbo-success-card{width:min(340px,86vw);min-height:142px;border-radius:24px;gap:12px;padding:20px 16px}
-  .turbo-success-icon,.turbo-success-icon svg{width:46px;height:46px}
-  .turbo-success-icon{flex-basis:46px}
-  .turbo-success-label{font-size:19px}
-
-  /* Validación de productos y bebidas */
-  .validation-panel{padding:26px 5% max(17px,env(safe-area-inset-bottom))}
-  .validation-title-row{gap:12px}
-  .validation-title-row h2{font-size:22px;line-height:1.22;margin-bottom:30px}
-  .validation-close{width:40px;height:40px;font-size:30px}
-  .validation-section-title{font-size:20px}
-  .validation-subtitle{font-size:14px;margin-bottom:20px}
-  .quantity-control{height:47px;min-width:138px;gap:8px;padding:0 7px}
-  .quantity-control button{width:28px;height:36px;font-size:30px}
-  .drinks-check{font-size:16px;padding:25px 0 28px;gap:10px}
-  .drinks-check input{width:29px;height:29px;border-width:2px}
-  .drinks-check input:checked:after{font-size:21px;line-height:25px}
-  .validation-confirm{height:56px;margin-top:0;font-size:19px}
-
-  /* Entrada de código y ventanas inferiores */
-  .manual-sheet{max-height:68dvh;border-radius:23px 23px 0 0;padding:20px 5% max(16px,env(safe-area-inset-bottom))}
-  .manual-head{font-size:20px;gap:11px;margin-bottom:13px}
-  .manual-head .back{width:42px;height:42px;font-size:27px}
-  .manual-help{font-size:14px;margin-bottom:18px}
-  .digit-row{gap:clamp(12px,4vw,22px);padding:3px 0 16px}
-  .digit-dot{width:clamp(40px,12vw,53px);height:clamp(40px,12vw,53px);font-size:23px}
-  .manual-problem{height:49px;margin-top:12px;font-size:15px}
-  .sheet{border-radius:22px 22px 0 0;padding:20px 18px 16px}
-  .sheet h2{font-size:21px;margin-bottom:11px}
-  .sheet p{font-size:14px;margin-bottom:18px}
-  .digits{gap:12px;margin:15px 0 20px}
-  .digit{width:44px;height:49px;font-size:28px}
-  .code-input{height:60px;font-size:30px;letter-spacing:8px}
-  .keypad{gap:8px}
-  .key{height:50px;border-radius:10px;font-size:22px}
-
-  /* Elementos de transición y resultado */
-  .transition-check{width:46px;height:46px;border-width:4px;margin-bottom:18px}
-  .transition-title{font-size:20px}
-  .transition-subtitle{font-size:14px}
-  .success{padding:0 7%}
-  .success-mark{width:105px;height:105px;margin-bottom:24px}
-  .success-mark span{width:56px;height:56px;font-size:44px}
-  .success h1{font-size:29px}
-
-  /* Evita que botones grandes heredados queden fuera de escala */
-  .flash{width:46px;height:46px}
-  .mapbox-rider-marker,.mapbox-rider-marker img{width:36px;height:36px}
-  .mapbox-destination-marker{width:42px;height:42px}
-  .mapbox-destination-marker svg{width:27px;height:27px}
-}
-
-
-/* Ajuste proporcional de la validación de pedido sin código en móvil. */
+/* ÚNICO experimento activo: texto del selector en una sola línea */
 @media(max-width:600px){
- .validation-panel{box-sizing:border-box;padding:26px 5% max(14px,env(safe-area-inset-bottom))}
- .validation-title-row{gap:10px;align-items:flex-start}
- .validation-title-row h2{font-size:clamp(21px,5.2vw,25px);line-height:1.2;letter-spacing:-.25px;margin:0 0 26px}
- .validation-close{width:40px;height:40px;font-size:28px}
- .validation-section-title{font-size:21px;line-height:1.2;margin-bottom:4px}
- .validation-subtitle{font-size:14px;line-height:1.35;margin:0 0 19px}
- .validation-quantity{font-size:17px;line-height:1.25;gap:8px;padding:0 0 19px;border-bottom-width:1px}
- .quantity-control{height:44px;min-width:126px;gap:6px;padding:0 7px;border-width:1.5px}
- .quantity-control button{font-size:29px;width:27px;height:34px}
- .quantity-control strong{font-size:21px}
- .drinks-check{font-size:17px;line-height:1.25;gap:8px;padding:22px 0 25px}
- .drinks-check input{width:27px;height:27px;border-width:2px}
- .drinks-check input:checked:after{font-size:20px;line-height:23px}
- .validation-confirm{height:58px;min-height:58px;font-size:21px;margin-top:0}
-}
-
-
-/* Ajuste global intermedio: un poco más grande sin volver al tamaño inicial. */
-@media(max-width:480px){
-  #app{zoom:1.05}
-  #accessGate .access-card{transform:scale(1.05)}
-}
-
-
-/* Corrección de proporciones del selector según captura de referencia */
-@media(max-width:600px){
- .stage6-order-picker{padding:16px 3.7% 18px!important}
- .picker-header{height:42px!important;min-height:42px!important}
- .picker-back{width:30px!important;height:30px!important;border-radius:50%!important}
- .picker-back svg{width:18px!important;height:18px!important}
- .picker-title{font-size:20px!important;line-height:1.2!important;letter-spacing:-.2px!important;font-weight:500!important;margin:17px 0 31px!important}
- .picker-order-card{width:100%!important;min-height:70px!important;height:70px!important;max-height:70px!important;border-width:1px!important;border-radius:20px!important;padding:10px 14px!important;gap:15px!important}
- .picker-logo-wrap{width:46px!important;height:46px!important;min-width:46px!important;border-radius:16px!important}
- .picker-order-text{font-size:14px!important;line-height:1.2!important;font-weight:500!important;white-space:nowrap!important;overflow:visible!important}
- .picker-chevron{width:28px!important;height:28px!important;min-width:28px!important}
- .picker-chevron svg{width:16px!important;height:16px!important}
+ #stage6OrderPicker .picker-details{white-space:nowrap}
 }
 </style>
 <link href="https://api.mapbox.com/mapbox-gl-js/v3.9.4/mapbox-gl.css" rel="stylesheet">
@@ -547,7 +313,7 @@ body:not(.auth-ok) #app{visibility:hidden!important}
 <footer class="bottom-area"><div class="go-wrap"><button class="go-home go-enabled" id="goHomeButton" type="button"><span class="slider-progress" id="sliderProgress"></span><span class="arrow">→</span><span class="go-label">Ir al domicilio</span></button></div></footer>
 </section>
 <section class="screen route-screen" id="stage6">
- <header class="top route-top"><div class="circle"><span class="hamb">☰</span></div><div class="route-heading">En camino al cliente</div><button class="support" id="stage6OrderPickerTrigger" type="button" aria-label="Ver pedido"><svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true"><path d="M9 25v-4a15 15 0 0 1 30 0v4" fill="none" stroke="#344565" stroke-width="4" stroke-linecap="round"/><path d="M9 23h5v13H9a4 4 0 0 1-4-4v-5a4 4 0 0 1 4-4Zm30 0h-5v13h5a4 4 0 0 0 4-4v-5a4 4 0 0 0-4-4Z" fill="none" stroke="#344565" stroke-width="3.5" stroke-linejoin="round"/><path d="M35 36c-1 4-5 6-11 6" fill="none" stroke="#344565" stroke-width="3" stroke-linecap="round"/></svg></button></header>
+ <header class="top route-top"><div class="circle"><span class="hamb">☰</span></div><div class="route-heading">En camino al cliente</div><button class="support" id="stage6OrderPickerTrigger" type="button" aria-label="Seleccionar pedido"><svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true"><path d="M9 25v-4a15 15 0 0 1 30 0v4" fill="none" stroke="#344565" stroke-width="4" stroke-linecap="round"/><path d="M9 23h5v13H9a4 4 0 0 1-4-4v-5a4 4 0 0 1 4-4Zm30 0h-5v13h5a4 4 0 0 0 4-4v-5a4 4 0 0 0-4-4Z" fill="none" stroke="#344565" stroke-width="3.5" stroke-linejoin="round"/><path d="M35 36c-1 4-5 6-11 6" fill="none" stroke="#344565" stroke-width="3" stroke-linecap="round"/></svg></button></header>
  <div class="map-area" id="realMapArea">
   <div id="realMap" class="real-map" aria-label="Mapa real de Modelia, Bogotá"></div>
   <div class="reward"><strong>+$8,200</strong><span>Al completar la ruta</span><b>›</b></div>
@@ -573,17 +339,17 @@ body:not(.auth-ok) #app{visibility:hidden!important}
  </div>
  <section class="route-sheet"><button class="navigate" type="button">Navegar</button><div class="route-kicker">EN CAMINO A ENTREGAR</div><h2 id="routeCustomerName">Cliente</h2><p class="address" id="routeDestinationAddress">Calculando dirección del domicilio…</p><div class="route-stats"><div><strong id="routeCurrentTime">--:--</strong><span>Hora actual</span></div><b>478 mts.</b></div></section>
 </section>
-<section class="stage6-order-picker" id="stage6OrderPicker" aria-label="Seleccionar pedido" aria-hidden="true">
- <header class="picker-header"><button class="picker-back" id="stage6OrderPickerBack" type="button" aria-label="Volver"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="m15 4-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></header>
- <h1 class="picker-title">Selecciona el pedido que quieres gestionar</h1>
- <button class="picker-order-card" id="stage6PickerOrderCard" type="button">
-  <span class="picker-logo-wrap"><img id="stage6PickerLogo" alt="Logo de la tienda"></span>
-  <span class="picker-order-text" id="stage6PickerOrderDetails">ID 0000000000 · 1 producto</span>
-  <span class="picker-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="25" height="25"><path d="m9 5 7 7-7 7" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
- </button>
-</section>
 </div>
 
+<section id="stage6OrderPicker" aria-hidden="true">
+ <button class="picker-back" id="stage6OrderPickerBack" type="button" aria-label="Volver">‹</button>
+ <h1 class="picker-title">Selecciona el pedido que quieres gestionar</h1>
+ <button class="picker-card" id="stage6OrderPickerCard" type="button">
+  <img class="picker-logo" id="stage6PickerLogo" alt="Logo de la tienda">
+  <span class="picker-details"><span id="stage6PickerCode">ID del pedido</span> · <span id="stage6PickerProducts">0 productos</span></span>
+  <span class="picker-arrow" aria-hidden="true">›</span>
+ </button>
+</section>
 <div class="edit-order-backdrop" id="editOrderBackdrop">
  <form class="edit-order-sheet" id="editOrderForm">
   <div class="edit-order-head"><h2>Editar pedido</h2><button type="button" id="closeOrderEditor" aria-label="Cerrar">×</button></div>
@@ -1053,6 +819,35 @@ updateRouteClock();setInterval(updateRouteClock,15000);
 
 </script>
 <script>
+(()=>{
+ const trigger=document.getElementById('stage6OrderPickerTrigger');
+ const picker=document.getElementById('stage6OrderPicker');
+ const back=document.getElementById('stage6OrderPickerBack');
+ const card=document.getElementById('stage6OrderPickerCard');
+ const logo=document.getElementById('stage6PickerLogo');
+ const code=document.getElementById('stage6PickerCode');
+ const products=document.getElementById('stage6PickerProducts');
+ if(!trigger||!picker)return;
+ const open=()=>{
+  const sourceLogo=document.getElementById('restaurantLogo5')||document.getElementById('restaurantLogo');
+  const sourceCode=document.getElementById('orderCode5');
+  const sourceProducts=document.getElementById('productCount5');
+  if(sourceLogo&&sourceLogo.src)logo.src=sourceLogo.src;
+  if(sourceCode)code.textContent='ID '+sourceCode.textContent.trim();
+  if(sourceProducts)products.textContent=sourceProducts.textContent.trim();
+  picker.classList.add('open');
+  picker.setAttribute('aria-hidden','false');
+ };
+ const close=()=>{
+  picker.classList.remove('open');
+  picker.setAttribute('aria-hidden','true');
+ };
+ trigger.addEventListener('click',open);
+ back?.addEventListener('click',close);
+ card?.addEventListener('click',close);
+})();
+</script>
+<script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', async () => {
     try {
@@ -1076,32 +871,4 @@ if ('serviceWorker' in navigator) {
 \n<script>
 window.addEventListener('load',()=>{const splash=document.getElementById('startupSplash');if(!splash)return;setTimeout(()=>{splash.classList.add('done');setTimeout(()=>splash.remove(),300);},1900);});
 </script>
-
-<script>
-(()=>{
- const trigger=document.getElementById('stage6OrderPickerTrigger');
- const picker=document.getElementById('stage6OrderPicker');
- const back=document.getElementById('stage6OrderPickerBack');
- const card=document.getElementById('stage6PickerOrderCard');
- const details=document.getElementById('stage6PickerOrderDetails');
- const logo=document.getElementById('stage6PickerLogo');
- function openPicker(){
-  const code=document.getElementById('orderCode5');
-  const count=document.getElementById('productCount5');
-  const sourceLogo=document.getElementById('restaurantLogo5');
-  const id=(code?.textContent||'').replace(/\D/g,'')||'0000000000';
-  details.textContent='ID '+id+' · '+(count?.textContent||'1 producto').trim();
-  const src=sourceLogo?.getAttribute('src')||'';
-  if(src){logo.src=src;logo.style.visibility='visible';}
-  else{logo.removeAttribute('src');logo.style.visibility='hidden';}
-  picker.classList.add('open');
-  picker.setAttribute('aria-hidden','false');
- }
- function closePicker(){picker.classList.remove('open');picker.setAttribute('aria-hidden','true');}
- trigger?.addEventListener('click',openPicker);
- back?.addEventListener('click',closePicker);
- card?.addEventListener('click',closePicker);
-})();
-</script>
-
 </body></html>
