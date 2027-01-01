@@ -212,15 +212,15 @@ body:not(.auth-ok) #app{visibility:hidden!important}
 
 
 /* Selector de pedido abierto desde el audífono de etapa 6 */
-#stage6OrderPicker{position:fixed;inset:0;z-index:100000;background:#fff;display:none;flex-direction:column;padding:30px 3.8% 24px;overflow-y:auto}
+#stage6OrderPicker{position:fixed;inset:0;z-index:100000;background:#fff;display:none;flex-direction:column;padding:24px 4% 20px;overflow-y:auto}
 #stage6OrderPicker.open{display:flex}
-#stage6OrderPicker .picker-back{width:60px;height:60px;flex:none;border:0;border-radius:50%;background:#eef1f5;color:#080808;font-size:42px;line-height:1;display:grid;place-items:center}
-#stage6OrderPicker .picker-title{font-size:clamp(27px,5vw,40px);line-height:1.22;font-weight:500;color:#211f25;margin:34px 0 64px;letter-spacing:-.35px}
-#stage6OrderPicker .picker-card{width:100%;min-height:140px;border:2px solid #e8edf2;border-radius:38px;background:#fff;display:flex;align-items:center;gap:24px;padding:20px 28px;text-align:left;color:#211f25}
-#stage6OrderPicker .picker-logo{width:92px;height:92px;flex:none;border-radius:32px;background:#eef1f5;object-fit:contain}
-#stage6OrderPicker .picker-details{flex:1;min-width:0;font-size:clamp(20px,4vw,29px);font-weight:500;line-height:1.25}
-#stage6OrderPicker .picker-arrow{width:56px;height:56px;flex:none;border-radius:50%;background:#176b65;color:#fff;display:grid;place-items:center;font-size:40px;font-weight:600;line-height:1}
-@media(max-width:480px){#stage6OrderPicker{padding:24px 3.8% 20px}#stage6OrderPicker .picker-back{width:54px;height:54px;font-size:38px}#stage6OrderPicker .picker-title{font-size:clamp(25px,5.2vw,31px);margin:34px 0 64px}#stage6OrderPicker .picker-card{min-height:140px;border-radius:38px;padding:18px 26px;gap:22px}#stage6OrderPicker .picker-logo{width:92px;height:92px;border-radius:32px}#stage6OrderPicker .picker-details{font-size:clamp(19px,4.5vw,27px)}#stage6OrderPicker .picker-arrow{width:56px;height:56px;font-size:40px}}
+#stage6OrderPicker .picker-back{width:48px;height:48px;flex:none;border:0;border-radius:50%;background:#eef1f5;color:#080808;font-size:34px;line-height:1;display:grid;place-items:center}
+#stage6OrderPicker .picker-title{font-size:clamp(24px,5vw,34px);line-height:1.2;font-weight:500;color:#211f25;margin:24px 0 34px;letter-spacing:-.35px}
+#stage6OrderPicker .picker-card{width:100%;min-height:108px;border:2px solid #e8edf2;border-radius:32px;background:#fff;display:flex;align-items:center;gap:14px;padding:14px 16px;text-align:left;color:#211f25;overflow:hidden}
+#stage6OrderPicker .picker-logo{width:64px;height:64px;flex:none;border-radius:22px;background:#eef1f5;object-fit:contain}
+#stage6OrderPicker .picker-details{flex:1;min-width:0;font-size:clamp(16px,3.9vw,21px);font-weight:500;line-height:1.25;white-space:normal;overflow-wrap:anywhere}
+#stage6OrderPicker .picker-arrow{width:46px;height:46px;flex:none;border-radius:50%;background:#176b65;color:#fff;display:grid;place-items:center;font-size:32px;font-weight:600;line-height:1}
+@media(max-width:480px){#stage6OrderPicker{padding:22px 4% 18px}#stage6OrderPicker .picker-back{width:46px;height:46px;font-size:32px}#stage6OrderPicker .picker-title{font-size:clamp(23px,5.3vw,27px);margin:24px 0 32px}#stage6OrderPicker .picker-card{min-height:104px;border-radius:28px;padding:12px 13px;gap:12px}#stage6OrderPicker .picker-logo{width:62px;height:62px;border-radius:20px}#stage6OrderPicker .picker-details{font-size:clamp(15px,4vw,18px)}#stage6OrderPicker .picker-arrow{width:44px;height:44px;font-size:30px}}
 </style>
 <link href="https://api.mapbox.com/mapbox-gl-js/v3.9.4/mapbox-gl.css" rel="stylesheet">
 </head>
