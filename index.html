@@ -221,6 +221,102 @@ body:not(.auth-ok) #app{visibility:hidden!important}
 #stage6OrderPicker .picker-details{flex:1;min-width:0;font-size:clamp(16px,3.9vw,21px);font-weight:500;line-height:1.25;white-space:normal;overflow-wrap:anywhere}
 #stage6OrderPicker .picker-arrow{width:46px;height:46px;flex:none;border-radius:50%;background:#176b65;color:#fff;display:grid;place-items:center;font-size:32px;font-weight:600;line-height:1}
 @media(max-width:480px){#stage6OrderPicker{padding:22px 4% 18px}#stage6OrderPicker .picker-back{width:46px;height:46px;font-size:32px}#stage6OrderPicker .picker-title{font-size:clamp(23px,5.3vw,27px);margin:24px 0 32px}#stage6OrderPicker .picker-card{min-height:104px;border-radius:28px;padding:12px 13px;gap:12px}#stage6OrderPicker .picker-logo{width:62px;height:62px;border-radius:20px}#stage6OrderPicker .picker-details{font-size:clamp(15px,4vw,18px)}#stage6OrderPicker .picker-arrow{width:44px;height:44px;font-size:30px}}
+
+
+
+/* Prueba de dimensiones compactas: ajustar componentes por CSS, sin zoom ni transform global */
+@media(max-width:480px){
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .top{height:54px}
+  .circle,:is(#stage1,#stage2,#stage3,#stage4,#stage5) .support{width:38px;height:38px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .hamb{font-size:24px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .pill{height:42px;font-size:15px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .pill-chevron{width:29px;height:29px;font-size:17px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .pill-store{width:32px;height:32px;font-size:15px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .content{padding-top:6px;padding-bottom:8px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .store-row{gap:8px;margin-top:2px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .logo{width:50px;height:50px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .store-name{font-size:clamp(15px,3.8vw,18px)}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .outline-btn{height:31px;padding:0 9px;font-size:clamp(11px,2.8vw,14px)}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .heading{font-size:clamp(20px,4.9vw,24px);margin:16px 0 13px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .order-card{border-radius:21px;padding:10px 11px 11px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .customer{font-size:clamp(17px,4.6vw,21px)}
+  .ready,:is(#stage1,#stage2,#stage3,#stage4,#stage5) .collected-pill{font-size:clamp(10px,2.8vw,13px);padding:5px 7px;gap:5px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .ready-check{width:15px;height:15px;font-size:11px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .order-code{font-size:clamp(27px,7.4vw,35px)}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .products{font-size:clamp(15px,4.1vw,19px);margin-top:16px;gap:8px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .pickup{height:53px;margin-top:15px;font-size:20px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .bottom-area{padding-top:6px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .go-wrap{padding:6px 7px 8px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .go-home{height:56px;font-size:19px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .go-home .arrow{font-size:30px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .scan-head{padding:8px 5%;gap:10px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .back{width:42px;height:42px;font-size:27px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .scan-title{font-size:clamp(18px,4.7vw,23px)}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .scan-instruction{padding:15px 5% 15px;gap:10px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .bags{font-size:32px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .scan-instruction p{font-size:clamp(16px,4vw,19px)}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .camera-caption{font-size:clamp(16px,3.2vw,23px)}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .scan-bottom{padding:10px 5% 13px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .code-open{height:56px;font-size:17px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .success-mark{width:116px;height:116px;margin-bottom:28px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .success-mark span{width:60px;height:60px;font-size:48px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .success h1{font-size:clamp(30px,7.5vw,40px)}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .collected-card{padding:10px 11px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .post-action{height:50px;font-size:17px;margin-top:8px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .manual-sheet{padding-top:22px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .manual-head{font-size:clamp(19px,4.7vw,23px);gap:10px}
+  .manual-head :is(#stage1,#stage2,#stage3,#stage4,#stage5) .back{width:44px;height:44px;font-size:28px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .manual-help{font-size:clamp(14px,3.6vw,17px);margin-bottom:22px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .digit-row{gap:clamp(12px,4vw,22px)}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .digit-dot{width:clamp(43px,12vw,62px);height:clamp(43px,12vw,62px);font-size:26px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .manual-problem{height:50px;margin-top:13px;font-size:clamp(15px,3.8vw,20px)}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .route-heading{font-size:clamp(18px,4.1vw,25px)}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .reward{padding:7px 10px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .reward strong{font-size:17px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .compass{width:44px;height:44px;font-size:26px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .map-controls button{width:38px;height:38px;font-size:22px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .route-sheet{padding:10px 5% 12px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .navigate{height:44px;font-size:18px;margin-bottom:13px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .route-sheet h2{font-size:19px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .address{font-size:14px;margin-bottom:12px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .route-stats strong{font-size:20px}
+  :is(#stage1,#stage2,#stage3,#stage4,#stage5) .route-stats>b{font-size:18px}
+}
+
+
+/* Ajuste compacto de los modales de tipo de pedido, validación y Pedido en mano.
+   Son capas independientes de las etapas; el selector de etapa 6 no se modifica. */
+@media(max-width:480px){
+ .order-type-panel{padding:26px 5.7% max(18px,env(safe-area-inset-bottom));border-radius:25px 25px 0 0}
+ .order-type-panel h2{font-size:23px;margin:0 44px 17px 0}
+ .type-option{height:49px;margin:8px 0;border-radius:14px;padding:0 14px;font-size:16px}
+ .type-apply{height:62px;font-size:21px;margin-top:20px}
+ .validation-panel{padding:32px 5.7% max(16px,env(safe-area-inset-bottom));border-radius:25px 25px 0 0}
+ .validation-title-row{gap:10px}
+ .validation-title-row h2{font-size:clamp(22px,5.2vw,28px);line-height:1.22;margin:0 0 34px;letter-spacing:-.3px}
+ .validation-close{width:42px;height:42px;font-size:30px}
+ .validation-section-title{font-size:clamp(20px,4.8vw,25px);margin-bottom:3px}
+ .validation-subtitle{font-size:clamp(14px,3.6vw,17px);line-height:1.3;margin-bottom:22px}
+ .validation-quantity{font-size:clamp(16px,4vw,20px);gap:8px;padding-bottom:20px}
+ .quantity-control{height:49px;min-width:142px;gap:8px;padding:0 7px}
+ .quantity-control button{font-size:31px;width:28px;height:38px}
+ .quantity-control strong{font-size:23px}
+ .drinks-check{font-size:clamp(16px,4vw,20px);gap:8px;padding:26px 0 28px}
+ .drinks-check input{width:31px;height:31px;border-width:2px}
+ .drinks-check input:checked:after{font-size:22px;line-height:27px}
+ .validation-confirm{height:62px;font-size:21px;margin-top:0}
+ .turbo-confirm-overlay{padding:16px}
+ .turbo-confirm-panel{border-radius:30px;padding:30px 6% 32px}
+ .turbo-confirm-panel h2{font-size:clamp(22px,5.2vw,28px);line-height:1.2;margin:0 auto 17px}
+ .turbo-confirm-panel p{font-size:clamp(16px,3.8vw,19px);line-height:1.3;margin:0 auto 24px}
+ .turbo-confirm-primary,.turbo-confirm-secondary{min-height:62px;font-size:clamp(18px,4.2vw,22px)}
+ .turbo-confirm-primary{margin-bottom:12px}
+ .turbo-success-overlay{padding:16px}
+ .turbo-success-card{width:min(340px,76vw);min-height:150px;border-radius:26px;gap:12px;padding:20px 16px}
+ .turbo-success-icon,.turbo-success-icon svg{width:48px;height:48px;flex-basis:48px}
+ .turbo-success-label{font-size:clamp(19px,4.4vw,24px)}
+}
+
 </style>
 <link href="https://api.mapbox.com/mapbox-gl-js/v3.9.4/mapbox-gl.css" rel="stylesheet">
 </head>
