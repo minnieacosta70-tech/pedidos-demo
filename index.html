@@ -777,17 +777,17 @@ byId('readOrderScreenshot').addEventListener('click',async()=>{
     if(secondCustomerWords.length){
      const yRef=Math.min(...secondCustomerWords.map(w=>(w.bbox.y0+w.bbox.y1)/2));
      const row=secondCustomerWords.filter(w=>Math.abs((w.bbox.y0+w.bbox.y1)/2-yRef)<H*.018).sort((a,b)=>a.bbox.x0-b.bbox.x0);
-     secondCustomer=row.map(w=>w.text).join(' ').replace(/[^\\p{L}\\p{M} .'-]/gu,' ').replace(/\\s+/g,' ').trim();
+     secondCustomer=row.map(w=>w.text).join(' ').replace(/[^\p{L}\p{M} .'-]/gu,' ').replace(/\s+/g,' ').trim();
      const secondCustomerTop=row.length?Math.min(...row.map(w=>w.bbox.y0)):yRef;
      const secondCustomerBottom=row.length?Math.max(...row.map(w=>w.bbox.y1)):yRef+H*.02;
-     const countCandidates=words.filter(w=>/^\\d{1,2}$/.test((w.text||'').trim())&&Math.abs(w.bbox.y0-secondProduct.bbox.y0)<H*.025&&w.bbox.x1<=secondProduct.bbox.x0+W*.015);
+     const countCandidates=words.filter(w=>/^\d{1,2}$/.test((w.text||'').trim())&&Math.abs(w.bbox.y0-secondProduct.bbox.y0)<H*.025&&w.bbox.x1<=secondProduct.bbox.x0+W*.015);
      const secondCount=countCandidates.sort((a,b)=>b.bbox.x1-a.bbox.x1)[0]?.text.trim()||'';
      const secondCodeTop=clamp(secondCustomerTop+H*.018,0,H-1),secondCodeBottom=clamp(secondProduct.bbox.y0-H*.02,secondCodeTop+20,H);
      const secondBox=[.055,secondCodeTop/H,.58,secondCodeBottom/H];
      const secondA=await recognize(secondBox,'eng',8,'0123456789','gray',4);
      const secondB=await recognize(secondBox,'eng',13,'0123456789','gray',4);
-     const secondDigitsA=(secondA.text||'').replace(/\\D/g,'');
-     const secondDigitsB=(secondB.text||'').replace(/\\D/g,'');
+     const secondDigitsA=(secondA.text||'').replace(/\D/g,'');
+     const secondDigitsB=(secondB.text||'').replace(/\D/g,'');
      const secondCode=/^\\d{10}$/.test(secondDigitsA)&&secondDigitsA===secondDigitsB?secondDigitsA:'';
      if(secondCustomer.length>=2)byId('editCustomer2').value=secondCustomer;
      if(secondCode)byId('editCode2').value=secondCode;
