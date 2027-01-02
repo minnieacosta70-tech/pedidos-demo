@@ -643,7 +643,7 @@ function openOrderEditor(){
  byId('editCustomer').value=byId('customerName').textContent.trim();
  byId('editCode').value=byId('orderCode').textContent.replace(/\D/g,'');
  byId('editProductCount').value=(byId('productCount').textContent.match(/\d+/)||['1'])[0];
- byId('editCustomer2').value=byId('customerName2').textContent.trim();byId('editCode2').value=byId('orderCode2').textContent.replace(/\D/g,'');byId('editProductCount2').value=(byId('productCount2').textContent.match(/\d+/)||['1'])[0];byId('secondOrderEditorFields').hidden=selectedOrderMode!=='double-code';
+ byId('editCustomer2').value=byId('customerName2').textContent.trim();byId('editCode2').value=byId('orderCode2').textContent.replace(/\D/g,'');byId('editProductCount2').value=(byId('productCount2').textContent.match(/\d+/)||['1'])[0];byId('secondOrderEditorFields').hidden=!['double-code','double-no-code','double-turbo'].includes(selectedOrderMode);
  byId('editLogo').value='';
  orderEditor.classList.add('open');
 }
@@ -706,14 +706,14 @@ byId('readOrderScreenshot').addEventListener('click',async()=>{
   const full=await Tesseract.recognize(fullCanvas.toDataURL('image/png'),'spa+eng',{tessedit_pageseg_mode:11,preserve_interword_spaces:'1'});
   const words=(full.data.words||[]).filter(w=>(w.text||'').trim() && Number(w.confidence??w.conf??0)>15);
   const norm=t=>(t||'').toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]/g,'');
-  const pedido=words.find(w=>norm(w.text)==='pedido');
+  const pedido=words.find(w=>['pedido','pedidos'].includes(norm(w.text)));
   const tiendaWord=words.find(w=>norm(w.text)==='tienda' && pedido && Math.abs(w.bbox.y0-pedido.bbox.y0)<Math.max(60,H*.035));
   if(!pedido||!tiendaWord)throw new Error('No se pudo localizar el encabezado del pedido.');
   const headingTop=Math.min(pedido.bbox.y0,tiendaWord.bbox.y0);
   const headingBottom=Math.max(pedido.bbox.y1,tiendaWord.bbox.y1);
   // 2) Nombre del cliente: la línea inmediatamente debajo del encabezado,
   // a la izquierda de la etiqueta azul de estado.
-  const customerWords=words.filter(w=>w.bbox.x0<W*.43 && w.bbox.y0>headingBottom+H*.018 && w.bbox.y0<headingBottom+H*.105 && !/^listo$/i.test(w.text));
+  const customerWords=words.filter(w=>w.bbox.x0>W*.12 && w.bbox.x0<W*.43 && w.bbox.y0>headingBottom+H*.018 && w.bbox.y0<headingBottom+H*.105 && !/^listo$/i.test(w.text));
   let customer='';
   let customerLine=[];
   if(customerWords.length){
@@ -765,6 +765,38 @@ byId('readOrderScreenshot').addEventListener('click',async()=>{
   if(customer.length>=2)byId('editCustomer').value=customer;
   if(code)byId('editCode').value=code;
   if(productCount)byId('editProductCount').value=productCount;
+  // En los modos doblete, leer el segundo bloque de la captura por separado.
+  // El flujo individual de arriba permanece intacto y no se ejecuta esta rama.
+  if(['double-code','double-no-code','double-turbo'].includes(selectedOrderMode)){
+   byId('editCustomer2').value='';byId('editCode2').value='';byId('editProductCount2').value='';
+   const productWords=words.filter(w=>/^productos?$/i.test((w.text||'').replace(/[^a-záéíóúüñ]/gi,''))&&w.bbox.x0<W*.42&&w.bbox.y0>customerBottom).sort((a,b)=>a.bbox.y0-b.bbox.y0);
+   const secondProduct=productWords[1];
+   if(secondProduct){
+    const secondCustomerWords=words.filter(w=>w.bbox.x0>W*.12&&w.bbox.x0<W*.43&&w.bbox.y0>productWords[0].bbox.y1&&w.bbox.y0<secondProduct.bbox.y0&& !/^(listo|para|recoger)$/i.test((w.text||'').trim()));
+    let secondCustomer='';
+    if(secondCustomerWords.length){
+     const yRef=Math.min(...secondCustomerWords.map(w=>(w.bbox.y0+w.bbox.y1)/2));
+     const row=secondCustomerWords.filter(w=>Math.abs((w.bbox.y0+w.bbox.y1)/2-yRef)<H*.018).sort((a,b)=>a.bbox.x0-b.bbox.x0);
+     secondCustomer=row.map(w=>w.text).join(' ').replace(/[^\p{L}\p{M} .'-]/gu,' ').replace(/\s+/g,' ').trim();
+     const secondCustomerTop=row.length?Math.min(...row.map(w=>w.bbox.y0)):yRef;
+     const secondCustomerBottom=row.length?Math.max(...row.map(w=>w.bbox.y1)):yRef+H*.02;
+     const countCandidates=words.filter(w=>/^\d{1,2}$/.test((w.text||'').trim())&&Math.abs(w.bbox.y0-secondProduct.bbox.y0)<H*.025&&w.bbox.x1<=secondProduct.bbox.x0+W*.015);
+     const secondCount=countCandidates.sort((a,b)=>b.bbox.x1-a.bbox.x1)[0]?.text.trim()||'';
+     const secondCodeTop=clamp(secondCustomerTop+H*.018,0,H-1),secondCodeBottom=clamp(secondProduct.bbox.y0-H*.02,secondCodeTop+20,H);
+     const secondBox=[.055,secondCodeTop/H,.58,secondCodeBottom/H];
+     const secondA=await recognize(secondBox,'eng',8,'0123456789','gray',4);
+     const secondB=await recognize(secondBox,'eng',13,'0123456789','gray',4);
+     const secondDigitsA=(secondA.text||'').replace(/\D/g,'');
+     const secondDigitsB=(secondB.text||'').replace(/\D/g,'');
+     const secondCode=/^\d{10}$/.test(secondDigitsA)&&secondDigitsA===secondDigitsB?secondDigitsA:'';
+     if(secondCustomer.length>=2)byId('editCustomer2').value=secondCustomer;
+     if(secondCode)byId('editCode2').value=secondCode;
+     if(secondCount)byId('editProductCount2').value=secondCount;
+     const secondFound=[secondCustomer.length>=2,!!secondCode,!!secondCount].filter(Boolean).length;
+     status.textContent+=' Segundo pedido: '+secondFound+'/3 campos leídos.';
+    }
+   }else status.textContent+=' No se detectó el bloque del segundo pedido; completa sus campos manualmente.';
+  }
   // Se conserva exactamente el recorte del logo que ya funcionaba bien.
   const lx=Math.round(W*.04),ly=Math.round(H*.123),lw=Math.round(W*.145),lh=Math.round(H*.058);
   canvas.width=lw*3;canvas.height=lh*3;ctx.clearRect(0,0,canvas.width,canvas.height);
@@ -800,7 +832,7 @@ byId('editOrderForm').addEventListener('submit',e=>{
   };
   if(logoData)data.logo=logoData;
   window.updateOrder(data);
-  byId('customerName2').textContent=byId('editCustomer2').value.trim()||'Cliente 2';renderOrderCode(byId('orderCode2'),byId('editCode2').value);byId('productCount2').textContent=formatProductCount(byId('editProductCount2').value||1);doubleOrders[1]={restaurant:data.restaurant,customer:byId('customerName2').textContent,code:byId('editCode2').value.replace(/\D/g,''),productCount:Number(byId('editProductCount2').value)||1};byId('secondOrderCard').hidden=selectedOrderMode!=='double-code';
+  byId('customerName2').textContent=byId('editCustomer2').value.trim()||'Cliente 2';renderOrderCode(byId('orderCode2'),byId('editCode2').value);byId('productCount2').textContent=formatProductCount(byId('editProductCount2').value||1);doubleOrders[1]={restaurant:data.restaurant,customer:byId('customerName2').textContent,code:byId('editCode2').value.replace(/\D/g,''),productCount:Number(byId('editProductCount2').value)||1};byId('secondOrderCard').hidden=!['double-code','double-no-code','double-turbo'].includes(selectedOrderMode);
   try{localStorage.setItem('pedidosDemoOrder',JSON.stringify({
    restaurant:data.restaurant,customer:data.customer,code:data.code,
    productCount:data.productCount,logo:logoData||byId('restaurantLogo').src
