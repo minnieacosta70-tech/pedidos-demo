@@ -713,7 +713,7 @@ byId('readOrderScreenshot').addEventListener('click',async()=>{
   const headingBottom=Math.max(pedido.bbox.y1,tiendaWord.bbox.y1);
   // 2) Nombre del cliente: la línea inmediatamente debajo del encabezado,
   // a la izquierda de la etiqueta azul de estado.
-  const customerWords=words.filter(w=>w.bbox.x0<W*.43 && w.bbox.y0>headingBottom+H*.018 && w.bbox.y0<headingBottom+H*.105 && !/^listo$/i.test(w.text));
+  const customerWords=words.filter(w=>w.bbox.x0>W*.12 && w.bbox.x0<W*.43 && w.bbox.y0>headingBottom+H*.018 && w.bbox.y0<headingBottom+H*.105 && !/^listo$/i.test(w.text));
   let customer='';
   let customerLine=[];
   if(customerWords.length){
@@ -772,7 +772,7 @@ byId('readOrderScreenshot').addEventListener('click',async()=>{
    const productWords=words.filter(w=>/^productos?$/i.test((w.text||'').replace(/[^a-záéíóúüñ]/gi,''))&&w.bbox.x0<W*.42&&w.bbox.y0>customerBottom).sort((a,b)=>a.bbox.y0-b.bbox.y0);
    const secondProduct=productWords[1];
    if(secondProduct){
-    const secondCustomerWords=words.filter(w=>w.bbox.x0<W*.43&&w.bbox.y0>productWords[0].bbox.y1&&w.bbox.y0<secondProduct.bbox.y0&& !/^(listo|para|recoger)$/i.test((w.text||'').trim()));
+    const secondCustomerWords=words.filter(w=>w.bbox.x0>W*.12&&w.bbox.x0<W*.43&&w.bbox.y0>productWords[0].bbox.y1&&w.bbox.y0<secondProduct.bbox.y0&& !/^(listo|para|recoger)$/i.test((w.text||'').trim()));
     let secondCustomer='';
     if(secondCustomerWords.length){
      const yRef=Math.min(...secondCustomerWords.map(w=>(w.bbox.y0+w.bbox.y1)/2));
