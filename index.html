@@ -706,7 +706,7 @@ byId('readOrderScreenshot').addEventListener('click',async()=>{
   const full=await Tesseract.recognize(fullCanvas.toDataURL('image/png'),'spa+eng',{tessedit_pageseg_mode:11,preserve_interword_spaces:'1'});
   const words=(full.data.words||[]).filter(w=>(w.text||'').trim() && Number(w.confidence??w.conf??0)>15);
   const norm=t=>(t||'').toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]/g,'');
-  const pedido=words.find(w=>norm(w.text)==='pedido');
+  const pedido=words.find(w=>['pedido','pedidos'].includes(norm(w.text)));
   const tiendaWord=words.find(w=>norm(w.text)==='tienda' && pedido && Math.abs(w.bbox.y0-pedido.bbox.y0)<Math.max(60,H*.035));
   if(!pedido||!tiendaWord)throw new Error('No se pudo localizar el encabezado del pedido.');
   const headingTop=Math.min(pedido.bbox.y0,tiendaWord.bbox.y0);
