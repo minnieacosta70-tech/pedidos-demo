@@ -600,7 +600,7 @@ byId('confirmNoCode')?.addEventListener('click',()=>{byId('noCodeValidation').cl
 function startPickupForOrder(index){if(selectedOrderMode==='double-code')selectDoubleOrder(index);else activeDoubleOrder=0;if(selectedOrderMode==='no-code'){openNoCodeValidation();return;}if(selectedOrderMode==='turbo'){openTurboConfirmation();return;}show('stage2');startCamera();}
 byId('pickupButton').addEventListener('click',()=>startPickupForOrder(0));
 byId('pickupButton2')?.addEventListener('click',()=>startPickupForOrder(1));
-byId('backToStage1').addEventListener('click',()=>{stopCamera();show('stage1')});
+byId('backToStage1').addEventListener('click',()=>{stopCamera();if(selectedOrderMode==='double-code')selectDoubleOrder(0);show('stage1')});
 byId('openCode').addEventListener('click',()=>{show('stage3');byId('deliveryCodeFull').value='';updateDots();setTimeout(()=>byId('deliveryCodeFull').focus(),180)});
 byId('backToScanner').addEventListener('click',()=>{byId('deliveryCodeFull').blur();show('stage2')});
 function updateDots(){const v=byId('deliveryCodeFull').value||'';for(let n=0;n<4;n++){const el=byId('dot'+n);el.textContent=v[n]||'';el.classList.toggle('filled',!!v[n])}}
@@ -785,7 +785,7 @@ byId('editOrderForm').addEventListener('submit',e=>{
   };
   if(logoData)data.logo=logoData;
   window.updateOrder(data);
-  byId('customerName2').textContent=byId('editCustomer2').value.trim()||'Cliente 2';renderOrderCode(byId('orderCode2'),byId('editCode2').value);byId('productCount2').textContent=formatProductCount(byId('editProductCount2').value||1);doubleOrders[1]={restaurant:data.restaurant,customer:byId('customerName2').textContent,code:byId('editCode2').value.replace(/\D/g,''),productCount:Number(byId('editProductCount2').value)||1};
+  byId('customerName2').textContent=byId('editCustomer2').value.trim()||'Cliente 2';renderOrderCode(byId('orderCode2'),byId('editCode2').value);byId('productCount2').textContent=formatProductCount(byId('editProductCount2').value||1);doubleOrders[1]={restaurant:data.restaurant,customer:byId('customerName2').textContent,code:byId('editCode2').value.replace(/\D/g,''),productCount:Number(byId('editProductCount2').value)||1};byId('secondOrderCard').hidden=selectedOrderMode!=='double-code';
   try{localStorage.setItem('pedidosDemoOrder',JSON.stringify({
    restaurant:data.restaurant,customer:data.customer,code:data.code,
    productCount:data.productCount,logo:logoData||byId('restaurantLogo').src
