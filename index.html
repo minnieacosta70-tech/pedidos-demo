@@ -601,7 +601,7 @@ function showTurboSuccess(){
 }
 byId('confirmTurboPickup')?.addEventListener('click',()=>{
  byId('turboConfirmOverlay').classList.remove('open');
- if(selectedOrderMode==='double-turbo'){rememberVisibleOrder();doubleOrders[activeDoubleOrder].collected=true;showTransition('','');setTimeout(()=>{hideTransition();show('stage5')},700);return;}
+ if(selectedOrderMode==='double-turbo'){rememberVisibleOrder();doubleOrders[activeDoubleOrder].collected=true;showTurboSuccess();return;}
  showTurboSuccess();
 });
 byId('cancelTurboPickup')?.addEventListener('click',()=>byId('turboConfirmOverlay').classList.remove('open'));
@@ -609,7 +609,7 @@ byId('closeValidation')?.addEventListener('click',()=>byId('noCodeValidation').c
 byId('bagsMinus')?.addEventListener('click',()=>{noCodeBags=Math.max(1,noCodeBags-1);byId('bagsCount').textContent=String(noCodeBags)});
 byId('bagsPlus')?.addEventListener('click',()=>{noCodeBags=Math.min(99,noCodeBags+1);byId('bagsCount').textContent=String(noCodeBags)});
 byId('confirmNoCode')?.addEventListener('click',()=>{byId('noCodeValidation').classList.remove('open');stopCamera();if(selectedOrderMode==='double-no-code'){rememberVisibleOrder();doubleOrders[activeDoubleOrder].collected=true;}showTransition('','');setTimeout(()=>{hideTransition();show('stage5')},700)});
-function startPickupForOrder(index){if(['double-code','double-no-code'].includes(selectedOrderMode))selectDoubleOrder(index);else activeDoubleOrder=0;if(selectedOrderMode==='no-code'||selectedOrderMode==='double-no-code'){openNoCodeValidation();return;}if(selectedOrderMode==='turbo'||selectedOrderMode==='double-turbo'){openTurboConfirmation();return;}show('stage2');startCamera();}
+function startPickupForOrder(index){if(['double-code','double-no-code','double-turbo'].includes(selectedOrderMode))selectDoubleOrder(index);else activeDoubleOrder=0;if(selectedOrderMode==='no-code'||selectedOrderMode==='double-no-code'){openNoCodeValidation();return;}if(selectedOrderMode==='turbo'||selectedOrderMode==='double-turbo'){openTurboConfirmation();return;}show('stage2');startCamera();}
 byId('pickupButton').addEventListener('click',()=>startPickupForOrder(0));
 byId('pickupButton2')?.addEventListener('click',()=>startPickupForOrder(1));
 function resumeDoubleOrderPickup(index){selectDoubleOrder(index);if(selectedOrderMode==='double-no-code'){openNoCodeValidation();return;}if(selectedOrderMode==='double-turbo'){openTurboConfirmation();return;}show('stage2');startCamera();}
