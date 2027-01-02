@@ -788,7 +788,7 @@ byId('readOrderScreenshot').addEventListener('click',async()=>{
      const secondB=await recognize(secondBox,'eng',13,'0123456789','gray',4);
      const secondDigitsA=(secondA.text||'').replace(/\D/g,'');
      const secondDigitsB=(secondB.text||'').replace(/\D/g,'');
-     const secondCode=/^\\d{10}$/.test(secondDigitsA)&&secondDigitsA===secondDigitsB?secondDigitsA:'';
+     const secondCode=/^\d{10}$/.test(secondDigitsA)&&secondDigitsA===secondDigitsB?secondDigitsA:'';
      if(secondCustomer.length>=2)byId('editCustomer2').value=secondCustomer;
      if(secondCode)byId('editCode2').value=secondCode;
      if(secondCount)byId('editProductCount2').value=secondCount;
